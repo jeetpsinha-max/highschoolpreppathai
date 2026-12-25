@@ -13,7 +13,7 @@ function visit({ hostname = "preppath.ai", ...nav }: Record<string, unknown> = {
 const bodies = (post: ReturnType<typeof visit>) => post.mock.calls.map(([, init]) => JSON.parse(init.body as string));
 
 describe("pageCounter", () => {
-  afterEach(() => vi.unstubAllGlobals());
+  afterEach(() => { vi.unstubAllGlobals(); });
 
   it("is off without a key", () => {
     visit();
