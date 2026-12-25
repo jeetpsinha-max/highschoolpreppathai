@@ -56,6 +56,12 @@ The Contact and Beta for Schools forms are emailed to PrepPath by the `send-mess
 
 `POST /api/gemini/ask` accepts `{ prompt, context?, systemInstruction? }` (8,000 characters combined max).
 
+### Error reports (off until you set a key)
+
+Set `VITE_SENTRY_DSN` in `.env` to have [Sentry](https://sentry.io) tell you when a page breaks for someone. The value is public by design, so it can be committed. Without it, no Sentry code is in the build.
+
+A report holds the kind of error, where in the built code it happened, the page as a route (`/schools/:id`, never which school), and the browser and system. It never holds names, emails, essays, documents, form contents, page addresses, clicks or recordings. `src/lib/errorReporting.ts` has the full list, and its tests run the real Sentry code to check it.
+
 ---
 
 ## 📜 License
