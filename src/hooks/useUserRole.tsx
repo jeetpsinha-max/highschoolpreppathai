@@ -12,12 +12,6 @@ interface UserRole {
   created_at: string;
 }
 
-export const ADMIN_WHITELIST = [
-  'jeetpsinha@gmail.com',
-  'sixersjeet@gmail.com',
-  'jsinha-28@peddie.org'
-];
-
 export function useUserRole() {
   const { user } = useAuth();
   const [roles, setRoles] = useState<UserRole[]>([]);
@@ -107,16 +101,8 @@ export function useUserRole() {
     }
   };
 
-  const isSuperadminSession = typeof window !== 'undefined' && sessionStorage.getItem('preppath_admin_unlocked') === '0729!';
-  const isWhitelistedUser = Boolean(user?.email && ADMIN_WHITELIST.includes(user.email.toLowerCase()));
-
-  const hasRole = (role: AppRole) => {
-    if (role === 'admin' && (isSuperadminSession || isWhitelistedUser)) {
-      return true;
-    }
-    return roles.some(r => r.role === role);
-  };
-
+  // Admin comes only from the user_roles table. Never grant it in browser code, which anyone can read.
+  const hasRole = (role: AppRole) => roles.some(r => r.role === role);
   const isParent = () => hasRole('parent');
   const isStudent = () => hasRole('student');
 
@@ -126,8 +112,6 @@ export function useUserRole() {
     hasRole,
     isParent,
     isStudent,
-    isWhitelistedUser,
-    isSuperadminSession,
     linkedStudentId,
     linkStudent,
     createUserRole,
