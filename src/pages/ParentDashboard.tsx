@@ -39,7 +39,7 @@ const ParentDashboard = () => {
   const { isParent, linkedStudentId, linkStudent, loading: roleLoading } = useUserRole();
   const { toast } = useToast();
 
-  const [studentEmail, setStudentEmail] = useState("");
+  const [linkCode, setLinkCode] = useState("");
   const [linking, setLinking] = useState(false);
   const [studentData, setStudentData] = useState<StudentData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -118,10 +118,10 @@ const ParentDashboard = () => {
   };
 
   const handleLinkStudent = async () => {
-    if (!studentEmail) return;
+    if (!linkCode.trim()) return;
     
     setLinking(true);
-    const result = await linkStudent(studentEmail);
+    const result = await linkStudent(linkCode);
     setLinking(false);
 
     if (result.error) {
@@ -132,7 +132,7 @@ const ParentDashboard = () => {
       });
     } else {
       toast({ title: "Student linked successfully!" });
-      setStudentEmail("");
+      setLinkCode("");
     }
   };
 
@@ -162,30 +162,31 @@ const ParentDashboard = () => {
                 <CardTitle>Link Your Child's Account</CardTitle>
               </div>
               <CardDescription>
-                Enter your child's email address to view their application progress.
+                Enter the link code from your child's dashboard to view their application progress.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
-                <Label htmlFor="studentEmail">Student's Email</Label>
+                <Label htmlFor="linkCode">Link code</Label>
                 <Input
-                  id="studentEmail"
-                  type="email"
-                  value={studentEmail}
-                  onChange={(e) => setStudentEmail(e.target.value)}
-                  placeholder="student@email.com"
-                  className="mt-1"
+                  id="linkCode"
+                  value={linkCode}
+                  onChange={(e) => setLinkCode(e.target.value.toUpperCase())}
+                  placeholder="ABCD2345"
+                  autoComplete="off"
+                  maxLength={12}
+                  className="mt-1 font-mono tracking-widest"
                 />
               </div>
               <Button 
                 onClick={handleLinkStudent} 
-                disabled={linking || !studentEmail}
+                disabled={linking || !linkCode.trim()}
                 className="w-full"
               >
                 {linking ? "Linking..." : "Link Student Account"}
               </Button>
               <p className="text-sm text-muted-foreground">
-                Make sure your child has already created an account with this email.
+                Your child can get a code on their dashboard under "Link a parent". Each code works once and lasts 7 days.
               </p>
             </CardContent>
           </Card>
