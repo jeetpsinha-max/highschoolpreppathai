@@ -34,6 +34,16 @@ npm test
 npm run build
 ```
 
+### Contact and school sign-up emails
+
+The Contact and Beta for Schools forms are emailed to PrepPath by the `send-message` edge function, using [Resend](https://resend.com). Set these as secrets in Lovable, never in `.env`:
+
+| Secret | Purpose |
+| --- | --- |
+| `RESEND_API_KEY` | Turns sending on. Without it, the forms ask the visitor to email instead |
+| `CONTACT_TO_EMAIL` | The inbox that gets the messages |
+| `CONTACT_FROM_EMAIL` | Optional sender on a domain verified at Resend, such as `PrepPath <hello@preppath.ai>`. Without it, Resend only delivers to the account owner's own address |
+
 ### API server configuration
 
 | Variable | Default | Purpose |

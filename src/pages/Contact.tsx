@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
+import { sendMessage, SUPPORT_EMAIL } from "@/lib/sendMessage";
 import { Mail, MessageSquare, Send, MapPin, Clock, Loader2 } from "lucide-react";
 export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -20,8 +21,12 @@ export default function Contact() {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    const sent = await sendMessage("contact", formData);
+    setIsSubmitting(false);
+    if (!sent) {
+      toast.error(`Your message was not sent. Please email ${SUPPORT_EMAIL} instead.`, { duration: 15000 });
+      return;
+    }
     toast.success("Message sent! We'll get back to you within 24 hours.");
     setFormData({
       name: "",
@@ -29,7 +34,6 @@ export default function Contact() {
       subject: "",
       message: ""
     });
-    setIsSubmitting(false);
   };
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData(prev => ({
