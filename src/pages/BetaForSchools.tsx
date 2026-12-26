@@ -12,6 +12,7 @@ import {
   CheckCircle, Sparkles, ArrowRight, GraduationCap 
 } from "lucide-react";
 import { z } from "zod";
+import { sendMessage, SUPPORT_EMAIL } from "@/lib/sendMessage";
 
 const betaSignupSchema = z.object({
   schoolName: z.string().trim().min(2, "School name must be at least 2 characters").max(100, "School name must be less than 100 characters"),
@@ -86,8 +87,16 @@ export default function BetaForSchools() {
 
     setIsSubmitting(true);
 
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+    const sent = await sendMessage("school", formData);
+    setIsSubmitting(false);
+    if (!sent) {
+      toast({
+        title: "Your application was not sent",
+        description: `Please email ${SUPPORT_EMAIL} instead. What you typed is still here.`,
+        variant: "destructive",
+      });
+      return;
+    }
 
     toast({
       title: "Application Submitted!",
@@ -102,7 +111,6 @@ export default function BetaForSchools() {
       studentCount: "",
       message: "",
     });
-    setIsSubmitting(false);
   };
 
   return (

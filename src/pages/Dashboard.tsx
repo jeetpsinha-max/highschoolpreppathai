@@ -29,6 +29,7 @@ import { DocumentUpload } from "@/components/DocumentUpload";
 import { OnboardingWizard } from "@/components/OnboardingWizard";
 import { useUserPreferences } from "@/hooks/useUserPreferences";
 import { RecommendedSchools } from "@/components/RecommendedSchools";
+import { ParentLinkCard } from "@/components/ParentLinkCard";
 
 interface ChatMessage {
   role: "user" | "assistant";
@@ -904,6 +905,11 @@ const Dashboard = () => {
             )}
           </TabsContent>
         </Tabs>
+
+        {/* Parent access: a one-time code the student hands to a parent */}
+        <div className="mt-8 max-w-xl">
+          <ParentLinkCard />
+        </div>
       </main>
 
       <Footer />

@@ -51,10 +51,10 @@ export function Footer() {
                 <Link to="/contact" className="hover:text-secondary transition-colors">Contact us</Link>
               </li>
               <li>
-                <Link to="/pilot" className="hover:text-secondary transition-colors">Join the pilot</Link>
+                <Link to="/pilot-program" className="hover:text-secondary transition-colors">Join the pilot</Link>
               </li>
               <li>
-                <Link to="/beta" className="hover:text-secondary transition-colors">Beta for schools</Link>
+                <Link to="/beta-for-schools" className="hover:text-secondary transition-colors">Beta for schools</Link>
               </li>
               <li className="flex items-center gap-2 pt-1">
                 <Mail className="h-4 w-4 shrink-0" />

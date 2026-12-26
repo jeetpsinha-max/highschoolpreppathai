@@ -2,6 +2,7 @@ import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
 import "./index.css";
 import { registerSW } from "virtual:pwa-register";
+import { startErrorReporting } from "@/lib/errorReporting";
 
 // Iframe / preview detection — never register a service worker in those contexts
 const isInIframe = (() => {
@@ -28,6 +29,10 @@ if (isPreviewHost || isInIframe) {
   }
 } else {
   registerSW({ immediate: true });
+}
+
+if (import.meta.env.PROD) {
+  void startErrorReporting(import.meta.env.VITE_SENTRY_DSN, { environment: isPreviewHost ? "preview" : "production" });
 }
 
 createRoot(document.getElementById("root")!).render(<App />);

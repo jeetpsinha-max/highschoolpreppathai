@@ -21,20 +21,8 @@ export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen]   = useState(false);
   const [isParent,       setIsParent]         = useState(false);
   const [isAdmin,        setIsAdmin]          = useState(false);
-  const [scrolled,       setScrolled]         = useState(false);
   const location = useLocation();
   const { user, signOut } = useAuth();
-
-  /* ── Scroll-aware transparency ──────────────────────────── */
-  const isHeroPage = location.pathname === "/";
-
-  useEffect(() => {
-    if (!isHeroPage) { setScrolled(true); return; }
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [isHeroPage]);
 
   /* ── Role check ─────────────────────────────────────────── */
   useEffect(() => {
@@ -57,21 +45,9 @@ export function Navbar() {
   const dashboardLink = isParent ? "/parent-dashboard" : "/dashboard";
 
   /* ── Derived styles ─────────────────────────────────────── */
-  const navBase = cn(
-    "sticky top-0 z-50 w-full transition-all duration-300 ease-in-out",
-    scrolled || !isHeroPage
-      ? "border-b bg-card/95 backdrop-blur-md shadow-sm"
-      : "border-b border-transparent bg-transparent"
-  );
+  const navBase = "sticky top-0 z-50 w-full border-b bg-card/95 backdrop-blur-md shadow-sm";
 
-  const linkColor = cn(
-    "text-sm font-medium transition-colors duration-200",
-    scrolled || !isHeroPage
-      ? "text-muted-foreground hover:text-foreground"
-      : "text-white/75 hover:text-white"
-  );
-
-  const logoColor = scrolled || !isHeroPage ? "text-primary" : "text-white";
+  const linkColor = "text-sm font-medium transition-colors duration-200 text-muted-foreground hover:text-foreground";
 
   const isActive = (href: string) =>
     location.pathname === href || location.pathname.startsWith(href + "/");
@@ -84,7 +60,7 @@ export function Navbar() {
           {/* ── Logo ── */}
           <Link
             to="/"
-            className={cn("flex items-center gap-2 font-display font-bold text-xl shrink-0 transition-colors duration-300", logoColor)}
+            className="flex items-center gap-2 font-display font-bold text-xl shrink-0 text-primary"
           >
             <GraduationCap className="h-6 w-6" />
             <span>PrepPath</span>
@@ -120,7 +96,7 @@ export function Navbar() {
                     <Link to="/admin/status"><Shield className="h-3.5 w-3.5" />Admin</Link>
                   </Button>
                 )}
-                <Button asChild size="sm" variant="ghost" className={cn("gap-1.5", !scrolled && isHeroPage && "text-white hover:bg-white/10")}>
+                <Button asChild size="sm" variant="ghost" className="gap-1.5">
                   <Link to={dashboardLink}>
                     <User className="h-4 w-4" />
                     {isParent ? "Parent" : "Dashboard"}
@@ -130,7 +106,7 @@ export function Navbar() {
                   size="sm"
                   variant="ghost"
                   onClick={signOut}
-                  className={cn("gap-1.5", !scrolled && isHeroPage && "text-white hover:bg-white/10")}
+                  className="gap-1.5"
                 >
                   <LogOut className="h-4 w-4" />
                   Sign Out
@@ -142,7 +118,6 @@ export function Navbar() {
                   asChild
                   size="sm"
                   variant="ghost"
-                  className={cn(!scrolled && isHeroPage && "text-white hover:bg-white/10")}
                 >
                   <Link to="/auth">Sign In</Link>
                 </Button>
@@ -155,19 +130,11 @@ export function Navbar() {
                 </Button>
               </>
             )}
-
-            {/* Small Orange 1 Indicator */}
-            <span className="text-orange-500 font-extrabold text-xs ml-1 select-none font-mono tracking-tight" title="Live Build Marker: 1">
-              1
-            </span>
           </div>
 
           {/* ── Mobile hamburger ── */}
           <button
-            className={cn(
-              "md:hidden p-2 rounded-lg transition-colors",
-              scrolled || !isHeroPage ? "text-foreground hover:bg-muted" : "text-white hover:bg-white/10"
-            )}
+            className="md:hidden p-2 rounded-lg transition-colors text-foreground hover:bg-muted"
             onClick={() => setMobileMenuOpen((o) => !o)}
             aria-label="Toggle menu"
           >

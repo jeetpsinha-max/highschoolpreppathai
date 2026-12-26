@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "./useAuth";
+import { linkParentWithCode } from "@/lib/parentLink";
 
 type AppRole = "student" | "parent" | "admin";
 
@@ -11,12 +12,6 @@ interface UserRole {
   linked_student_id: string | null;
   created_at: string;
 }
-
-export const ADMIN_WHITELIST = [
-  'jeetpsinha@gmail.com',
-  'sixersjeet@gmail.com',
-  'jsinha-28@peddie.org'
-];
 
 export function useUserRole() {
   const { user } = useAuth();
@@ -87,36 +82,21 @@ export function useUserRole() {
     }
   };
 
-  const linkStudent = async (studentEmail: string) => {
+  // Parents link with a one-time code that the student creates on their dashboard,
+  // so knowing a student's email is not enough to see their work.
+  const linkStudent = async (linkCode: string) => {
     if (!user) return { error: new Error('Not authenticated') };
-
-    try {
-      const { data: studentId, error } = await supabase.rpc(
-        'link_parent_to_student',
-        { _student_email: studentEmail }
-      );
-
-      if (error) throw error;
-      if (!studentId) return { error: new Error('Student not found with that email') };
-
-      setLinkedStudentId(studentId as string);
-      return { error: null, studentId: studentId as string };
-    } catch (error) {
-      console.error('Error linking student:', error);
-      return { error };
+    const result = await linkParentWithCode(linkCode);
+    if (result.error) {
+      console.error('Error linking student:', result.error);
+      return { error: result.error };
     }
+    setLinkedStudentId(result.studentId!);
+    return { error: null, studentId: result.studentId };
   };
 
-  const isSuperadminSession = typeof window !== 'undefined' && sessionStorage.getItem('preppath_admin_unlocked') === '0729!';
-  const isWhitelistedUser = Boolean(user?.email && ADMIN_WHITELIST.includes(user.email.toLowerCase()));
-
-  const hasRole = (role: AppRole) => {
-    if (role === 'admin' && (isSuperadminSession || isWhitelistedUser)) {
-      return true;
-    }
-    return roles.some(r => r.role === role);
-  };
-
+  // Admin comes only from the user_roles table. Never grant it in browser code, which anyone can read.
+  const hasRole = (role: AppRole) => roles.some(r => r.role === role);
   const isParent = () => hasRole('parent');
   const isStudent = () => hasRole('student');
 
@@ -126,8 +106,6 @@ export function useUserRole() {
     hasRole,
     isParent,
     isStudent,
-    isWhitelistedUser,
-    isSuperadminSession,
     linkedStudentId,
     linkStudent,
     createUserRole,

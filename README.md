@@ -40,6 +40,16 @@ npm test
 npm run build
 ```
 
+### Contact and school sign-up emails
+
+The Contact and Beta for Schools forms are emailed to PrepPath by the `send-message` edge function, using [Resend](https://resend.com). Set these as secrets in Lovable, never in `.env`:
+
+| Secret | Purpose |
+| --- | --- |
+| `RESEND_API_KEY` | Turns sending on. Without it, the forms ask the visitor to email instead |
+| `CONTACT_TO_EMAIL` | The inbox that gets the messages |
+| `CONTACT_FROM_EMAIL` | Optional sender on a domain verified at Resend, such as `PrepPath <hello@preppath.ai>`. Without it, Resend only delivers to the account owner's own address |
+
 ### API server configuration
 
 | Variable | Default | Purpose |
@@ -51,6 +61,12 @@ npm run build
 | `RATE_LIMIT_WINDOW_MS` | `3600000` | Rate-limit window length (ms) |
 
 `POST /api/gemini/ask` accepts `{ prompt, context?, systemInstruction? }` (8,000 characters combined max).
+
+### Error reports (off until you set a key)
+
+Set `VITE_SENTRY_DSN` in `.env` to have [Sentry](https://sentry.io) tell you when a page breaks for someone. The value is public by design, so it can be committed. Without it, no Sentry code is in the build.
+
+A report holds the kind of error, where in the built code it happened, the page as a route (`/schools/:id`, never which school), and the browser and system. It never holds names, emails, essays, documents, form contents, page addresses, clicks or recordings. `src/lib/errorReporting.ts` has the full list, and its tests run the real Sentry code to check it.
 
 ---
 
