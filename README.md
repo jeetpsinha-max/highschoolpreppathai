@@ -25,6 +25,12 @@ npm run dev       # web app on http://localhost:8080
 npm run server    # Gemini API server on http://localhost:3002
 ```
 
+### Page counts (off until you set a key)
+
+Set `VITE_POSTHOG_KEY` in `.env` to see in [PostHog](https://posthog.com) which pages people use. The key is public by design, so it can be committed. For a US account, also set `VITE_POSTHOG_HOST=https://us.i.posthog.com`.
+
+Each count holds the page as a route (`/schools/:id`, never which school) and a random number that is forgotten when the tab closes. It holds no names, emails, essays, form contents, clicks or recordings, and stores nothing on the device. Browsers that ask not to be tracked are skipped. See `src/lib/pageViews.ts`.
+
 ### Quality checks (all run in CI)
 
 ```bash

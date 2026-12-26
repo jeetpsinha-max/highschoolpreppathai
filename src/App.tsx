@@ -12,6 +12,7 @@ import { MobileBottomNav } from "./components/layout/MobileBottomNav";
 import { PWAInstallPrompt } from "./components/PWAInstallPrompt";
 import { GlobalOnboarding } from "./components/GlobalOnboarding";
 import { PageLoader } from "./components/PageLoader";
+import { PageViews } from "./components/PageViews";
 
 // Eagerly loaded — first paint
 import Index from "./pages/Index";
@@ -74,6 +75,7 @@ function App() {
           <Toaster />
           <Sonner />
           <BrowserRouter>
+            <PageViews />
             <GlobalOnboarding />
             <Routes>
               {/* Public */}
