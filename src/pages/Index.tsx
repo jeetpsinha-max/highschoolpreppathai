@@ -11,8 +11,8 @@ import { OnboardingNextStepCTA } from "@/components/OnboardingNextStepCTA";
 import { useState, useEffect, useRef } from "react";
 import {
   GraduationCap, Search, Sparkles, MessageSquare,
-  FileText, Target, Brain, ArrowRight, CheckCircle,
-  Trophy, Star, Users, Building2, TrendingUp,
+  FileText, Target, Brain, ArrowRight,
+  Trophy, Users, Building2, TrendingUp,
   Shield, Clock, ChevronRight
 } from "lucide-react";
 
@@ -92,30 +92,6 @@ const steps = [
   },
 ];
 
-const testimonials = [
-  {
-    name: "Sophia R.",
-    school: "Accepted to Andover '25",
-    quote: "PrepPath's AI matcher surfaced Andover as my #1 fit when I hadn't even considered it. The interview coach got me ready in a week.",
-    avatar: "SR",
-    stars: 5,
-  },
-  {
-    name: "Marcus T.",
-    school: "Accepted to Exeter '25",
-    quote: "The essay assistant understood each school's voice better than my private counselor. Worth every minute I spent on it.",
-    avatar: "MT",
-    stars: 5,
-  },
-  {
-    name: "Priya K.",
-    school: "Accepted to Choate '25",
-    quote: "I compared 12 schools side-by-side in minutes. The sports rankings feature locked in my decision. This platform is unreal.",
-    avatar: "PK",
-    stars: 5,
-  },
-];
-
 /* ─── Animated Counter ──────────────────────────────────────── */
 function AnimatedStat({ value, label, icon: Icon }: { value: string; label: string; icon: React.ElementType }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -149,14 +125,6 @@ export default function Index() {
   const { user } = useAuth();
   const { preferences } = useUserPreferences();
   const isOnboarded = !!preferences?.onboarding_completed;
-  const [email, setEmail] = useState("");
-  const [emailSubmitted, setEmailSubmitted] = useState(false);
-
-  const handleEmailSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (email) setEmailSubmitted(true);
-  };
-
   /* Authenticated returning user — show personalised dashboard prompt */
   if (user && isOnboarded) {
     return (
@@ -363,51 +331,6 @@ export default function Index() {
         </div>
       </section>
 
-      {/* ── Testimonials ──────────────────────────────────────── */}
-      <section className="py-20 md:py-28 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-14">
-            <Badge className="mb-4 bg-accent text-accent-foreground border-0">
-              Student Stories
-            </Badge>
-            <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground mb-4">
-              Real students. Real acceptances.
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            {testimonials.map((t, i) => (
-              <div
-                key={t.name}
-                className={`glass-card-light rounded-2xl p-6 border border-border hover-lift transition-all duration-300 animate-fade-in-up opacity-0`}
-                style={{ animationDelay: `${i * 120}ms`, animationFillMode: "forwards" }}
-              >
-                {/* Stars */}
-                <div className="flex gap-1 mb-4">
-                  {Array.from({ length: t.stars }).map((_, j) => (
-                    <Star key={j} className="h-4 w-4 fill-amber-400 text-amber-400" />
-                  ))}
-                </div>
-
-                <p className="text-foreground/80 text-sm leading-relaxed mb-5 italic">
-                  "{t.quote}"
-                </p>
-
-                <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white text-xs font-bold shadow-md">
-                    {t.avatar}
-                  </div>
-                  <div>
-                    <p className="font-semibold text-sm text-foreground">{t.name}</p>
-                    <p className="text-xs text-secondary font-medium">{t.school}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ── CTA Band ──────────────────────────────────────────── */}
       <section className="relative overflow-hidden mesh-hero py-20 md:py-28">
         <div className="absolute inset-0 pointer-events-none">
@@ -427,33 +350,16 @@ export default function Index() {
               <span className="gradient-text">one match away.</span>
             </h2>
             <p className="text-white/60 text-lg mb-10">
-              Join thousands of students who used PrepPath to find and get into their best-fit school.
+              Make a free account to get matched and keep track of your applications.
             </p>
 
-            {!emailSubmitted ? (
-              <form onSubmit={handleEmailSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your email"
-                  required
-                  className="flex-1 rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-white placeholder-white/40 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400/50 backdrop-blur-sm"
-                />
-                <Button
-                  type="submit"
-                  size="lg"
-                  className="bg-teal-500 hover:bg-teal-400 text-white px-8 shadow-xl shadow-teal-500/30 whitespace-nowrap"
-                >
-                  Get Started Free
-                </Button>
-              </form>
-            ) : (
-              <div className="flex items-center justify-center gap-3 text-teal-300 animate-scale-in">
-                <CheckCircle className="h-6 w-6" />
-                <span className="text-lg font-medium">You're in! Check your email.</span>
-              </div>
-            )}
+            <Button
+              asChild
+              size="lg"
+              className="bg-teal-500 hover:bg-teal-400 text-white px-8 shadow-xl shadow-teal-500/30"
+            >
+              <Link to="/auth?mode=signup">Get Started Free</Link>
+            </Button>
 
             <p className="mt-4 text-white/35 text-xs">
               No credit card required. Free forever for students.
