@@ -20,6 +20,7 @@ ALTER TABLE public.parent_link_codes ENABLE ROW LEVEL SECURITY;
 
 -- Students can see their own current code. Nobody writes the table directly;
 -- the two functions below do, as SECURITY DEFINER.
+DROP POLICY IF EXISTS "Students can view own parent link code" ON public.parent_link_codes;
 CREATE POLICY "Students can view own parent link code"
 ON public.parent_link_codes
 FOR SELECT
@@ -79,7 +80,7 @@ BEGIN
     RAISE EXCEPTION 'Not authenticated';
   END IF;
 
-  IF NOT public.has_role(auth.uid(), 'parent'::app_role) THEN
+  IF NOT private.has_role(auth.uid(), 'parent'::app_role) THEN
     RAISE EXCEPTION 'Only parent accounts can link to a student';
   END IF;
 
