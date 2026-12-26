@@ -71,7 +71,7 @@ export default function PilotProgram() {
                   Join as a Family
                 </Button>
               </Link>
-              <Link to="/beta">
+              <Link to="/beta-for-schools">
                 <Button variant="hero-outline" size="xl" className="gap-2 w-full sm:w-auto">
                   <School className="h-5 w-5" />
                   Partner as a School
@@ -215,7 +215,7 @@ export default function PilotProgram() {
             </div>
             
             <div className="mt-10">
-              <Link to="/beta">
+              <Link to="/beta-for-schools">
                 <Button variant="outline" size="lg" className="gap-2">
                   Apply as a Partner School
                   <ArrowRight className="h-4 w-4" />
@@ -317,7 +317,7 @@ export default function PilotProgram() {
                   Join as a Family
                 </Button>
               </Link>
-              <Link to="/beta">
+              <Link to="/beta-for-schools">
                 <Button variant="hero-outline" size="xl" className="gap-2 w-full sm:w-auto">
                   <School className="h-5 w-5" />
                   Partner as a School

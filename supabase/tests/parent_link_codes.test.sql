@@ -8,7 +8,8 @@ CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS
   $$ SELECT nullif(current_setting('test.uid', true), '')::uuid $$;
 CREATE TYPE public.app_role AS ENUM ('student', 'parent', 'admin');
 CREATE TABLE public.user_roles (user_id uuid, role app_role, linked_student_id uuid);
-CREATE FUNCTION public.has_role(_user_id uuid, _role app_role) RETURNS boolean
+CREATE SCHEMA private;
+CREATE FUNCTION private.has_role(_user_id uuid, _role app_role) RETURNS boolean
   LANGUAGE sql STABLE AS $$ SELECT EXISTS (SELECT 1 FROM public.user_roles WHERE user_id=_user_id AND role=_role) $$;
 CREATE FUNCTION public.link_parent_to_student(_student_email text) RETURNS uuid LANGUAGE sql AS $$ SELECT NULL::uuid $$;
 
