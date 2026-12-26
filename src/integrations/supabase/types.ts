@@ -667,8 +667,12 @@ export type Database = {
         }
         Returns: boolean
       }
-      link_parent_to_student: {
-        Args: { _student_email: string }
+      create_parent_link_code: {
+        Args: Record<PropertyKey, never>
+        Returns: { code: string; expires_at: string }[]
+      }
+      link_parent_with_code: {
+        Args: { _code: string }
         Returns: string
       }
     }
