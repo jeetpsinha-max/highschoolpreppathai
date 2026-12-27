@@ -16,6 +16,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { useUserPreferences } from "@/hooks/useUserPreferences";
 import { scoreSchoolForUser } from "@/lib/personalization";
+import { dissolve } from "@/lib/motion";
+import { PopNumber } from "@/components/Motion";
 import {
   Search, GraduationCap, Loader2, Filter, X, BookOpen, Trophy,
   Building2, BedDouble, ArrowUpDown, ArrowUp, ArrowDown,
@@ -34,6 +36,7 @@ export default function Schools() {
   const { data: schools, isLoading } = useSchools(filters);
   const { preferences } = useUserPreferences();
   const sentinelRef = useRef<HTMLDivElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
 
   // A link like /schools?search=boston opens on that search, also when this page is already open
   useEffect(() => {
@@ -42,6 +45,13 @@ export default function Schools() {
 
   const handleSearch = (search: string) => {
     setFilters({ ...filters, search });
+  };
+
+  /** The letters come apart, and the search is empty at once. */
+  const clearSearch = () => {
+    if (searchRef.current) dissolve(searchRef.current);
+    handleSearch("");
+    searchRef.current?.focus();
   };
 
   const activeFilterCount = useMemo(() => {
@@ -107,7 +117,7 @@ export default function Schools() {
         <div className="mb-4 md:mb-8">
           <h1 className="text-3xl font-bold md:text-5xl">Find a high school</h1>
           <p className="mt-2 text-lg text-muted-foreground" aria-live="polite">
-            {isLoading ? "Loading schools" : `${(schools?.length ?? 0).toLocaleString()} ${schools?.length === 1 ? "school" : "schools"} to compare`}
+            {isLoading ? "Loading schools" : <><PopNumber value={(schools?.length ?? 0).toLocaleString()} /> {schools?.length === 1 ? "school" : "schools"} to compare</>}
           </p>
         </div>
 
@@ -117,13 +127,19 @@ export default function Schools() {
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
               <Input
+                ref={searchRef}
                 type="search"
                 aria-label="Search by school, city or state"
                 placeholder="School, city or state"
-                className="h-12 pl-10"
+                className="h-12 pl-10 pr-12 [&::-webkit-search-cancel-button]:hidden"
                 value={filters.search}
                 onChange={(e) => handleSearch(e.target.value)}
               />
+              {filters.search && (
+                <Button variant="ghost" size="icon" aria-label="Clear the search" className="absolute right-0.5 top-0.5 h-11 w-11" onClick={clearSearch}>
+                  <X aria-hidden="true" />
+                </Button>
+              )}
             </div>
 
             {/* Sort */}

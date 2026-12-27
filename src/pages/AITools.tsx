@@ -171,7 +171,7 @@ export default function AITools() {
                         </h3>
                         <p className="mt-1 max-w-[65ch] text-muted-foreground">{tool.description}</p>
                       </div>
-                      <ArrowRight className="mt-1 h-5 w-5 shrink-0 text-secondary" aria-hidden="true" />
+                      <ArrowRight className="mt-1 h-5 w-5 shrink-0 text-secondary transition-transform duration-150 group-hover:translate-x-1 group-active:translate-x-1" aria-hidden="true" />
                     </Link>
                   </li>
                 ))}

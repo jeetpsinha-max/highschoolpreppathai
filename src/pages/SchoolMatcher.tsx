@@ -323,7 +323,7 @@ export default function SchoolMatcher() {
                     </h3>
                     <div className="grid gap-4 md:grid-cols-2">
                       {results.reach.map((school, i) => (
-                        <SchoolCard key={i} school={school} category="reach" />
+                        <div key={i} className="build-in" style={{ animationDelay: `${i * 60}ms` }}><SchoolCard school={school} category="reach" /></div>
                       ))}
                     </div>
                   </div>
@@ -337,7 +337,7 @@ export default function SchoolMatcher() {
                     </h3>
                     <div className="grid gap-4 md:grid-cols-2">
                       {results.target.map((school, i) => (
-                        <SchoolCard key={i} school={school} category="target" />
+                        <div key={i} className="build-in" style={{ animationDelay: `${i * 60}ms` }}><SchoolCard school={school} category="target" /></div>
                       ))}
                     </div>
                   </div>
@@ -351,7 +351,7 @@ export default function SchoolMatcher() {
                     </h3>
                     <div className="grid gap-4 md:grid-cols-2">
                       {results.safety.map((school, i) => (
-                        <SchoolCard key={i} school={school} category="safety" />
+                        <div key={i} className="build-in" style={{ animationDelay: `${i * 60}ms` }}><SchoolCard school={school} category="safety" /></div>
                       ))}
                     </div>
                   </div>

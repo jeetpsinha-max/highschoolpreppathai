@@ -1,3 +1,4 @@
+import { WorkingText } from "@/components/Motion";
 import { useState, useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -103,7 +104,7 @@ export function SportsOverviewPanel({
           </CardHeader>
           <CardContent className="flex items-center justify-center py-8">
             <Loader2 className="h-6 w-6 animate-spin text-primary mr-2" />
-            <span className="text-muted-foreground">Researching sports programs...</span>
+            <WorkingText>Researching sports programs...</WorkingText>
           </CardContent>
         </Card>
       );

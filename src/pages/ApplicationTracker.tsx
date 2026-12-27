@@ -10,6 +10,8 @@ import { ArrowLeft, CheckCircle2, Clock, FileText, GraduationCap, Plus, Sparkles
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { useToast } from "@/hooks/use-toast";
+import { DrawnCheck, PopNumber } from "@/components/Motion";
+import { confetti } from "@/lib/motion";
 
 interface ApplicationEntry {
   id: string;
@@ -112,6 +114,10 @@ export default function ApplicationTracker() {
 
   const updateStatus = (id: string, status: ApplicationEntry["status"]) => {
     setApps(apps.map((a) => (a.id === id ? { ...a, status } : a)));
+    if (status === "Accepted") {
+      const card = document.getElementById(id)?.getBoundingClientRect();
+      confetti(card ? card.left + card.width / 2 : innerWidth / 2, card ? card.top + 20 : innerHeight / 2, ["#0f766e", "#1a3a5c", "#b45309", "#b91c1c"]);
+    }
   };
 
   const avgProb = Math.round(apps.reduce((s, a) => s + a.calculatedProbability, 0) / (apps.length || 1));
@@ -141,14 +147,14 @@ export default function ApplicationTracker() {
           <Card className="bg-primary/5 border-primary/30">
             <CardContent className="p-4">
               <span className="text-sm text-muted-foreground">Total Applications</span>
-              <div className="text-3xl font-bold text-primary mt-1">{apps.length}</div>
+              <div className="text-3xl font-bold text-primary mt-1"><PopNumber value={apps.length} /></div>
             </CardContent>
           </Card>
 
           <Card>
             <CardContent className="p-4">
               <span className="text-sm text-muted-foreground">Average Acceptance Odds</span>
-              <div className="text-3xl font-bold text-green-700 dark:text-green-700 mt-1">{avgProb}%</div>
+              <div className="text-3xl font-bold text-green-700 dark:text-green-700 mt-1"><PopNumber value={`${avgProb}%`} /></div>
             </CardContent>
           </Card>
 
@@ -156,7 +162,7 @@ export default function ApplicationTracker() {
             <CardContent className="p-4">
               <span className="text-sm text-muted-foreground">Submitted</span>
               <div className="text-3xl font-bold text-secondary mt-1">
-                {apps.filter((a) => a.status === "Submitted" || a.status === "Accepted").length} / {apps.length}
+                <PopNumber value={apps.filter((a) => a.status === "Submitted" || a.status === "Accepted").length} /> / {apps.length}
               </div>
             </CardContent>
           </Card>
@@ -177,12 +183,13 @@ export default function ApplicationTracker() {
             </h2>
 
             {apps.map((app) => (
-              <Card key={app.id} className=" transition-shadow">
+              <Card key={app.id} id={app.id}>
                 <CardContent className="p-5">
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
                       <div className="flex items-center gap-2">
                         <h3 className="text-base font-bold text-foreground">{app.schoolName}</h3>
+                        {(app.status === "Submitted" || app.status === "Accepted") && <DrawnCheck className="text-green-700" />}
                         <Badge
                           variant="outline"
                           className={

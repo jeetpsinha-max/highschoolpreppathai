@@ -75,7 +75,7 @@ export default function TimelinePlanner() {
               <div>
                 <Label>Current Grade</Label>
                 <Select value={currentGrade} onValueChange={setCurrentGrade}>
-                  <SelectTrigger className="mt-1.5"><SelectValue placeholder="Select grade" /></SelectTrigger>
+                  <SelectTrigger className="mt-1.5" aria-label="Current grade"><SelectValue placeholder="Select grade" /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="5th">5th Grade</SelectItem>
                     <SelectItem value="6th">6th Grade</SelectItem>
@@ -89,7 +89,7 @@ export default function TimelinePlanner() {
               <div>
                 <Label>Application Year</Label>
                 <Select value={applicationYear} onValueChange={setApplicationYear}>
-                  <SelectTrigger className="mt-1.5"><SelectValue placeholder="Select year" /></SelectTrigger>
+                  <SelectTrigger className="mt-1.5" aria-label="Application year"><SelectValue placeholder="Select year" /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="2025-2026">2025–2026</SelectItem>
                     <SelectItem value="2026-2027">2026–2027</SelectItem>

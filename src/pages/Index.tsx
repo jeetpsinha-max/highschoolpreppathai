@@ -13,6 +13,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useSchools } from "@/hooks/useSchools";
 import { useUserPreferences } from "@/hooks/useUserPreferences";
 import { calculateOverallGrade } from "@/lib/grading";
+import { PopNumber, RevealText, Tilt } from "@/components/Motion";
 import { bestMatch, schoolOfTheDay } from "@/lib/schoolText";
 
 const tools = [
@@ -52,7 +53,7 @@ function LookUp() {
     <section className="on-navy bg-primary text-primary-foreground">
       <div className="container mx-auto grid gap-8 px-4 py-10 md:py-16 lg:grid-cols-[1fr_minmax(0,32rem)] lg:items-start lg:gap-14">
         <div className="lg:pt-6">
-          <h1 className="max-w-[14ch] text-4xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl">Find your best&#8209;fit high school</h1>
+          <h1 className="max-w-[14ch] text-4xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl"><RevealText text={"Find your best\u2011fit high school"} /></h1>
           <p className="mt-4 max-w-[46ch] text-lg text-primary-foreground/85">
             Look up the grades for 1,750+ private, boarding, magnet and selective public schools, then get help applying.
           </p>
@@ -88,10 +89,15 @@ function LookUp() {
           {isLoading ? (
             <Skeleton className="h-[26rem] w-full bg-white/15" />
           ) : shown ? (
-            <ReportCard
-              school={shown}
-              caption={found ? "Closest match to your search" : looking ? "No school by that name yet, so here is today's" : "School of the day"}
-            />
+            <Tilt>
+              {/* Another school turns the card over */}
+              <div key={shown.id} className="card-turn">
+                <ReportCard
+                  school={shown}
+                  caption={found ? "Closest match to your search" : looking ? "No school by that name yet, so here is today's" : "School of the day"}
+                />
+              </div>
+            </Tilt>
           ) : null}
         </div>
       </div>
@@ -137,9 +143,9 @@ function GradeSpread() {
               <dt className="font-display text-2xl font-bold leading-none">{letter}</dt>
               <dd className="contents">
                 <span className="block h-6 rounded-sm bg-muted" aria-hidden="true">
-                  <span className={`block h-full rounded-sm ${fill[letter]}`} style={{ width: `${Math.max(1, (count / most) * 100)}%` }} />
+                  <span className={`bar-in block h-full rounded-sm ${fill[letter]}`} style={{ width: `${Math.max(1, (count / most) * 100)}%` }} />
                 </span>
-                <span className="text-sm tabular-nums text-muted-foreground">{count.toLocaleString()} {count === 1 ? "school" : "schools"}</span>
+                <span className="text-sm tabular-nums text-muted-foreground"><PopNumber value={count.toLocaleString()} /> {count === 1 ? "school" : "schools"}</span>
               </dd>
             </div>
           ))}
@@ -198,7 +204,7 @@ export default function Index() {
                 <Link to={tool.link} className="group block h-full py-5">
                   <h3 className="flex items-center justify-between gap-3 text-xl font-bold group-hover:underline group-hover:underline-offset-4">
                     {tool.title}
-                    <ArrowRight className="h-5 w-5 shrink-0 text-secondary" aria-hidden="true" />
+                    <ArrowRight className="h-5 w-5 shrink-0 text-secondary transition-transform duration-150 group-hover:translate-x-1 group-active:translate-x-1" aria-hidden="true" />
                   </h3>
                   <p className="mt-1 text-muted-foreground">{tool.description}</p>
                 </Link>

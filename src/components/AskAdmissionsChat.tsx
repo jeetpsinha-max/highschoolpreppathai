@@ -10,7 +10,6 @@ import {
   MessageCircle, 
   X, 
   Send, 
-  Loader2, 
   GraduationCap,
   Users,
   Sparkles,
@@ -18,6 +17,7 @@ import {
   Maximize2
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { WorkingText } from "@/components/Motion";
 
 interface Message {
   id: string;
@@ -268,8 +268,8 @@ export function AskAdmissionsChat({ school }: AskAdmissionsChatProps) {
               ))}
               {isLoading && (
                 <div className="flex justify-start">
-                  <div className="bg-muted rounded-lg px-3 py-2">
-                    <Loader2 className="h-4 w-4 animate-spin" />
+                  <div className="bg-muted rounded-lg px-3 py-2 text-sm">
+                    <WorkingText>Reading up on {school.name}</WorkingText>
                   </div>
                 </div>
               )}

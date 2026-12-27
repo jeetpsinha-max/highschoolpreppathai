@@ -207,7 +207,8 @@ export default function SchoolGenerator() {
                   {results.matches.map((match, index) => (
                     <Card 
                       key={match.id} 
-                      className=" transition-all cursor-pointer group"
+                      className="build-in cursor-pointer group"
+                      style={{ animationDelay: `${Math.min(index * 60, 540)}ms` }}
                       onClick={() => navigate(`/schools/${match.id}`)}
                     >
                       <CardContent className="p-5">
