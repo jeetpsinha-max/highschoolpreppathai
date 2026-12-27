@@ -1,58 +1,48 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * PrepPath look: a school report card.
+ * Navy carries structure, one deep teal marks what you can press, and colour
+ * otherwise appears only on grades, where it has a meaning.
+ */
 @layer base {
   :root {
-    /* PrepPath Brand Colors */
     --deep-blue: 213 56% 23%;
-    --teal: 173 54% 39%;
-    --teal-light: 173 54% 49%;
-    --teal-dark: 173 54% 29%;
-    --navy: 213 56% 12%;
-    --off-white: 210 30% 97%;
-    --soft-grey: 0 0% 95%;
-    --pure-white: 0 0% 100%;
+    --teal: 173 62% 25%;
+    --teal-light: 173 50% 33%;
+    --teal-dark: 173 66% 19%;
 
-    /* Semantic Colors */
-    --background: 210 20% 98%;
-    --foreground: 213 56% 15%;
+    --background: 210 25% 97%;
+    --foreground: 213 50% 14%;
 
     --card: 0 0% 100%;
-    --card-foreground: 213 56% 15%;
+    --card-foreground: 213 50% 14%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 213 56% 15%;
+    --popover-foreground: 213 50% 14%;
 
     --primary: 213 56% 23%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 173 54% 39%;
+    --secondary: 173 62% 25%;
     --secondary-foreground: 0 0% 100%;
 
-    --muted: 210 20% 96%;
-    --muted-foreground: 213 20% 45%;
+    --muted: 212 24% 94%;
+    --muted-foreground: 213 18% 37%;
 
-    --accent: 173 54% 95%;
-    --accent-foreground: 173 54% 25%;
+    --accent: 173 30% 92%;
+    --accent-foreground: 173 66% 19%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 0 68% 44%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 213 20% 90%;
-    --input: 213 20% 90%;
-    --ring: 173 54% 39%;
+    --border: 213 20% 85%;
+    --input: 213 14% 57%;
+    --ring: 173 62% 25%;
 
-    --radius: 0.75rem;
-
-    /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
-    --gradient-hero: linear-gradient(160deg, hsl(213 56% 10%) 0%, hsl(213 56% 20%) 40%, hsl(173 54% 22%) 100%);
-    --gradient-card: linear-gradient(135deg, hsl(0 0% 100%) 0%, hsl(210 20% 99%) 100%);
-    --gradient-teal: linear-gradient(135deg, hsl(var(--teal)) 0%, hsl(var(--teal-light)) 100%);
-    --gradient-navy-teal: linear-gradient(135deg, hsl(213 56% 12%) 0%, hsl(173 54% 28%) 100%);
+    --radius: 0.375rem;
   }
 
   * {
@@ -60,175 +50,41 @@
   }
 
   body {
-    @apply bg-background text-foreground;
-    font-family: 'Inter', sans-serif;
+    @apply bg-background font-sans text-foreground;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Poppins', sans-serif;
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  :where(a, button, [role="button"]):focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  .on-navy :where(a, button):focus-visible {
+    outline-color: white;
   }
 }
 
-/* ─── Animations ────────────────────────────────────────────── */
 @keyframes fade-in {
   from { opacity: 0; }
   to   { opacity: 1; }
 }
 
-@keyframes fade-in-up {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fade-in-down {
-  from { opacity: 0; transform: translateY(-16px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(-10px); }
-}
-
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 0 0 hsla(173, 54%, 39%, 0); }
-  50%       { box-shadow: 0 0 28px 6px hsla(173, 54%, 39%, 0.25); }
-}
-
-@keyframes shimmer {
-  0%   { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
-@keyframes ticker-scroll {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-@keyframes mesh-move {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33%       { transform: translate(30px, -20px) scale(1.05); }
-  66%       { transform: translate(-20px, 20px) scale(0.97); }
-}
-
-@keyframes count-up {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes slide-in-right {
-  from { opacity: 0; transform: translateX(40px); }
-  to   { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes scale-in {
-  from { opacity: 0; transform: scale(0.92); }
-  to   { opacity: 1; transform: scale(1); }
-}
-
-/* ─── Animation Utilities ───────────────────────────────────── */
 @layer utilities {
-  .animate-fade-in          { animation: fade-in 0.5s ease-out forwards; }
-  .animate-fade-in-up       { animation: fade-in-up 0.6s ease-out forwards; }
-  .animate-fade-in-down     { animation: fade-in-down 0.5s ease-out forwards; }
-  .animate-float            { animation: float 4s ease-in-out infinite; }
-  .animate-pulse-glow       { animation: pulse-glow 2.5s ease-in-out infinite; }
-  .animate-shimmer          { animation: shimmer 2s linear infinite; }
-  .animate-ticker           { animation: ticker-scroll 30s linear infinite; }
-  .animate-mesh             { animation: mesh-move 12s ease-in-out infinite; }
-  .animate-count-up         { animation: count-up 0.7s ease-out forwards; }
-  .animate-scale-in         { animation: scale-in 0.5s ease-out forwards; }
-  .animate-slide-in-right   { animation: slide-in-right 0.6s ease-out forwards; }
+  .scrollbar-hide { scrollbar-width: none; }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+}
 
-  /* Delay utilities */
-  .animation-delay-100  { animation-delay: 100ms; }
-  .animation-delay-200  { animation-delay: 200ms; }
-  .animation-delay-300  { animation-delay: 300ms; }
-  .animation-delay-400  { animation-delay: 400ms; }
-  .animation-delay-500  { animation-delay: 500ms; }
-  .animation-delay-600  { animation-delay: 600ms; }
-  .animation-delay-700  { animation-delay: 700ms; }
-  .animation-delay-800  { animation-delay: 800ms; }
-
-  /* Glassmorphism */
-  .glass-card {
-    background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-  }
-
-  .glass-card-light {
-    background: rgba(255, 255, 255, 0.7);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-  }
-
-  /* Gradient Text */
-  .gradient-text {
-    background: linear-gradient(135deg, hsl(173 54% 55%) 0%, hsl(173 54% 75%) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .gradient-text-gold {
-    background: linear-gradient(135deg, #f5c518 0%, #ffd700 50%, #f5c518 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  /* Hover effects */
-  .hover-lift {
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-  }
-  .hover-lift:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 20px 40px -8px rgba(0, 0, 0, 0.18);
-  }
-
-  .hover-glow:hover {
-    box-shadow: 0 0 24px 4px hsla(173, 54%, 39%, 0.2);
-  }
-
-  /* Shimmer skeleton */
-  .skeleton-shimmer {
-    background: linear-gradient(90deg,
-      hsl(210 20% 94%) 25%,
-      hsl(210 20% 88%) 50%,
-      hsl(210 20% 94%) 75%
-    );
-    background-size: 200% 100%;
-    animation: shimmer 1.5s ease-in-out infinite;
-  }
-
-  /* Mesh hero background */
-  .mesh-hero {
-    background-color: hsl(213 56% 12%);
-    background-image:
-      radial-gradient(ellipse at 20% 50%, hsla(173, 54%, 35%, 0.4) 0%, transparent 60%),
-      radial-gradient(ellipse at 80% 20%, hsla(213, 70%, 35%, 0.35) 0%, transparent 55%),
-      radial-gradient(ellipse at 60% 80%, hsla(173, 40%, 25%, 0.3) 0%, transparent 50%);
-  }
-
-  /* Noise texture overlay */
-  .noise-overlay::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-    pointer-events: none;
-    opacity: 0.04;
-  }
-
-  /* Stat card number */
-  .stat-number {
-    font-family: 'Poppins', sans-serif;
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

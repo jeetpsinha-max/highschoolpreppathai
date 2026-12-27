@@ -207,18 +207,32 @@ export const getOverallGradeColor = (grade: string | null): string => {
   }
   
   if (grade.startsWith('A')) {
-    return 'bg-gradient-to-br from-emerald-500 to-emerald-600 text-white shadow-emerald-500/25';
+    return 'bg-emerald-700 text-white';
   }
   if (grade.startsWith('B')) {
-    return 'bg-gradient-to-br from-blue-500 to-blue-600 text-white shadow-blue-500/25';
+    return 'bg-blue-700 text-white';
   }
   if (grade.startsWith('C')) {
-    return 'bg-gradient-to-br from-yellow-500 to-yellow-600 text-white shadow-yellow-500/25';
+    return 'bg-amber-700 text-white';
   }
   if (grade.startsWith('D')) {
-    return 'bg-gradient-to-br from-orange-500 to-orange-600 text-white shadow-orange-500/25';
+    return 'bg-orange-700 text-white';
   }
-  return 'bg-gradient-to-br from-red-500 to-red-600 text-white shadow-red-500/25';
+  return 'bg-red-700 text-white';
+};
+
+/**
+ * Get the text colour for a grade written straight on a white card
+ */
+export const getGradeInk = (grade: string | null): string => {
+  switch (grade?.[0]) {
+    case 'A': return 'text-emerald-800';
+    case 'B': return 'text-blue-800';
+    case 'C': return 'text-amber-800';
+    case 'D': return 'text-orange-800';
+    case 'F': return 'text-red-800';
+    default: return 'text-muted-foreground';
+  }
 };
 
 /**

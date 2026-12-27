@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { useSearchParams, Link } from "react-router-dom";
-import { Helmet } from "react-helmet";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
@@ -112,20 +111,11 @@ export default function ImproveChances() {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <Helmet>
-        <title>Improve Your Chances - PrepPath AI</title>
-        <meta name="description" content="Get personalized strategies and recommendations to improve your admission chances at your target school." />
-      </Helmet>
-      
       <Navbar />
       
       <main className="flex-1 container mx-auto px-4 py-8">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-8">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-500 text-sm font-medium mb-4">
-              <TrendingUp className="h-4 w-4" />
-              Strategic Planning
-            </div>
             <h1 className="text-3xl md:text-4xl font-bold mb-3">Improve Your Chances</h1>
             <p className="text-muted-foreground max-w-2xl mx-auto">
               Get a personalized action plan with strategic insights, recommendations, 
@@ -195,7 +185,7 @@ export default function ImproveChances() {
           ) : (
             <div className="space-y-6">
               {/* Header */}
-              <Card className="bg-gradient-to-br from-emerald-500/10 to-teal/5 border-emerald-500/20">
+              <Card className="bg-card">
                 <CardContent className="pt-6">
                   <div className="flex items-start justify-between">
                     <div>
@@ -237,7 +227,7 @@ export default function ImproveChances() {
                     <ul className="space-y-1">
                       {plan.schoolInsights.standoutFactors.map((factor, i) => (
                         <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
-                          <CheckCircle2 className="h-4 w-4 text-emerald-500 mt-0.5 flex-shrink-0" />
+                          <CheckCircle2 className="h-4 w-4 text-emerald-700 mt-0.5 flex-shrink-0" />
                           {factor}
                         </li>
                       ))}
@@ -250,7 +240,7 @@ export default function ImproveChances() {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <GraduationCap className="h-5 w-5 text-blue-500" />
+                    <GraduationCap className="h-5 w-5 text-blue-700" />
                     Academic Recommendations
                   </CardTitle>
                 </CardHeader>
@@ -261,7 +251,7 @@ export default function ImproveChances() {
                       <ul className="space-y-1">
                         {plan.academicRecommendations.coursesToTake.map((course, i) => (
                           <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
-                            <BookOpen className="h-4 w-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                            <BookOpen className="h-4 w-4 text-blue-700 mt-0.5 flex-shrink-0" />
                             {course}
                           </li>
                         ))}
@@ -272,7 +262,7 @@ export default function ImproveChances() {
                       <ul className="space-y-1">
                         {plan.academicRecommendations.subjectsToStrengthen.map((subject, i) => (
                           <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
-                            <Lightbulb className="h-4 w-4 text-amber-500 mt-0.5 flex-shrink-0" />
+                            <Lightbulb className="h-4 w-4 text-amber-700 mt-0.5 flex-shrink-0" />
                             {subject}
                           </li>
                         ))}
@@ -293,7 +283,7 @@ export default function ImproveChances() {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <Users className="h-5 w-5 text-purple-500" />
+                    <Users className="h-5 w-5 text-secondary" />
                     Extracurricular Recommendations
                   </CardTitle>
                 </CardHeader>
@@ -315,7 +305,7 @@ export default function ImproveChances() {
                       <ul className="space-y-1">
                         {plan.extracurricularRecommendations.leadershipOpportunities.map((opp, i) => (
                           <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
-                            <Award className="h-4 w-4 text-purple-500 mt-0.5 flex-shrink-0" />
+                            <Award className="h-4 w-4 text-secondary mt-0.5 flex-shrink-0" />
                             {opp}
                           </li>
                         ))}
@@ -335,7 +325,7 @@ export default function ImproveChances() {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <FileText className="h-5 w-5 text-orange-500" />
+                    <FileText className="h-5 w-5 text-orange-700" />
                     Application Strategy
                   </CardTitle>
                 </CardHeader>
@@ -345,7 +335,7 @@ export default function ImproveChances() {
                     <ul className="space-y-1">
                       {plan.applicationStrategy.essayTopics.map((topic, i) => (
                         <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
-                          <FileText className="h-4 w-4 text-orange-500 mt-0.5 flex-shrink-0" />
+                          <FileText className="h-4 w-4 text-orange-700 mt-0.5 flex-shrink-0" />
                           {topic}
                         </li>
                       ))}
@@ -359,7 +349,7 @@ export default function ImproveChances() {
                     <ul className="space-y-1">
                       {plan.applicationStrategy.interviewTips.map((tip, i) => (
                         <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
-                          <CheckCircle2 className="h-4 w-4 text-emerald-500 mt-0.5 flex-shrink-0" />
+                          <CheckCircle2 className="h-4 w-4 text-emerald-700 mt-0.5 flex-shrink-0" />
                           {tip}
                         </li>
                       ))}

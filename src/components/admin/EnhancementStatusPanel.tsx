@@ -125,19 +125,19 @@ export function EnhancementStatusPanel() {
             label="Cached"
             value={stats?.enhancedCount || 0}
             subtext={`${cachedPercentage}%`}
-            color="text-green-500"
+            color="text-green-700"
           />
           <StatCard
             icon={<Clock className="h-5 w-5" />}
             label="Fresh (< 30 days)"
             value={stats?.recentCount || 0}
-            color="text-blue-500"
+            color="text-blue-700"
           />
           <StatCard
             icon={<AlertTriangle className="h-5 w-5" />}
             label="Stale"
             value={stats?.staleCount || 0}
-            color="text-amber-500"
+            color="text-amber-700"
           />
         </div>
 
@@ -174,8 +174,8 @@ export function EnhancementStatusPanel() {
         {/* Pending Notice */}
         {stats?.pendingCount && stats.pendingCount > 0 && (
           <div className="flex items-center gap-2 p-3 rounded-lg bg-amber-500/10 border border-amber-500/20">
-            <AlertTriangle className="h-4 w-4 text-amber-500" />
-            <p className="text-sm text-amber-700 dark:text-amber-400">
+            <AlertTriangle className="h-4 w-4 text-amber-700" />
+            <p className="text-sm text-amber-700 dark:text-amber-700">
               {stats.pendingCount} school{stats.pendingCount > 1 ? 's' : ''} pending initial enhancement
             </p>
           </div>

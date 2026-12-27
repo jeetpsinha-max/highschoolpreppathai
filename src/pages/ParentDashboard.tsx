@@ -238,7 +238,7 @@ const ParentDashboard = () => {
               <Card className="border-yellow-500/50 bg-yellow-500/5">
                 <CardContent className="py-4">
                   <div className="flex items-center gap-3">
-                    <Clock className="h-5 w-5 text-yellow-600" />
+                    <Clock className="h-5 w-5 text-amber-700" />
                     <div>
                       <p className="font-semibold text-yellow-700">
                         {upcomingDeadlines.length} Deadline{upcomingDeadlines.length > 1 ? 's' : ''} This Week
@@ -259,7 +259,7 @@ const ParentDashboard = () => {
           <Card>
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
-                <Heart className="h-8 w-8 text-red-500" />
+                <Heart className="h-8 w-8 text-red-700" />
                 <div>
                   <p className="text-2xl font-bold">{studentData?.savedSchools.length || 0}</p>
                   <p className="text-sm text-muted-foreground">Saved Schools</p>
@@ -270,7 +270,7 @@ const ParentDashboard = () => {
           <Card>
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
-                <FileText className="h-8 w-8 text-blue-500" />
+                <FileText className="h-8 w-8 text-blue-700" />
                 <div>
                   <p className="text-2xl font-bold">{essays.length}</p>
                   <p className="text-sm text-muted-foreground">Essays</p>
@@ -281,7 +281,7 @@ const ParentDashboard = () => {
           <Card>
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
-                <CheckCircle2 className="h-8 w-8 text-green-500" />
+                <CheckCircle2 className="h-8 w-8 text-green-700" />
                 <div>
                   <p className="text-2xl font-bold">
                     {checklistItems.filter(i => i.completed).length}/{checklistItems.length}
@@ -294,7 +294,7 @@ const ParentDashboard = () => {
           <Card>
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
-                <Mic className="h-8 w-8 text-purple-500" />
+                <Mic className="h-8 w-8 text-secondary" />
                 <div>
                   <p className="text-2xl font-bold">
                     {getAverageScore(studentData?.interviewSessions || []) ?? '-'}%
@@ -307,7 +307,7 @@ const ParentDashboard = () => {
           <Card>
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
-                <BookOpen className="h-8 w-8 text-orange-500" />
+                <BookOpen className="h-8 w-8 text-orange-700" />
                 <div>
                   <p className="text-2xl font-bold">
                     {getAverageScore(studentData?.ssatPractice || []) ?? '-'}%

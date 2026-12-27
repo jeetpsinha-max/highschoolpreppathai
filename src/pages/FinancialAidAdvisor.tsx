@@ -108,13 +108,13 @@ Based on your estimated household income of **$${householdIncome.toLocaleString(
       <div className="container mx-auto px-4 py-8 max-w-5xl">
         {/* Title */}
         <div className="flex items-center gap-3 mb-8">
-          <div className="h-12 w-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-green-600 flex items-center justify-center text-white shadow-lg">
+          <div className="h-12 w-12 shrink-0 rounded-md bg-secondary flex items-center justify-center text-white">
             <DollarSign className="h-6 w-6" />
           </div>
           <div>
             <div className="flex items-center gap-2">
               <h1 className="font-display text-2xl font-bold text-foreground">Financial Aid & Scholarship Advisor</h1>
-              <Badge variant="outline" className="border-emerald-500/40 text-emerald-600 dark:text-emerald-400">
+              <Badge variant="outline" className="border-border text-emerald-700 dark:text-emerald-700">
                 <Sparkles className="w-3 h-3 mr-1" /> Net Price Estimator
               </Badge>
             </div>
@@ -126,14 +126,14 @@ Based on your estimated household income of **$${householdIncome.toLocaleString(
         <Card className="mb-8 border-emerald-500/30 bg-emerald-500/5">
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center gap-2">
-              <Calculator className="h-4 w-4 text-emerald-600 dark:text-emerald-400" /> Interactive Boarding School Net Price Calculator
+              <Calculator className="h-4 w-4 text-emerald-700 dark:text-emerald-700" /> Interactive Boarding School Net Price Calculator
             </CardTitle>
             <CardDescription className="text-xs">Estimate your family's out-of-pocket tuition cost after need-based grants</CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div>
-                <Label className="text-xs font-semibold uppercase">Household Income: ${householdIncome.toLocaleString()}</Label>
+                <Label className="text-xs font-semibold">Household Income: ${householdIncome.toLocaleString()}</Label>
                 <input
                   type="range"
                   min={40000}
@@ -146,7 +146,7 @@ Based on your estimated household income of **$${householdIncome.toLocaleString(
               </div>
 
               <div>
-                <Label className="text-xs font-semibold uppercase">Full Boarding Tuition: ${tuitionCost.toLocaleString()}</Label>
+                <Label className="text-xs font-semibold">Full Boarding Tuition: ${tuitionCost.toLocaleString()}</Label>
                 <input
                   type="range"
                   min={45000}
@@ -159,7 +159,7 @@ Based on your estimated household income of **$${householdIncome.toLocaleString(
               </div>
 
               <div>
-                <Label className="text-xs font-semibold uppercase">Number of Dependents</Label>
+                <Label className="text-xs font-semibold">Number of Dependents</Label>
                 <Select value={String(numDependents)} onValueChange={(v) => setNumDependents(Number(v))}>
                   <SelectTrigger className="mt-1.5 text-xs">
                     <SelectValue />
@@ -176,23 +176,23 @@ Based on your estimated household income of **$${householdIncome.toLocaleString(
 
             {/* Estimator Results Bar */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 border-t border-emerald-500/20">
-              <div className="bg-background p-4 rounded-xl border text-center">
-                <span className="text-xs text-muted-foreground font-semibold uppercase">Estimated Need Grant Aid</span>
-                <div className="text-2xl font-bold font-mono text-emerald-600 dark:text-emerald-400 mt-1">
+              <div className="bg-background p-4 rounded-md border text-center">
+                <span className="text-xs text-muted-foreground font-semibold">Estimated Need Grant Aid</span>
+                <div className="text-2xl font-bold tabular-nums text-emerald-700 dark:text-emerald-700 mt-1">
                   ${aidEst.finalGrant.toLocaleString()} <span className="text-xs font-normal">/yr</span>
                 </div>
               </div>
 
-              <div className="bg-background p-4 rounded-xl border text-center">
-                <span className="text-xs text-muted-foreground font-semibold uppercase">Net Out-of-Pocket Cost</span>
-                <div className="text-2xl font-bold font-mono text-primary mt-1">
+              <div className="bg-background p-4 rounded-md border text-center">
+                <span className="text-xs text-muted-foreground font-semibold">Net Out-of-Pocket Cost</span>
+                <div className="text-2xl font-bold tabular-nums text-primary mt-1">
                   ${aidEst.netFamilyCost.toLocaleString()} <span className="text-xs font-normal">/yr</span>
                 </div>
               </div>
 
-              <div className="bg-background p-4 rounded-xl border text-center">
-                <span className="text-xs text-muted-foreground font-semibold uppercase">Tuition Offset</span>
-                <div className="text-2xl font-bold font-mono text-amber-500 mt-1">
+              <div className="bg-background p-4 rounded-md border text-center">
+                <span className="text-xs text-muted-foreground font-semibold">Tuition Offset</span>
+                <div className="text-2xl font-bold tabular-nums text-amber-700 mt-1">
                   {aidEst.discountPct}% <span className="text-xs font-normal">Discount</span>
                 </div>
               </div>

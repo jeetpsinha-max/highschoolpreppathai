@@ -244,7 +244,7 @@ export function UrlCleaner() {
                         {r.success ? <CheckCircle className="h-3 w-3 text-primary flex-shrink-0" /> : <AlertTriangle className="h-3 w-3 text-destructive flex-shrink-0" />}
                         <span className="truncate font-medium">{r.name}</span>
                       </span>
-                      <Badge variant={meta.variant} className="text-[10px] flex-shrink-0">{meta.label}</Badge>
+                      <Badge variant={meta.variant} className="text-xs flex-shrink-0">{meta.label}</Badge>
                     </div>
                     {r.success && r.outcome === 'cleaned' && (
                       <div className="flex items-center gap-1 text-muted-foreground truncate">
@@ -255,7 +255,7 @@ export function UrlCleaner() {
                     )}
                     {r.success && r.locationChanges?.map((lc) => (
                       <div key={lc.field} className="flex items-center gap-1 text-muted-foreground truncate">
-                        <span className="uppercase text-[9px] font-semibold text-primary flex-shrink-0">{lc.field}</span>
+                        <span className="text-xs font-semibold text-primary flex-shrink-0">{lc.field}</span>
                         <span className="truncate line-through">{lc.from ?? '—'}</span>
                         <ArrowRight className="h-3 w-3 flex-shrink-0" />
                         <span className="truncate text-foreground">{lc.to ?? '—'}</span>
@@ -272,7 +272,7 @@ export function UrlCleaner() {
         {duplicates && (
           <div className="space-y-2">
             <div className="flex items-center gap-2 text-sm font-medium">
-              <Copy className="h-4 w-4 text-amber-500" />
+              <Copy className="h-4 w-4 text-amber-700" />
               {duplicates.length} shared-domain groups
               {duplicates.length === 0 && <span className="text-muted-foreground font-normal">— no duplicates found</span>}
             </div>
@@ -280,8 +280,8 @@ export function UrlCleaner() {
               {duplicates.map((g) => (
                 <div key={g.domainKey} className="border rounded-lg p-2 space-y-1">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-mono font-medium">{g.domainKey}</span>
-                    <Badge variant="outline" className="text-[10px]">{g.count} schools</Badge>
+                    <span className="text-xs tabular-nums font-medium">{g.domainKey}</span>
+                    <Badge variant="outline" className="text-xs">{g.count} schools</Badge>
                   </div>
                   {g.schools.map((s) => (
                     <div key={s.id} className="flex items-center justify-between gap-2 text-xs text-muted-foreground pl-2">

@@ -283,7 +283,7 @@ export default function SSATPractice() {
               {sections.map((s) => (
                 <Card
                   key={s.id}
-                  className="cursor-pointer hover:shadow-lg transition-all border-border/60 hover:border-primary/40 group"
+                  className="cursor-pointer transition-all border-border/60 hover:border-primary/40 group"
                   onClick={() => startPractice(s.id)}
                 >
                   <CardHeader className="text-center">
@@ -307,7 +307,7 @@ export default function SSATPractice() {
           ) : practiceData ? (
             <div className="space-y-6">
               <div className="flex items-center justify-between">
-                <Badge variant="outline" className="text-sm px-4 py-1 font-mono">
+                <Badge variant="outline" className="text-sm px-4 py-1 tabular-nums">
                   {sections.find((s) => s.id === section)?.name} (500–800 Score Scale)
                 </Badge>
                 <Button variant="outline" onClick={resetPractice} size="sm">
@@ -317,24 +317,24 @@ export default function SSATPractice() {
 
               {/* Score Results Card on Submit */}
               {submitted && sectionScaledScore !== null && (
-                <Card className="border-primary/40 bg-gradient-to-r from-primary/5 via-background to-primary/5">
+                <Card className="bg-card">
                   <CardContent className="py-6 space-y-4">
                     <div className="flex items-center justify-between border-b pb-4">
                       <div>
-                        <span className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">Section Score</span>
-                        <div className="text-3xl font-bold font-mono text-primary mt-0.5">
+                        <span className="text-sm text-muted-foreground">Section Score</span>
+                        <div className="text-3xl font-bold tabular-nums text-primary mt-0.5">
                           {sectionScaledScore} <span className="text-sm text-muted-foreground font-normal">/ 800</span>
                         </div>
                       </div>
                       <div className="text-center">
-                        <span className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">Projected Composite</span>
-                        <div className="text-3xl font-bold font-mono text-amber-500 mt-0.5">
+                        <span className="text-sm text-muted-foreground">Projected Composite</span>
+                        <div className="text-3xl font-bold tabular-nums text-amber-700 mt-0.5">
                           {totalCompositeEstimate} <span className="text-sm text-muted-foreground font-normal">/ 2400</span>
                         </div>
                       </div>
                       <div className="text-right">
-                        <span className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">Percentile Rank</span>
-                        <div className="text-3xl font-bold font-mono text-green-600 dark:text-green-400 mt-0.5">
+                        <span className="text-sm text-muted-foreground">Percentile Rank</span>
+                        <div className="text-3xl font-bold tabular-nums text-green-700 dark:text-green-700 mt-0.5">
                           {percentileEstimate}th <span className="text-xs text-muted-foreground font-normal">Percentile</span>
                         </div>
                       </div>
@@ -352,7 +352,7 @@ export default function SSATPractice() {
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-sm text-muted-foreground leading-relaxed whitespace-pre-wrap font-serif bg-muted/30 p-4 rounded-xl border">
+                    <p className="text-sm text-muted-foreground leading-relaxed whitespace-pre-wrap font-serif bg-muted/30 p-4 rounded-md border">
                       {practiceData.passage}
                     </p>
                   </CardContent>
@@ -369,7 +369,7 @@ export default function SSATPractice() {
                       </span>
                       <div>
                         {q.type && (
-                          <Badge variant="secondary" className="text-[10px] mb-1 font-mono">
+                          <Badge variant="secondary" className="text-xs mb-1 tabular-nums">
                             {q.type}
                           </Badge>
                         )}
@@ -405,15 +405,15 @@ export default function SSATPractice() {
                             <Label htmlFor={`q${q.id}-${optionLetter}`} className="flex-grow cursor-pointer font-normal">
                               {option}
                             </Label>
-                            {submitted && isCorrect && <CheckCircle className="h-4 w-4 text-green-600 shrink-0" />}
-                            {submitted && isSelected && !isCorrect && <XCircle className="h-4 w-4 text-red-600 shrink-0" />}
+                            {submitted && isCorrect && <CheckCircle className="h-4 w-4 text-green-700 shrink-0" />}
+                            {submitted && isSelected && !isCorrect && <XCircle className="h-4 w-4 text-red-700 shrink-0" />}
                           </div>
                         );
                       })}
                     </RadioGroup>
 
                     {submitted && (
-                      <div className="mt-4 p-4 bg-muted/60 border rounded-xl text-xs space-y-1">
+                      <div className="mt-4 p-4 bg-muted/60 border rounded-md text-xs space-y-1">
                         <span className="font-semibold text-foreground">SSAT Solution Rationale:</span>
                         <p className="text-muted-foreground leading-relaxed">{q.explanation}</p>
                       </div>

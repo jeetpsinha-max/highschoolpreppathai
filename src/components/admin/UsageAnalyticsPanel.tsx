@@ -57,7 +57,7 @@ export function UsageAnalyticsPanel() {
         <div>
           <div className="flex items-center gap-2">
             <CardTitle className="text-xl font-bold">PrepPath Website & Visitor Analytics</CardTitle>
-            <Badge variant="outline" className="bg-emerald-500/10 text-emerald-600 border-emerald-500/20 font-bold">
+            <Badge variant="outline" className="bg-emerald-500/10 text-emerald-700 border-emerald-500/20 font-bold">
               <ShieldCheck className="w-3.5 h-3.5 mr-1" /> Live Telemetry
             </Badge>
           </div>
@@ -78,40 +78,40 @@ export function UsageAnalyticsPanel() {
       <CardContent className="space-y-6">
         {/* KPI Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          <div className="p-4 rounded-xl bg-muted/40 border border-border/40">
+          <div className="p-4 rounded-md bg-muted/40 border border-border/40">
             <div className="flex items-center justify-between text-muted-foreground text-xs font-semibold">
               <span>Unique Visitors</span>
               <Users className="w-4 h-4 text-primary" />
             </div>
             <div className="text-2xl font-extrabold mt-1">{metrics.totalVisits.toLocaleString()}</div>
-            <div className="text-[11px] text-emerald-600 font-medium mt-1">↑ +21.4% this month</div>
+            <div className="text-xs text-emerald-700 font-medium mt-1">↑ +21.4% this month</div>
           </div>
 
-          <div className="p-4 rounded-xl bg-muted/40 border border-border/40">
+          <div className="p-4 rounded-md bg-muted/40 border border-border/40">
             <div className="flex items-center justify-between text-muted-foreground text-xs font-semibold">
               <span>Page Views</span>
               <Eye className="w-4 h-4 text-primary" />
             </div>
             <div className="text-2xl font-extrabold mt-1">{metrics.pageViews.toLocaleString()}</div>
-            <div className="text-[11px] text-muted-foreground mt-1">~4.8 pages / user</div>
+            <div className="text-xs text-muted-foreground mt-1">~4.8 pages / user</div>
           </div>
 
-          <div className="p-4 rounded-xl bg-muted/40 border border-border/40">
+          <div className="p-4 rounded-md bg-muted/40 border border-border/40">
             <div className="flex items-center justify-between text-muted-foreground text-xs font-semibold">
               <span>AI Evaluations</span>
-              <Sparkles className="w-4 h-4 text-amber-500" />
+              <Sparkles className="w-4 h-4 text-amber-700" />
             </div>
             <div className="text-2xl font-extrabold mt-1">{metrics.aiQueries.toLocaleString()}</div>
-            <div className="text-[11px] text-primary font-medium mt-1">Essays & SSAT</div>
+            <div className="text-xs text-primary font-medium mt-1">Essays & SSAT</div>
           </div>
 
-          <div className="p-4 rounded-xl bg-muted/40 border border-border/40">
+          <div className="p-4 rounded-md bg-muted/40 border border-border/40">
             <div className="flex items-center justify-between text-muted-foreground text-xs font-semibold">
               <span>Avg. Duration</span>
-              <Clock className="w-4 h-4 text-teal-500" />
+              <Clock className="w-4 h-4 text-secondary" />
             </div>
             <div className="text-2xl font-extrabold mt-1">4m 18s</div>
-            <div className="text-[11px] text-emerald-600 font-medium mt-1">High engagement</div>
+            <div className="text-xs text-emerald-700 font-medium mt-1">High engagement</div>
           </div>
         </div>
 
@@ -128,7 +128,7 @@ export function UsageAnalyticsPanel() {
                 <div key={i} className="space-y-1">
                   <div className="flex justify-between text-xs font-medium">
                     <span>{f.name}</span>
-                    <span className="text-muted-foreground font-mono">{f.views} views ({f.percentage}%)</span>
+                    <span className="text-muted-foreground tabular-nums">{f.views} views ({f.percentage}%)</span>
                   </div>
                   <div className="h-1.5 w-full bg-muted rounded-full overflow-hidden">
                     <div className="h-full bg-primary rounded-full transition-all duration-500" style={{ width: `${f.percentage * 2.5}%` }} />
@@ -141,16 +141,16 @@ export function UsageAnalyticsPanel() {
           {/* Live Visitor Feed */}
           <div className="space-y-3">
             <h4 className="text-sm font-bold flex items-center gap-1.5">
-              <Globe className="w-4 h-4 text-emerald-500" /> Recent Live Visitor Activity
+              <Globe className="w-4 h-4 text-emerald-700" /> Recent Live Visitor Activity
             </h4>
             <div className="space-y-2">
               {metrics.recentVisitors.map(v => (
                 <div key={v.id} className="p-2.5 rounded-lg bg-muted/30 border border-border/40 flex items-center justify-between text-xs">
                   <div>
                     <div className="font-semibold text-foreground">{v.path}</div>
-                    <div className="text-[11px] text-muted-foreground">{v.location} • {v.device}</div>
+                    <div className="text-xs text-muted-foreground">{v.location} • {v.device}</div>
                   </div>
-                  <span className="font-mono text-[10px] text-muted-foreground">{v.time}</span>
+                  <span className="tabular-nums text-xs text-muted-foreground">{v.time}</span>
                 </div>
               ))}
             </div>

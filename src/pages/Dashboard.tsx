@@ -277,7 +277,7 @@ const Dashboard = () => {
         <div className="mb-6 md:mb-8">
           <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-1 md:mb-2">
             {preferences?.grade_level
-              ? `Welcome back, ${preferences.grade_level} Grader! 👋`
+              ? `Welcome back, ${preferences.grade_level} Grader`
               : 'Your Dashboard'}
           </h1>
           <p className="text-sm md:text-base text-muted-foreground">
@@ -318,7 +318,7 @@ const Dashboard = () => {
           <Card>
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
-                <Heart className="h-8 w-8 text-red-500" />
+                <Heart className="h-8 w-8 text-red-700" />
                 <div>
                   <p className="text-2xl font-bold">{savedSchools.length}</p>
                   <p className="text-sm text-muted-foreground">Saved Schools</p>
@@ -329,7 +329,7 @@ const Dashboard = () => {
           <Card>
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
-                <FileText className="h-8 w-8 text-blue-500" />
+                <FileText className="h-8 w-8 text-blue-700" />
                 <div>
                   <p className="text-2xl font-bold">{essays.length}</p>
                   <p className="text-sm text-muted-foreground">Essays</p>
@@ -340,7 +340,7 @@ const Dashboard = () => {
           <Card>
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
-                <ClipboardList className="h-8 w-8 text-green-500" />
+                <ClipboardList className="h-8 w-8 text-green-700" />
                 <div>
                   <p className="text-2xl font-bold">
                     {checklistItems.filter(i => i.completed).length}/{checklistItems.length}
@@ -364,7 +364,7 @@ const Dashboard = () => {
           <Card>
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
-                <Mic className="h-8 w-8 text-purple-500" />
+                <Mic className="h-8 w-8 text-secondary" />
                 <div>
                   <p className="text-2xl font-bold">{getAverageInterviewScore() ?? '-'}%</p>
                   <p className="text-sm text-muted-foreground">Avg Interview</p>
@@ -375,7 +375,7 @@ const Dashboard = () => {
           <Card>
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
-                <BookOpen className="h-8 w-8 text-orange-500" />
+                <BookOpen className="h-8 w-8 text-orange-700" />
                 <div>
                   <p className="text-2xl font-bold">{getAverageSSATScore() ?? '-'}%</p>
                   <p className="text-sm text-muted-foreground">Avg SSAT</p>
@@ -797,7 +797,7 @@ const Dashboard = () => {
                     <CardContent>
                       <div className="grid md:grid-cols-3 gap-4">
                         <div>
-                          <p className="font-semibold text-red-600 mb-2">Reach Schools ({result.reach_schools?.length || 0})</p>
+                          <p className="font-semibold text-red-700 mb-2">Reach Schools ({result.reach_schools?.length || 0})</p>
                           <ul className="text-sm space-y-1">
                             {result.reach_schools?.slice(0, 3).map((s, i) => (
                               <li key={i}>{s.name}</li>
@@ -805,7 +805,7 @@ const Dashboard = () => {
                           </ul>
                         </div>
                         <div>
-                          <p className="font-semibold text-yellow-600 mb-2">Target Schools ({result.target_schools?.length || 0})</p>
+                          <p className="font-semibold text-amber-700 mb-2">Target Schools ({result.target_schools?.length || 0})</p>
                           <ul className="text-sm space-y-1">
                             {result.target_schools?.slice(0, 3).map((s, i) => (
                               <li key={i}>{s.name}</li>
@@ -813,7 +813,7 @@ const Dashboard = () => {
                           </ul>
                         </div>
                         <div>
-                          <p className="font-semibold text-green-600 mb-2">Safety Schools ({result.safety_schools?.length || 0})</p>
+                          <p className="font-semibold text-green-700 mb-2">Safety Schools ({result.safety_schools?.length || 0})</p>
                           <ul className="text-sm space-y-1">
                             {result.safety_schools?.slice(0, 3).map((s, i) => (
                               <li key={i}>{s.name}</li>

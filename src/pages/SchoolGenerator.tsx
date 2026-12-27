@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Helmet } from "react-helmet";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
@@ -76,32 +75,23 @@ export default function SchoolGenerator() {
   };
 
   const getScoreColor = (score: number) => {
-    if (score >= 90) return "text-emerald-500";
+    if (score >= 90) return "text-emerald-700";
     if (score >= 80) return "text-teal";
-    if (score >= 70) return "text-amber-500";
+    if (score >= 70) return "text-amber-700";
     return "text-muted-foreground";
   };
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <Helmet>
-        <title>AI School Generator - PrepPath AI</title>
-        <meta name="description" content="Describe your ideal school and our AI will create a profile and find the 10 closest real-world matches from our database." />
-      </Helmet>
-      
       <Navbar />
       
       <main className="flex-1 container mx-auto px-4 py-8">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-8">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 text-purple-500 text-sm font-medium mb-4">
-              <Wand2 className="h-4 w-4" />
-              AI-Powered Generation
-            </div>
             <h1 className="text-3xl md:text-4xl font-bold mb-3">School Generator</h1>
             <p className="text-muted-foreground max-w-2xl mx-auto">
               Describe your dream school in your own words. Our AI will create an ideal profile 
-              and find the 10 closest real-world matches from our database of 500+ schools.
+              and find the 10 closest real-world matches from our database.
             </p>
           </div>
 
@@ -129,7 +119,7 @@ export default function SchoolGenerator() {
                   </div>
 
                   <div className="bg-muted/30 rounded-lg p-4 space-y-2">
-                    <h4 className="font-medium text-sm">Ideas for what to include:</h4>
+                    <h3 className="font-medium text-sm">Ideas for what to include:</h3>
                     <div className="flex flex-wrap gap-2">
                       {["Academic strengths", "Extracurricular interests", "Preferred location/region", "School size", "Boarding vs day", "Campus culture", "Special programs", "Religious affiliation", "Single-gender preference"].map(idea => (
                         <Badge key={idea} variant="outline" className="text-xs">
@@ -158,10 +148,10 @@ export default function SchoolGenerator() {
           ) : (
             <div className="space-y-8">
               {/* Ideal Profile Card */}
-              <Card className="bg-gradient-to-br from-purple-500/5 to-pink-500/5 border-purple-500/20">
+              <Card className="bg-card">
                 <CardHeader>
                   <div className="flex items-center gap-2 mb-2">
-                    <Sparkles className="h-5 w-5 text-purple-500" />
+                    <Sparkles className="h-5 w-5 text-secondary" />
                     <CardTitle>Your Ideal School Profile</CardTitle>
                   </div>
                   <CardDescription className="text-base">
@@ -171,7 +161,7 @@ export default function SchoolGenerator() {
                 <CardContent className="space-y-4">
                   <div className="flex flex-wrap gap-2">
                     {results.idealProfile.keyCharacteristics.map((char, i) => (
-                      <Badge key={i} className="bg-purple-500/10 text-purple-600 border-purple-500/20">
+                      <Badge key={i} className="bg-accent text-accent-foreground">
                         {char}
                       </Badge>
                     ))}
@@ -217,7 +207,7 @@ export default function SchoolGenerator() {
                   {results.matches.map((match, index) => (
                     <Card 
                       key={match.id} 
-                      className="hover:shadow-md transition-all cursor-pointer group"
+                      className=" transition-all cursor-pointer group"
                       onClick={() => navigate(`/schools/${match.id}`)}
                     >
                       <CardContent className="p-5">

@@ -79,10 +79,10 @@ export default function OAuthConsent() {
   const clientName = details?.client?.name ?? "an app";
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-background to-muted/50 flex items-center justify-center px-4">
+    <main className="min-h-screen bg-background flex items-center justify-center px-4">
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
-          <div className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-secondary shadow-lg mb-3">
+          <div className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-md bg-primary mb-3">
             <GraduationCap className="h-7 w-7 text-primary-foreground" />
           </div>
           <CardTitle className="font-display">

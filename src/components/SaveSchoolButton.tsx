@@ -40,17 +40,19 @@ export function SaveSchoolButton({ schoolId, variant = "icon", className }: Save
   if (variant === "icon") {
     return (
       <Button
-        variant="ghost"
+        variant="outline"
         size="icon"
         onClick={handleClick}
         disabled={isLoading}
-        className={cn("h-8 w-8", className)}
+        className={className}
+        aria-pressed={isSaved}
+        aria-label={isSaved ? "Remove from saved schools" : "Save school"}
         title={isSaved ? "Remove from saved" : "Save school"}
       >
         <Heart
           className={cn(
-            "h-4 w-4 transition-colors",
-            isSaved ? "fill-red-500 text-red-500" : "text-muted-foreground hover:text-red-500"
+            "transition-colors",
+            isSaved ? "fill-red-700 text-red-700" : "text-foreground"
           )}
         />
       </Button>
@@ -67,7 +69,7 @@ export function SaveSchoolButton({ schoolId, variant = "icon", className }: Save
       <Heart
         className={cn(
           "mr-2 h-4 w-4",
-          isSaved ? "fill-red-500 text-red-500" : ""
+          isSaved ? "fill-red-500 text-red-700" : ""
         )}
       />
       {isSaved ? "Saved" : "Save School"}

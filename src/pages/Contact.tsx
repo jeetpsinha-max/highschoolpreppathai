@@ -47,10 +47,6 @@ export default function Contact() {
       <div className="container mx-auto px-4 py-12">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/10 text-secondary mb-6">
-            <MessageSquare className="h-5 w-5" />
-            <span className="font-medium">Get in Touch</span>
-          </div>
           <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground mb-4">
             Contact Us
           </h1>
@@ -62,25 +58,25 @@ export default function Contact() {
         <div className="grid lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {/* Contact Info Cards */}
           <div className="space-y-4">
-            <Card className="border-l-4 border-l-secondary">
+            <Card className="">
               <CardContent className="p-6 flex items-start gap-4">
-                <div className="h-10 w-10 rounded-xl bg-secondary/10 flex items-center justify-center shrink-0">
+                <div className="h-10 w-10 rounded-md bg-secondary/10 flex items-center justify-center shrink-0">
                   <Mail className="h-5 w-5 text-secondary" />
                 </div>
                 <div>
-                  <h3 className="font-semibold mb-1">Email Us</h3>
+                  <h2 className="font-semibold mb-1">Email Us</h2>
                   <p className="text-sm text-muted-foreground">Jeetpsinha@gmail.com</p>
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="border-l-4 border-l-primary">
+            <Card className="">
               <CardContent className="p-6 flex items-start gap-4">
-                <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                <div className="h-10 w-10 rounded-md bg-primary/10 flex items-center justify-center shrink-0">
                   <Clock className="h-5 w-5 text-primary" />
                 </div>
                 <div>
-                  <h3 className="font-semibold mb-1">Response Time</h3>
+                  <h2 className="font-semibold mb-1">Response Time</h2>
                   <p className="text-sm text-muted-foreground">Within 24 hours</p>
                 </div>
               </CardContent>
@@ -88,11 +84,11 @@ export default function Contact() {
 
             <Card className="border-l-4 border-l-teal">
               <CardContent className="p-6 flex items-start gap-4">
-                <div className="h-10 w-10 rounded-xl bg-teal/10 flex items-center justify-center shrink-0">
+                <div className="h-10 w-10 rounded-md bg-teal/10 flex items-center justify-center shrink-0">
                   <MapPin className="h-5 w-5 text-teal" />
                 </div>
                 <div>
-                  <h3 className="font-semibold mb-1">Location</h3>
+                  <h2 className="font-semibold mb-1">Location</h2>
                   <p className="text-sm text-muted-foreground">New Jersey</p>
                 </div>
               </CardContent>

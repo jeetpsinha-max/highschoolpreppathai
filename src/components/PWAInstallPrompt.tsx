@@ -86,12 +86,12 @@ export function PWAInstallPrompt() {
 
   return (
     <div
-      className="fixed left-3 right-3 bottom-20 md:bottom-6 md:left-auto md:right-6 md:max-w-sm z-50 animate-fade-in"
+      className="fixed left-3 right-3 bottom-20 md:bottom-6 md:left-auto md:right-6 md:max-w-sm z-50"
       role="dialog"
       aria-label="Install app"
     >
-      <div className="bg-card border border-border rounded-2xl shadow-xl p-4 flex items-start gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-secondary">
+      <div className="bg-card border border-border rounded-md shadow-xl p-4 flex items-start gap-3">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-primary">
           <Download className="h-5 w-5 text-primary-foreground" />
         </div>
         <div className="flex-1 min-w-0">

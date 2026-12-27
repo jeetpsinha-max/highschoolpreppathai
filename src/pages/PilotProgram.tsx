@@ -47,24 +47,19 @@ export default function PilotProgram() {
       <Navbar />
       
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-background to-muted/50 py-20 lg:py-28">
+      <section className="relative overflow-hidden bg-background py-20 lg:py-28">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 bg-secondary/10 px-4 py-2 rounded-full text-sm font-medium text-secondary mb-6 animate-fade-in">
-              <Sparkles className="h-4 w-4" />
-              Limited Pilot Program
-            </div>
-            
-            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 animate-fade-in-up">
+            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6">
               Shape the Future of
               <span className="block text-secondary">High School Admissions</span>
             </h1>
             
-            <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto animate-fade-in-up animation-delay-100">
+            <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
               Join our exclusive pilot program and get free access to all AI-powered tools while helping us build the ultimate school discovery platform.
             </p>
             
-            <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up animation-delay-200">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link to="/auth?mode=signup">
                 <Button variant="hero" size="xl" className="gap-2 w-full sm:w-auto">
                   <Users className="h-5 w-5" />
@@ -81,9 +76,6 @@ export default function PilotProgram() {
           </div>
         </div>
         
-        {/* Decorative elements */}
-        <div className="absolute top-20 left-10 w-72 h-72 bg-secondary/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
       </section>
 
       {/* Why Join Section */}
@@ -137,7 +129,7 @@ export default function PilotProgram() {
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
             <div className="flex items-center gap-3 mb-8">
-              <div className="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-md bg-secondary/10 flex items-center justify-center">
                 <Users className="h-6 w-6 text-secondary" />
               </div>
               <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground">
@@ -151,7 +143,7 @@ export default function PilotProgram() {
             
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {familyBenefits.map((benefit) => (
-                <Card key={benefit.title} className="h-full hover:shadow-md transition-shadow">
+                <Card key={benefit.title} className="h-full transition-shadow">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-4">
                       <div className="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center shrink-0">
@@ -184,7 +176,7 @@ export default function PilotProgram() {
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
             <div className="flex items-center gap-3 mb-8">
-              <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-md bg-primary/10 flex items-center justify-center">
                 <School className="h-6 w-6 text-primary" />
               </div>
               <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground">
@@ -198,7 +190,7 @@ export default function PilotProgram() {
             
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {schoolBenefits.map((benefit) => (
-                <Card key={benefit.title} className="h-full hover:shadow-md transition-shadow">
+                <Card key={benefit.title} className="h-full transition-shadow">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-4">
                       <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
@@ -256,9 +248,9 @@ export default function PilotProgram() {
                   </div>
                   <div className="flex-1 pb-8">
                     <div className="flex items-center gap-3 mb-2">
-                      <span className="text-secondary font-medium">{item.phase}</span>
+                      <span className="font-medium">{item.phase}</span>
                       {item.status === 'current' && (
-                        <span className="text-xs bg-secondary/20 text-secondary px-2 py-1 rounded-full">
+                        <span className="rounded bg-white px-2 py-0.5 text-xs font-medium text-primary">
                           Current
                         </span>
                       )}

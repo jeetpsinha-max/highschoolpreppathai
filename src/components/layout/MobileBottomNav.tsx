@@ -1,5 +1,5 @@
 import { NavLink } from "react-router-dom";
-import { Search, Trophy, Sparkles, LayoutDashboard, Home } from "lucide-react";
+import { Search, Trophy, Wand2, LayoutDashboard, Home } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
 import { useEffect, useState } from "react";
@@ -11,7 +11,7 @@ const items: NavItem[] = [
   { href: "/", label: "Home", icon: Home, end: true },
   { href: "/schools", label: "Schools", icon: Search },
   { href: "/sports-rankings", label: "Sports", icon: Trophy },
-  { href: "/ai-tools", label: "AI", icon: Sparkles },
+  { href: "/ai-tools", label: "AI tools", icon: Wand2 },
 ];
 
 /**
@@ -49,7 +49,7 @@ export function MobileBottomNav() {
 
   return (
     <nav
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-card/95 backdrop-blur-md border-t border-border shadow-lg"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-card border-t border-border"
       style={{ paddingBottom: "env(safe-area-inset-bottom, 0)" }}
       aria-label="Bottom navigation"
     >
@@ -61,7 +61,7 @@ export function MobileBottomNav() {
             end={item.end}
             className={({ isActive }) =>
               cn(
-                "flex flex-col items-center justify-center gap-0.5 py-2 px-1 text-[10px] font-medium transition-colors min-h-[56px]",
+                "flex flex-col items-center justify-center gap-0.5 py-2 px-1 text-xs font-medium transition-colors min-h-[56px]",
                 isActive
                   ? "text-secondary"
                   : "text-muted-foreground hover:text-foreground"

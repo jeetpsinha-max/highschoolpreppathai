@@ -30,19 +30,6 @@ interface EnhancedGradesPanelProps {
   school: School;
 }
 
-const categoryIcons: Record<string, string> = {
-  academics: '📚',
-  sports: '🏆',
-  arts: '🎨',
-  clubs: '🎯',
-  diversity: '🌍',
-  college_prep: '🎓',
-  campus: '🏛️',
-  facilities: '🔧',
-  faculty: '👨‍🏫',
-  dorms: '🛏️',
-};
-
 function GradeEnhancementCard({ enhancement }: { enhancement: GradeEnhancement }) {
   const [isOpen, setIsOpen] = useState(false);
   
@@ -64,7 +51,6 @@ function GradeEnhancementCard({ enhancement }: { enhancement: GradeEnhancement }
         <CollapsibleTrigger className="w-full">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <span className="text-lg">{categoryIcons[enhancement.category.toLowerCase()] || '📊'}</span>
               <div className="text-left">
                 <div className="font-medium capitalize">{enhancement.category.replace('_', ' ')}</div>
                 <div className="text-xs text-muted-foreground">
@@ -94,7 +80,7 @@ function GradeEnhancementCard({ enhancement }: { enhancement: GradeEnhancement }
               <ul className="space-y-1">
                 {enhancement.highlights.map((highlight, i) => (
                   <li key={i} className="flex items-start gap-2 text-sm">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-500 mt-0.5 shrink-0" />
+                    <CheckCircle2 className="h-4 w-4 text-emerald-700 mt-0.5 shrink-0" />
                     <span>{highlight}</span>
                   </li>
                 ))}
@@ -214,14 +200,14 @@ export function EnhancedGradesPanel({ school }: EnhancedGradesPanelProps) {
         {/* Key Strengths */}
         {enhancedData.keyStrengths.length > 0 && (
           <div>
-            <h4 className="font-semibold mb-2 flex items-center gap-2">
-              <TrendingUp className="h-4 w-4 text-emerald-500" />
+            <h3 className="font-semibold mb-2 flex items-center gap-2">
+              <TrendingUp className="h-4 w-4 text-emerald-700" />
               Key Strengths
-            </h4>
+            </h3>
             <ul className="space-y-1">
               {enhancedData.keyStrengths.map((strength, i) => (
                 <li key={i} className="flex items-start gap-2 text-sm">
-                  <Star className="h-4 w-4 text-yellow-500 mt-0.5 shrink-0" />
+                  <Star className="h-4 w-4 text-amber-700 mt-0.5 shrink-0" />
                   <span>{strength}</span>
                 </li>
               ))}
@@ -232,10 +218,10 @@ export function EnhancedGradesPanel({ school }: EnhancedGradesPanelProps) {
         {/* Notable Programs */}
         {enhancedData.notablePrograms.length > 0 && (
           <div>
-            <h4 className="font-semibold mb-2 flex items-center gap-2">
+            <h3 className="font-semibold mb-2 flex items-center gap-2">
               <Award className="h-4 w-4 text-primary" />
               Notable Programs
-            </h4>
+            </h3>
             <div className="flex flex-wrap gap-2">
               {enhancedData.notablePrograms.map((program, i) => (
                 <Badge key={i} variant="secondary">{program}</Badge>
@@ -248,7 +234,7 @@ export function EnhancedGradesPanel({ school }: EnhancedGradesPanelProps) {
 
         {/* Grade Enhancements */}
         <div>
-          <h4 className="font-semibold mb-3">Detailed Grade Analysis</h4>
+          <h3 className="font-semibold mb-3">Detailed Grade Analysis</h3>
           <div className="space-y-2">
             {enhancedData.gradeEnhancements.map((enhancement, i) => (
               <GradeEnhancementCard key={i} enhancement={enhancement} />
@@ -261,7 +247,7 @@ export function EnhancedGradesPanel({ school }: EnhancedGradesPanelProps) {
           <>
             <Separator />
             <div>
-              <h4 className="font-semibold mb-2 text-sm text-muted-foreground">Areas for Growth</h4>
+              <h3 className="font-semibold mb-2 text-sm text-muted-foreground">Areas for Growth</h3>
               <ul className="space-y-1">
                 {enhancedData.areasForImprovement.map((area, i) => (
                   <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">

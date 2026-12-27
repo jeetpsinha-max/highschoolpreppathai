@@ -108,10 +108,10 @@ export function OnboardingNextStepCTA() {
   return (
     <section className="py-8 md:py-12 bg-background border-b">
       <div className="container mx-auto px-4">
-        <Card className="overflow-hidden border-secondary/30 bg-gradient-to-br from-secondary/10 via-background to-primary/5 shadow-sm">
+        <Card className="overflow-hidden bg-card">
           <CardContent className="p-5 md:p-8">
             <div className="flex flex-col md:flex-row md:items-center gap-5 md:gap-8">
-              <div className="flex h-14 w-14 md:h-16 md:w-16 shrink-0 items-center justify-center rounded-2xl bg-secondary text-secondary-foreground shadow-md">
+              <div className="flex h-14 w-14 md:h-16 md:w-16 shrink-0 items-center justify-center rounded-md bg-secondary text-secondary-foreground shadow-md">
                 <Icon className="h-7 w-7 md:h-8 md:w-8" />
               </div>
 

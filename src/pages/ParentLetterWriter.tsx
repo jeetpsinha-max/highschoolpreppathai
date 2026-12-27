@@ -44,7 +44,7 @@ export default function ParentLetterWriter() {
       <Navbar />
       <div className="container mx-auto px-4 py-8 max-w-4xl">
         <div className="flex items-center gap-3 mb-8">
-          <div className="h-12 w-12 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center text-white shadow-lg">
+          <div className="h-12 w-12 shrink-0 rounded-md bg-secondary flex items-center justify-center text-white">
             <Mail className="h-6 w-6" />
           </div>
           <div>

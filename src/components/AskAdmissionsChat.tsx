@@ -137,8 +137,9 @@ export function AskAdmissionsChat({ school }: AskAdmissionsChatProps) {
     return (
       <Button
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-6 right-6 h-14 w-14 rounded-full shadow-lg z-50 bg-primary hover:bg-primary/90"
+        className="fixed bottom-20 right-4 z-50 h-14 w-14 rounded-full border-2 border-card md:bottom-6 md:right-6"
         size="icon"
+        aria-label="Ask about admissions"
       >
         <MessageCircle className="h-6 w-6" />
       </Button>
@@ -155,7 +156,7 @@ export function AskAdmissionsChat({ school }: AskAdmissionsChatProps) {
       )}
     >
       {/* Header */}
-      <CardHeader className="p-3 border-b bg-gradient-to-r from-primary/10 to-secondary/10">
+      <CardHeader className="p-3 border-b bg-card">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="h-8 w-8 rounded-full bg-primary/20 flex items-center justify-center">
@@ -302,7 +303,7 @@ export function AskAdmissionsChat({ school }: AskAdmissionsChatProps) {
               <Send className="h-4 w-4" />
             </Button>
           </form>
-          <p className="text-[10px] text-muted-foreground text-center mt-2">
+          <p className="text-xs text-muted-foreground text-center mt-2">
             AI-powered responses based on available school information
           </p>
         </div>

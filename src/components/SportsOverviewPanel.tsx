@@ -25,7 +25,7 @@ const seasonColors: Record<string, string> = {
   'Fall': 'bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300',
   'Winter': 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300',
   'Spring': 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300',
-  'Year-round': 'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300',
+  'Year-round': 'bg-muted text-foreground',
 };
 
 const genderStyles: Record<string, { icon: string; color: string; label: string }> = {
@@ -36,7 +36,7 @@ const genderStyles: Record<string, { icon: string; color: string; label: string 
 
 const levelStyles: Record<string, string> = {
   'Varsity': 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300',
-  'JV': 'bg-sky-100 text-sky-800 dark:bg-sky-900/30 dark:text-sky-300',
+  'JV': 'bg-muted text-foreground',
   'Freshman': 'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-300',
 };
 
@@ -165,24 +165,24 @@ export function SportsOverviewPanel({
             <span className="text-muted-foreground">Varsity Sports</span>
           </div>
           <div className="flex items-center gap-1">
-            <span className="font-semibold text-emerald-600">{topSports}</span>
+            <span className="font-semibold text-emerald-700">{topSports}</span>
             <span className="text-muted-foreground">A-Rated</span>
           </div>
           <span className="text-muted-foreground/40">|</span>
           {boysCount > 0 && (
-            <div className="flex items-center gap-1 text-blue-600 dark:text-blue-400">
+            <div className="flex items-center gap-1 text-blue-700 dark:text-blue-700">
               <span>♂</span>
               <span className="font-semibold">{boysCount}</span>
             </div>
           )}
           {girlsCount > 0 && (
-            <div className="flex items-center gap-1 text-pink-600 dark:text-pink-400">
+            <div className="flex items-center gap-1 text-secondary">
               <span>♀</span>
               <span className="font-semibold">{girlsCount}</span>
             </div>
           )}
           {coedCount > 0 && (
-            <div className="flex items-center gap-1 text-purple-600 dark:text-purple-400">
+            <div className="flex items-center gap-1 text-secondary">
               <span>⚥</span>
               <span className="font-semibold">{coedCount}</span>
             </div>
@@ -271,27 +271,27 @@ function SportRow({ sport, genderColor }: { sport: SportProgram; genderColor: st
           <div className="flex items-center gap-2">
             <span className="font-medium text-sm">{sport.sport}</span>
             {sport.record && (
-              <Badge variant="secondary" className="text-xs font-mono py-0 h-5">
+              <Badge variant="secondary" className="text-xs tabular-nums py-0 h-5">
                 {sport.record}
               </Badge>
             )}
           </div>
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             {sport.stateRanking && (
-              <span className="text-amber-600 dark:text-amber-400 font-medium">
+              <span className="text-amber-700 dark:text-amber-700 font-medium">
                 #{sport.stateRanking} State
               </span>
             )}
             {sport.nationalRanking && (
-              <span className="text-blue-600 dark:text-blue-400 font-medium">
+              <span className="text-blue-700 dark:text-blue-700 font-medium">
                 #{sport.nationalRanking} National
               </span>
             )}
             {sport.conference && <span>{sport.conference}</span>}
           </div>
           {sport.championships && sport.championships.length > 0 && (
-            <p className="text-xs text-emerald-600 dark:text-emerald-400">
-              🏆 {sport.championships[0]}
+            <p className="text-xs text-emerald-700 dark:text-emerald-700">
+              {sport.championships[0]}
             </p>
           )}
           {sport.highlights && sport.highlights.length > 0 && !sport.championships?.length && (

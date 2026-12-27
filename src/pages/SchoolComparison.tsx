@@ -102,7 +102,7 @@ export default function SchoolComparison() {
           <Card className="text-center py-12">
             <CardContent>
               <GraduationCap className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
-              <h3 className="font-display text-xl font-semibold mb-2">No Saved Schools</h3>
+              <h2 className="font-display text-xl font-semibold mb-2">No Saved Schools</h2>
               <p className="text-muted-foreground mb-4">Save some schools first to compare them</p>
               <Link to="/schools">
                 <Button variant="hero">Browse Schools</Button>
@@ -139,7 +139,7 @@ export default function SchoolComparison() {
                 <Card className="text-center py-12">
                   <CardContent>
                     <Scale className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
-                    <h3 className="font-display text-lg font-semibold mb-2">Select Schools to Compare</h3>
+                    <h2 className="font-display text-lg font-semibold mb-2">Select Schools to Compare</h2>
                     <p className="text-muted-foreground">Choose schools from the list on the left</p>
                   </CardContent>
                 </Card>

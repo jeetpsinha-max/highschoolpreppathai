@@ -193,9 +193,9 @@ export default function SportDetail() {
       <Navbar />
       <main className="flex-grow container mx-auto px-4 py-8">
         <div className="flex items-center gap-3 mb-6">
-          <Link to="/sports-rankings">
-            <Button variant="ghost" size="icon"><ArrowLeft className="h-5 w-5" /></Button>
-          </Link>
+          <Button asChild variant="ghost" size="icon">
+            <Link to="/sports-rankings" aria-label="Back to all sports"><ArrowLeft /></Link>
+          </Button>
           <Trophy className="h-8 w-8 text-primary" />
           <div>
             <h1 className="text-3xl font-bold">{sportName} Rankings</h1>
@@ -362,7 +362,7 @@ export default function SportDetail() {
                 <TableBody>
                   {paged.map((entry, idx) => (
                     <TableRow key={`${entry.school_id}-${entry.gender}-${entry.level}-${idx}`}>
-                      <TableCell className="font-mono text-muted-foreground">
+                      <TableCell className="tabular-nums text-muted-foreground">
                         {page * PAGE_SIZE + idx + 1}
                       </TableCell>
                       <TableCell>
@@ -387,28 +387,30 @@ export default function SportDetail() {
                       <TableCell className="text-center">
                         <div className="flex flex-col items-center gap-0.5">
                           {entry.stateRanking && (
-                            <span className="text-xs font-medium text-amber-600 dark:text-amber-400">#{entry.stateRanking} State</span>
+                            <span className="text-xs font-medium text-amber-700 dark:text-amber-700">#{entry.stateRanking} State</span>
                           )}
                           {entry.nationalRanking && (
-                            <span className="text-xs font-medium text-blue-600 dark:text-blue-400">#{entry.nationalRanking} Natl</span>
+                            <span className="text-xs font-medium text-blue-700 dark:text-blue-700">#{entry.nationalRanking} Natl</span>
                           )}
                           {!entry.stateRanking && !entry.nationalRanking && '-'}
                         </div>
                       </TableCell>
-                      <TableCell className="hidden md:table-cell font-mono text-sm">
+                      <TableCell className="hidden md:table-cell tabular-nums text-sm">
                         {entry.record || '-'}
                       </TableCell>
                       <TableCell className="hidden lg:table-cell">
                         {entry.championships && entry.championships.length > 0 ? (
-                          <span className="text-xs text-emerald-600 dark:text-emerald-400">🏆 {entry.championships[0]}</span>
+                          <span className="text-xs text-emerald-700 dark:text-emerald-700">{entry.championships[0]}</span>
                         ) : entry.highlights && entry.highlights.length > 0 ? (
                           <span className="text-xs text-muted-foreground line-clamp-1">{entry.highlights[0]}</span>
                         ) : '-'}
                       </TableCell>
                       <TableCell>
-                        <Link to={`/schools/${entry.school_id}`}>
-                          <Button variant="ghost" size="icon"><ExternalLink className="h-4 w-4" /></Button>
-                        </Link>
+                        <Button asChild variant="ghost" size="icon">
+                          <Link to={`/schools/${entry.school_id}`} aria-label={`Open ${entry.school_name}`}>
+                            <ExternalLink />
+                          </Link>
+                        </Button>
                       </TableCell>
                     </TableRow>
                   ))}
@@ -429,8 +431,8 @@ export default function SportDetail() {
 function GenderBadge({ gender }: { gender: string }) {
   const styles: Record<string, string> = {
     'Boys': 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300 border-blue-200 dark:border-blue-800',
-    'Girls': 'bg-pink-100 text-pink-800 dark:bg-pink-900/30 dark:text-pink-300 border-pink-200 dark:border-pink-800',
-    'Coed': 'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300 border-purple-200 dark:border-purple-800',
+    'Girls': 'bg-muted text-foreground',
+    'Coed': 'bg-muted text-foreground',
   };
   const icons: Record<string, string> = { 'Boys': '♂', 'Girls': '♀', 'Coed': '⚥' };
   return (
@@ -443,7 +445,7 @@ function GenderBadge({ gender }: { gender: string }) {
 function LevelBadge({ level }: { level: string }) {
   const styles: Record<string, string> = {
     'Varsity': 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300',
-    'JV': 'bg-sky-100 text-sky-800 dark:bg-sky-900/30 dark:text-sky-300',
+    'JV': 'bg-muted text-foreground',
     'Freshman': 'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-300',
   };
   return (
@@ -466,11 +468,11 @@ function Pagination({ page, total, onChange }: { page: number; total: number; on
   if (total <= 1) return null;
   return (
     <div className="flex items-center gap-2 text-sm">
-      <Button variant="outline" size="icon" className="h-7 w-7" disabled={page === 0} onClick={() => onChange(page - 1)}>
+      <Button variant="outline" size="icon" aria-label="Previous page" className="h-9 w-9 pointer-coarse:h-11 pointer-coarse:w-11" disabled={page === 0} onClick={() => onChange(page - 1)}>
         <ChevronLeft className="h-4 w-4" />
       </Button>
       <span className="text-muted-foreground">{page + 1} / {total}</span>
-      <Button variant="outline" size="icon" className="h-7 w-7" disabled={page >= total - 1} onClick={() => onChange(page + 1)}>
+      <Button variant="outline" size="icon" aria-label="Next page" className="h-9 w-9 pointer-coarse:h-11 pointer-coarse:w-11" disabled={page >= total - 1} onClick={() => onChange(page + 1)}>
         <ChevronRight className="h-4 w-4" />
       </Button>
     </div>

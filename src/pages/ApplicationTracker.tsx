@@ -140,22 +140,22 @@ export default function ApplicationTracker() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
           <Card className="bg-primary/5 border-primary/30">
             <CardContent className="p-4">
-              <span className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">Total Applications</span>
+              <span className="text-sm text-muted-foreground">Total Applications</span>
               <div className="text-3xl font-bold text-primary mt-1">{apps.length}</div>
             </CardContent>
           </Card>
 
           <Card>
             <CardContent className="p-4">
-              <span className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">Average Acceptance Odds</span>
-              <div className="text-3xl font-bold text-green-600 dark:text-green-400 mt-1">{avgProb}%</div>
+              <span className="text-sm text-muted-foreground">Average Acceptance Odds</span>
+              <div className="text-3xl font-bold text-green-700 dark:text-green-700 mt-1">{avgProb}%</div>
             </CardContent>
           </Card>
 
           <Card>
             <CardContent className="p-4">
-              <span className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">Submitted</span>
-              <div className="text-3xl font-bold text-indigo-600 dark:text-indigo-400 mt-1">
+              <span className="text-sm text-muted-foreground">Submitted</span>
+              <div className="text-3xl font-bold text-secondary mt-1">
                 {apps.filter((a) => a.status === "Submitted" || a.status === "Accepted").length} / {apps.length}
               </div>
             </CardContent>
@@ -163,8 +163,8 @@ export default function ApplicationTracker() {
 
           <Card>
             <CardContent className="p-4">
-              <span className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">Next Deadline</span>
-              <div className="text-2xl font-bold font-mono text-amber-500 mt-1">Jan 15</div>
+              <span className="text-sm text-muted-foreground">Next Deadline</span>
+              <div className="text-2xl font-bold tabular-nums text-amber-700 mt-1">Jan 15</div>
             </CardContent>
           </Card>
         </div>
@@ -177,7 +177,7 @@ export default function ApplicationTracker() {
             </h2>
 
             {apps.map((app) => (
-              <Card key={app.id} className="hover:shadow-md transition-shadow">
+              <Card key={app.id} className=" transition-shadow">
                 <CardContent className="p-5">
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
@@ -187,9 +187,9 @@ export default function ApplicationTracker() {
                           variant="outline"
                           className={
                             app.category === "Reach"
-                              ? "border-amber-500 text-amber-500"
+                              ? "border-amber-500 text-amber-700"
                               : app.category === "Safety"
-                              ? "border-green-500 text-green-500"
+                              ? "border-green-500 text-green-700"
                               : "border-primary text-primary"
                           }
                         >
@@ -197,7 +197,7 @@ export default function ApplicationTracker() {
                         </Badge>
                       </div>
 
-                      <div className="flex items-center gap-4 text-xs text-muted-foreground mt-2 font-mono">
+                      <div className="flex items-center gap-4 text-xs text-muted-foreground mt-2 tabular-nums">
                         <span>SSAT Target: {app.ssatScore}</span>
                         <span>GPA: {app.gpa}</span>
                         <span>Deadline: {app.deadline}</span>
@@ -207,8 +207,8 @@ export default function ApplicationTracker() {
                     <div className="flex items-center gap-4">
                       {/* Acceptance Probability */}
                       <div className="text-right">
-                        <div className="text-xs text-muted-foreground uppercase font-semibold">Acceptance Odds</div>
-                        <div className="text-xl font-bold font-mono text-green-600 dark:text-green-400">
+                        <div className="text-xs text-muted-foreground font-semibold">Acceptance Odds</div>
+                        <div className="text-xl font-bold tabular-nums text-green-700 dark:text-green-700">
                           {app.calculatedProbability}%
                         </div>
                       </div>
@@ -227,8 +227,8 @@ export default function ApplicationTracker() {
                         </SelectContent>
                       </Select>
 
-                      <Button variant="ghost" size="icon" onClick={() => handleDelete(app.id)}>
-                        <Trash2 className="h-4 w-4 text-muted-foreground hover:text-red-500" />
+                      <Button variant="ghost" size="icon" aria-label={`Remove ${app.schoolName}`} onClick={() => handleDelete(app.id)}>
+                        <Trash2 className="h-4 w-4 text-muted-foreground hover:text-red-700" />
                       </Button>
                     </div>
                   </div>
@@ -249,7 +249,7 @@ export default function ApplicationTracker() {
               <CardContent>
                 <form onSubmit={handleAddSchool} className="space-y-4 text-xs">
                   <div>
-                    <label className="font-semibold text-muted-foreground uppercase">School Name</label>
+                    <label className="font-semibold text-muted-foreground">School Name</label>
                     <Input
                       placeholder="e.g. Phillips Exeter"
                       value={newSchool}
@@ -260,7 +260,7 @@ export default function ApplicationTracker() {
                   </div>
 
                   <div>
-                    <label className="font-semibold text-muted-foreground uppercase">Category</label>
+                    <label className="font-semibold text-muted-foreground">Category</label>
                     <Select value={newCategory} onValueChange={(val) => setNewCategory(val as typeof newCategory)}>
                       <SelectTrigger className="mt-1">
                         <SelectValue />
@@ -275,7 +275,7 @@ export default function ApplicationTracker() {
 
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="font-semibold text-muted-foreground uppercase">SSAT Score</label>
+                      <label className="font-semibold text-muted-foreground">SSAT Score</label>
                       <Input
                         type="number"
                         placeholder="2150"
@@ -285,7 +285,7 @@ export default function ApplicationTracker() {
                       />
                     </div>
                     <div>
-                      <label className="font-semibold text-muted-foreground uppercase">GPA</label>
+                      <label className="font-semibold text-muted-foreground">GPA</label>
                       <Input
                         type="number"
                         step="0.01"

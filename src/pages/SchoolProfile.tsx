@@ -1,5 +1,5 @@
+import { useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
-import { Helmet } from "react-helmet";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
@@ -8,7 +8,10 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { useSchool } from "@/hooks/useSchools";
 import { useEnhancedGrades } from "@/hooks/useEnhancedGrades";
-import { getGradeColor, getOverallGradeColor, calculateOverallGrade, getGradeDescription } from "@/lib/grading";
+import { calculateOverallGrade } from "@/lib/grading";
+import { applyMeta, metaFor } from "@/lib/pageMeta";
+import { schoolPlace } from "@/lib/schoolText";
+import { GradeList, OverallGrade } from "@/components/ReportCard";
 import { SaveSchoolButton } from "@/components/SaveSchoolButton";
 import { AskAdmissionsChat } from "@/components/AskAdmissionsChat";
 import { EnhancedGradesPanel } from "@/components/EnhancedGradesPanel";
@@ -49,6 +52,19 @@ export default function SchoolProfile() {
     fetchEnhancedGrades 
   } = useEnhancedGrades(id || "", school?.name || "");
 
+  useEffect(() => {
+    const path = `/schools/${id}`;
+    if (!school) {
+      applyMeta({ ...metaFor(path), hidden: !isLoading }, path);
+      return;
+    }
+    const place = schoolPlace(school);
+    applyMeta({
+      title: `${school.name}${place ? `, ${place}` : ""} | PrepPath`,
+      description: `${school.name}${place ? ` in ${place}` : ""}: grades by category, tuition, admissions and sports programs.`,
+    }, path);
+  }, [id, school, isLoading]);
+
   const getCompetitivenessColor = (level: string | null) => {
     switch (level) {
       case "Highly Selective": return "competitive";
@@ -75,7 +91,7 @@ export default function SchoolProfile() {
         <Navbar />
         <div className="flex-1 flex flex-col items-center justify-center px-4">
           <GraduationCap className="h-16 w-16 text-muted-foreground mb-4" />
-          <h1 className="text-2xl font-bold mb-2">School Not Found</h1>
+          <h1 className="text-2xl font-bold mb-2">School not found</h1>
           <p className="text-muted-foreground mb-6">The school you're looking for doesn't exist or has been removed.</p>
           <Link to="/schools">
             <Button>
@@ -100,30 +116,25 @@ export default function SchoolProfile() {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <Helmet>
-        <title>{school.name} - PrepPath AI</title>
-        <meta name="description" content={`Learn about ${school.name} in ${school.city}, ${school.state}. View admissions info, programs, and get AI-powered insights.`} />
-      </Helmet>
-      
       <Navbar />
       
       <main className="flex-1">
         {/* Hero Section */}
-        <div className="bg-gradient-to-br from-primary/5 via-background to-secondary/5 border-b">
+        <div className="border-b bg-card">
           <div className="container mx-auto px-4 py-8 md:py-12">
-            <Link to="/schools" className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground mb-6 transition-colors">
+            <Link to="/schools" className="mb-4 inline-flex min-h-11 items-center text-sm text-muted-foreground hover:text-foreground">
               <ArrowLeft className="mr-2 h-4 w-4" />
-              Back to Schools
+              Back to schools
             </Link>
 
             <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
               <div>
-                <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-3">
-                  {school.name}
-                </h1>
-                <div className="flex items-center gap-2 text-muted-foreground mb-4">
-                  <MapPin className="h-5 w-5" />
-                  <span className="text-lg">{school.city}, {school.state}</span>
+                <div className="mb-4 flex items-start gap-4">
+                  <OverallGrade grade={calculateOverallGrade(school)} className="h-16 w-16 text-3xl" />
+                  <div>
+                    <h1 className="text-3xl font-bold leading-tight md:text-5xl">{school.name}</h1>
+                    <p className="mt-1 text-lg text-muted-foreground">{schoolPlace(school)}</p>
+                  </div>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {school.competitiveness && (
@@ -162,19 +173,19 @@ export default function SchoolProfile() {
               <div className="flex flex-col sm:flex-row gap-3">
                 <SaveSchoolButton schoolId={school.id} variant="full" />
                 {school.website && (
-                  <a href={school.website} target="_blank" rel="noopener noreferrer">
-                    <Button variant="outline" className="w-full sm:w-auto">
-                      <ExternalLink className="mr-2 h-4 w-4" />
-                      Visit Website
-                    </Button>
-                  </a>
-                )}
-                <Link to={`/ai-tools/improve?school=${school.id}`}>
-                  <Button className="w-full sm:w-auto">
-                    <TrendingUp className="mr-2 h-4 w-4" />
-                    Improve Your Chances
+                  <Button asChild variant="outline">
+                    <a href={school.website} target="_blank" rel="noopener noreferrer">
+                      <ExternalLink aria-hidden="true" />
+                      Visit website
+                    </a>
                   </Button>
-                </Link>
+                )}
+                <Button asChild>
+                  <Link to={`/ai-tools/improve-chances?school=${school.id}`}>
+                    <TrendingUp aria-hidden="true" />
+                    Improve your chances
+                  </Link>
+                </Button>
               </div>
             </div>
           </div>
@@ -237,49 +248,48 @@ export default function SchoolProfile() {
               />
 
               {/* AI Insights */}
-              <Card className="border-primary/20 bg-gradient-to-br from-primary/5 to-transparent">
+              <Card className="bg-card">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <Sparkles className="h-5 w-5 text-primary" />
-                    AI-Generated Insights
+                    AI-written notes
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6">
                   <div>
-                    <h4 className="font-semibold mb-2">What This School Excels At</h4>
+                    <h3 className="font-semibold mb-2">What This School Excels At</h3>
                     <div className="space-y-2">
                       {school.competitiveness === "Highly Selective" && (
                         <div className="flex items-start gap-2">
-                          <CheckCircle2 className="h-4 w-4 text-emerald-500 mt-0.5" />
+                          <CheckCircle2 className="h-4 w-4 text-secondary mt-0.5 shrink-0" />
                           <span className="text-sm text-muted-foreground">Rigorous academic environment that prepares students for top universities</span>
                         </div>
                       )}
                       {school.boarding && (
                         <div className="flex items-start gap-2">
-                          <CheckCircle2 className="h-4 w-4 text-emerald-500 mt-0.5" />
+                          <CheckCircle2 className="h-4 w-4 text-secondary mt-0.5 shrink-0" />
                           <span className="text-sm text-muted-foreground">Immersive residential experience fostering independence and community</span>
                         </div>
                       )}
                       {isSTEM && (
                         <div className="flex items-start gap-2">
-                          <CheckCircle2 className="h-4 w-4 text-emerald-500 mt-0.5" />
+                          <CheckCircle2 className="h-4 w-4 text-secondary mt-0.5 shrink-0" />
                           <span className="text-sm text-muted-foreground">Strong STEM curriculum with hands-on learning opportunities</span>
                         </div>
                       )}
                       {isArts && (
                         <div className="flex items-start gap-2">
-                          <CheckCircle2 className="h-4 w-4 text-emerald-500 mt-0.5" />
+                          <CheckCircle2 className="h-4 w-4 text-secondary mt-0.5 shrink-0" />
                           <span className="text-sm text-muted-foreground">Dedicated arts programs nurturing creative expression</span>
                         </div>
                       )}
                       {hasLDSupport && (
                         <div className="flex items-start gap-2">
-                          <CheckCircle2 className="h-4 w-4 text-emerald-500 mt-0.5" />
+                          <CheckCircle2 className="h-4 w-4 text-secondary mt-0.5 shrink-0" />
                           <span className="text-sm text-muted-foreground">Specialized support for students with learning differences</span>
                         </div>
                       )}
                       <div className="flex items-start gap-2">
-                        <CheckCircle2 className="h-4 w-4 text-emerald-500 mt-0.5" />
+                        <CheckCircle2 className="h-4 w-4 text-secondary mt-0.5 shrink-0" />
                         <span className="text-sm text-muted-foreground">Strong college counseling and preparation support</span>
                       </div>
                     </div>
@@ -288,7 +298,7 @@ export default function SchoolProfile() {
                   <Separator />
 
                   <div>
-                    <h4 className="font-semibold mb-2">Student Experience Overview</h4>
+                    <h3 className="font-semibold mb-2">Student Experience Overview</h3>
                     <p className="text-sm text-muted-foreground">
                       {school.size === "Small" 
                         ? "As a smaller school, students often enjoy close-knit relationships with teachers and personalized attention. Class sizes are typically smaller, allowing for more discussion-based learning."
@@ -303,17 +313,17 @@ export default function SchoolProfile() {
                   <Separator />
 
                   <div>
-                    <h4 className="font-semibold mb-2">Is This School a Good Fit for You?</h4>
+                    <h3 className="font-semibold mb-2">Is This School a Good Fit for You?</h3>
                     <p className="text-sm text-muted-foreground mb-3">
                       This school might be ideal if you:
                     </p>
-                    <ul className="space-y-1 text-sm text-muted-foreground">
-                      <li>• Are looking for a {school.competitiveness?.toLowerCase() || "quality"} academic environment</li>
-                      <li>• {school.boarding ? "Want an immersive boarding experience" : "Prefer to live at home while attending school"}</li>
-                      <li>• Thrive in a {school.size?.toLowerCase() || "supportive"} school community</li>
-                      {isReligious && <li>• Value faith-based education and community</li>}
-                      {isGirlsOnly && <li>• Prefer an all-girls learning environment</li>}
-                      {isBoysOnly && <li>• Prefer an all-boys learning environment</li>}
+                    <ul className="list-disc space-y-1 pl-5 text-sm text-muted-foreground">
+                      <li>Are looking for a {school.competitiveness?.toLowerCase() || "quality"} academic environment</li>
+                      <li>{school.boarding ? "Want an immersive boarding experience" : "Prefer to live at home while attending school"}</li>
+                      <li>Thrive in a {school.size?.toLowerCase() || "supportive"} school community</li>
+                      {isReligious && <li>Value faith-based education and community</li>}
+                      {isGirlsOnly && <li>Prefer an all-girls learning environment</li>}
+                      {isBoysOnly && <li>Prefer an all-boys learning environment</li>}
                     </ul>
                   </div>
                 </CardContent>
@@ -327,7 +337,7 @@ export default function SchoolProfile() {
                   <CardTitle className="text-lg">Quick Actions</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
-                  <Link to={`/ai-tools/improve?school=${school.id}`} className="block">
+                  <Link to={`/ai-tools/improve-chances?school=${school.id}`} className="block">
                     <Button variant="outline" className="w-full justify-start">
                       <TrendingUp className="mr-2 h-4 w-4" />
                       Improve Your Chances
@@ -335,8 +345,8 @@ export default function SchoolProfile() {
                   </Link>
                   <Link to="/ai-tools/school-matcher" className="block">
                     <Button variant="outline" className="w-full justify-start">
-                      <Sparkles className="mr-2 h-4 w-4" />
-                      Find Similar Schools
+                      <GraduationCap className="mr-2 h-4 w-4" />
+                      Find similar schools
                     </Button>
                   </Link>
                   {school.website && (
@@ -350,57 +360,16 @@ export default function SchoolProfile() {
                 </CardContent>
               </Card>
 
-              {/* Overall Rating Card */}
-              <Card className="border-primary/20 bg-gradient-to-br from-primary/5 to-transparent">
+              {/* Report card */}
+              <Card>
                 <CardHeader className="pb-2">
-                  <CardTitle className="text-lg flex items-center gap-2">
-                    <Star className="h-5 w-5 text-primary" />
-                    Overall Rating
-                  </CardTitle>
+                  <CardTitle>Report card</CardTitle>
+                  <p className="text-sm text-muted-foreground">
+                    Overall {calculateOverallGrade(school)}, the average of the grades below.
+                  </p>
                 </CardHeader>
                 <CardContent>
-                  <div className="flex items-center justify-center">
-                    <div className={`w-20 h-20 rounded-xl flex items-center justify-center text-3xl font-bold shadow-lg ${getOverallGradeColor(calculateOverallGrade(school))}`}>
-                      {calculateOverallGrade(school)}
-                    </div>
-                  </div>
-                  <p className="text-center text-xs text-muted-foreground mt-3">
-                    Based on all category grades
-                  </p>
-                </CardContent>
-              </Card>
-
-              {/* Grades Card */}
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-lg">School Grades</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-2">
-                  {[
-                    { icon: BookOpen, label: 'Academics', grade: school.academics_grade },
-                    { icon: Trophy, label: 'Sports', grade: school.sports_grade },
-                    { icon: Palette, label: 'Arts', grade: school.arts_grade },
-                    { icon: Users2, label: 'Clubs', grade: school.clubs_grade },
-                    { icon: Globe, label: 'Diversity', grade: school.diversity_grade },
-                    { icon: Award, label: 'College Prep', grade: school.college_prep_grade },
-                    { icon: Building2, label: 'Campus', grade: school.campus_grade },
-                    { icon: Wrench, label: 'Facilities', grade: school.facilities_grade },
-                    { icon: Faculty, label: 'Faculty', grade: school.faculty_grade },
-                    { icon: BedDouble, label: 'Dorms', grade: school.boarding ? school.dorms_grade : null, hideIfNA: !school.boarding },
-                  ].filter(item => !item.hideIfNA || item.grade).map(({ icon: Icon, label, grade }, index, arr) => (
-                    <div key={label}>
-                      <div className="flex items-center justify-between py-1">
-                        <div className="flex items-center gap-2">
-                          <Icon className="h-4 w-4 text-muted-foreground" />
-                          <span className="text-sm">{label}</span>
-                        </div>
-                        <span className={`font-bold px-2 py-0.5 rounded text-sm ${getGradeColor(grade)}`}>
-                          {grade || '-'}
-                        </span>
-                      </div>
-                      {index < arr.length - 1 && <Separator />}
-                    </div>
-                  ))}
+                  <GradeList school={school} />
                 </CardContent>
               </Card>
 

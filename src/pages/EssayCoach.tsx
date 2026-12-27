@@ -159,8 +159,8 @@ export default function EssayCoach() {
                   </Select>
                 </div>
 
-                <div className="p-4 bg-muted/60 border rounded-xl text-xs space-y-1">
-                  <span className="font-semibold text-foreground uppercase tracking-wider block text-[10px]">Official Prompt</span>
+                <div className="p-4 bg-muted/60 border rounded-md text-xs space-y-1">
+                  <span className="font-semibold text-foreground block text-xs">Official Prompt</span>
                   <p className="text-muted-foreground leading-relaxed font-medium">{currentPromptObj.prompt}</p>
                 </div>
               </CardContent>
@@ -174,7 +174,7 @@ export default function EssayCoach() {
                   </CardTitle>
                   <CardDescription>Paste or type your essay draft below</CardDescription>
                 </div>
-                <Badge variant="secondary" className="font-mono text-xs">
+                <Badge variant="secondary" className="tabular-nums text-xs">
                   {wordCount} Words
                 </Badge>
               </CardHeader>
@@ -214,7 +214,7 @@ export default function EssayCoach() {
                 <Card className="border-primary/40 bg-primary/5">
                   <CardHeader className="pb-2">
                     <div className="flex items-center justify-between">
-                      <CardTitle className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+                      <CardTitle className="text-sm font-semibold text-muted-foreground">
                         Admissions Fit Score
                       </CardTitle>
                       <Badge className="bg-primary text-primary-foreground font-bold">
@@ -233,7 +233,7 @@ export default function EssayCoach() {
                 {/* Score Breakdown Gauges */}
                 <Card>
                   <CardHeader className="pb-3">
-                    <CardTitle className="text-sm font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-2">
+                    <CardTitle className="text-sm font-semibold text-muted-foreground flex items-center gap-2">
                       <Target className="h-4 w-4 text-primary" /> Rubric Breakdown
                     </CardTitle>
                   </CardHeader>
@@ -241,7 +241,7 @@ export default function EssayCoach() {
                     <div>
                       <div className="flex justify-between font-medium mb-1">
                         <span>Tone & Maturity</span>
-                        <span className="font-mono font-bold text-primary">{result.maturity_score}%</span>
+                        <span className="tabular-nums font-bold text-primary">{result.maturity_score}%</span>
                       </div>
                       <Progress value={result.maturity_score} className="h-1.5" />
                     </div>
@@ -249,7 +249,7 @@ export default function EssayCoach() {
                     <div>
                       <div className="flex justify-between font-medium mb-1">
                         <span>School Alignment ({selectedSchool})</span>
-                        <span className="font-mono font-bold text-green-600 dark:text-green-400">{result.fit_score}%</span>
+                        <span className="tabular-nums font-bold text-green-700 dark:text-green-700">{result.fit_score}%</span>
                       </div>
                       <Progress value={result.fit_score} className="h-1.5" />
                     </div>
@@ -257,7 +257,7 @@ export default function EssayCoach() {
                     <div>
                       <div className="flex justify-between font-medium mb-1">
                         <span>Vocabulary Elevation</span>
-                        <span className="font-mono font-bold text-indigo-600 dark:text-indigo-400">{result.vocabulary_score}%</span>
+                        <span className="tabular-nums font-bold text-secondary">{result.vocabulary_score}%</span>
                       </div>
                       <Progress value={result.vocabulary_score} className="h-1.5" />
                     </div>
@@ -265,7 +265,7 @@ export default function EssayCoach() {
                     <div>
                       <div className="flex justify-between font-medium mb-1">
                         <span>Authenticity & Voice</span>
-                        <span className="font-mono font-bold text-amber-600 dark:text-amber-400">{result.authenticity_score}%</span>
+                        <span className="tabular-nums font-bold text-amber-700 dark:text-amber-700">{result.authenticity_score}%</span>
                       </div>
                       <Progress value={result.authenticity_score} className="h-1.5" />
                     </div>
@@ -275,16 +275,16 @@ export default function EssayCoach() {
                 {/* Strengths & Edits */}
                 <Card>
                   <CardHeader className="pb-2">
-                    <CardTitle className="text-sm font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-2">
-                      <Lightbulb className="h-4 w-4 text-amber-500" /> Line-by-Line AI Revisions
+                    <CardTitle className="text-sm font-semibold text-muted-foreground flex items-center gap-2">
+                      <Lightbulb className="h-4 w-4 text-amber-700" /> Line-by-Line AI Revisions
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-3">
                     {result.suggestions.map((sug, idx) => (
-                      <div key={idx} className="p-3 bg-muted/60 border rounded-xl space-y-1.5 text-xs">
+                      <div key={idx} className="p-3 bg-muted/60 border rounded-md space-y-1.5 text-xs">
                         <div className="text-red-500/90 line-through">{sug.original}</div>
-                        <div className="text-green-600 dark:text-green-400 font-medium">→ {sug.suggestion}</div>
-                        <p className="text-[11px] text-muted-foreground italic pt-1">{sug.rationale}</p>
+                        <div className="text-green-700 dark:text-green-700 font-medium">→ {sug.suggestion}</div>
+                        <p className="text-xs text-muted-foreground italic pt-1">{sug.rationale}</p>
                       </div>
                     ))}
                   </CardContent>

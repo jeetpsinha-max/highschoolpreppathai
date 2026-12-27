@@ -461,6 +461,7 @@ const ApplicationAssistant = () => {
                         <Button 
                           variant="outline" 
                           size="sm"
+                          aria-label="New conversation"
                           onClick={handleNewConversation}
                         >
                           <Plus className="h-4 w-4" />
@@ -468,6 +469,8 @@ const ApplicationAssistant = () => {
                         <Button 
                           variant="outline" 
                           size="sm"
+                          aria-label="Past conversations"
+                          aria-expanded={showHistory}
                           onClick={() => setShowHistory(!showHistory)}
                         >
                           <History className="h-4 w-4" />
@@ -475,6 +478,7 @@ const ApplicationAssistant = () => {
                         <Button 
                           variant="outline" 
                           size="sm"
+                          aria-label="Save this conversation"
                           onClick={handleSaveConversation}
                           disabled={saveConversation.isPending || chatMessages.length === 0}
                         >
@@ -523,6 +527,7 @@ const ApplicationAssistant = () => {
                                     <Button
                                       variant="ghost"
                                       size="sm"
+                                      aria-label="Delete this conversation"
                                       onClick={(e) => handleDeleteConversation(conv.id, e)}
                                       className="h-6 w-6 p-0 text-muted-foreground hover:text-destructive"
                                     >
@@ -593,7 +598,7 @@ const ApplicationAssistant = () => {
                             }}
                             disabled={chatLoading}
                           />
-                          <Button onClick={handleChatSubmit} disabled={chatLoading || !chatInput.trim()} size="icon">
+                          <Button onClick={handleChatSubmit} disabled={chatLoading || !chatInput.trim()} size="icon" aria-label="Send">
                             {chatLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                           </Button>
                         </div>
