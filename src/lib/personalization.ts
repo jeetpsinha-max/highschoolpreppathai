@@ -1,5 +1,5 @@
 import type { School } from "@/types/school";
-import { calculateOverallGrade, gradeToRank } from "@/lib/grading";
+import { calculateOverallGrade, gradeToRank, meetsMinimumGrade } from "@/lib/grading";
 
 export interface UserPrefsLike {
   target_states?: string[] | null;
@@ -45,11 +45,11 @@ export function scoreSchoolForUser(
     reasons.push("Day school");
   }
 
-  if (prefs.interests?.includes("Athletics") && gradeToRank(school.sports_grade) <= 4) {
+  if (prefs.interests?.includes("Athletics") && meetsMinimumGrade(school.sports_grade, "B+")) {
     score += 15;
     reasons.push("Strong athletics");
   }
-  if (prefs.interests?.includes("Arts") && gradeToRank(school.arts_grade) <= 4) {
+  if (prefs.interests?.includes("Arts") && meetsMinimumGrade(school.arts_grade, "B+")) {
     score += 15;
     reasons.push("Great arts");
   }
@@ -57,18 +57,18 @@ export function scoreSchoolForUser(
     score += 15;
     reasons.push("STEM focus");
   }
-  if (prefs.interests?.includes("Academics") && gradeToRank(school.academics_grade) <= 3) {
+  if (prefs.interests?.includes("Academics") && meetsMinimumGrade(school.academics_grade, "A-")) {
     score += 15;
     reasons.push("Top academics");
   }
 
-  if (prefs.priorities?.includes("Strong academics") && gradeToRank(school.academics_grade) <= 3) {
+  if (prefs.priorities?.includes("Strong academics") && meetsMinimumGrade(school.academics_grade, "A-")) {
     score += 10;
   }
-  if (prefs.priorities?.includes("Campus life") && gradeToRank(school.campus_grade) <= 4) {
+  if (prefs.priorities?.includes("Campus life") && meetsMinimumGrade(school.campus_grade, "B+")) {
     score += 10;
   }
-  if (prefs.priorities?.includes("College placement") && gradeToRank(school.college_prep_grade) <= 3) {
+  if (prefs.priorities?.includes("College placement") && meetsMinimumGrade(school.college_prep_grade, "A-")) {
     score += 10;
   }
 
@@ -88,7 +88,7 @@ export function scoreSchoolForUser(
   }
 
   const overall = calculateOverallGrade(school);
-  const qualityScore = Math.max(0, 14 - gradeToRank(overall));
+  const qualityScore = Math.max(0, gradeToRank(overall));
   score += qualityScore;
 
   return {
