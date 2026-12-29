@@ -1,250 +1,142 @@
-import { useState, useEffect } from "react";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { ArrowLeft, Calculator, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Badge } from "@/components/ui/badge";
-import { Progress } from "@/components/ui/progress";
-import { Loader2, DollarSign, Copy, Check, Sparkles, Calculator, ShieldCheck, TrendingDown } from "lucide-react";
-import { toast } from "sonner";
-import ReactMarkdown from "react-markdown";
-import { useUserPreferences } from "@/hooks/useUserPreferences";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
+import { PopNumber } from "@/components/Motion";
+import { AID_FACTS, AID_FACTS_READ, dollars, familyCost } from "@/lib/tuition";
+
+const STEPS = [
+  ["Ask for aid when you apply.", "Some schools have less to give, or none, if you ask in a later year."],
+  ["Check each school's own deadline and form.", "The aid application is separate from the admission one, and its deadline can differ."],
+  ["Gather your papers.", "Schools often ask for tax returns, W-2s, bank statements, and what you pay for housing."],
+  ["Explain anything the forms don't show.", "A lost job or a medical bill is worth a letter to the aid office before they decide."],
+  ["Send one application per household.", "If parents live apart, many schools ask each of them for their own."],
+];
+
+const QUESTIONS = [
+  "Is your aid a grant, a loan, or both?",
+  "Does asking for aid affect the admission decision?",
+  "Do we apply again every year, and how much can the amount change?",
+  "Which costs does aid cover besides tuition, like books, travel or a laptop?",
+];
+
+const money = (n: number) => `$${n.toLocaleString("en-US")}`;
 
 export default function FinancialAidAdvisor() {
-  const { preferences } = useUserPreferences();
-  const [familyInfo, setFamilyInfo] = useState("");
-  const [schoolNames, setSchoolNames] = useState("The Peddie School, Phillips Andover");
-  const [questions, setQuestions] = useState("");
-  const [result, setResult] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const navigate = useNavigate();
+  const [tuition, setTuition] = useState("");
+  const [extras, setExtras] = useState("");
+  const [grant, setGrant] = useState("");
+  const [years, setYears] = useState("4");
 
-  // Financial Aid Calculator State
-  const [householdIncome, setHouseholdIncome] = useState(120000);
-  const [tuitionCost, setTuitionCost] = useState(68000); // Standard Boarding School Tuition
-  const [numDependents, setNumDependents] = useState(2);
-
-  // Financial Aid Calculation Logic (SSAO / SSS Methodology Model)
-  const calcEstimatedAid = () => {
-    let grantAid = 0;
-    if (householdIncome < 75000) {
-      grantAid = tuitionCost * 0.95; // ~95% full aid
-    } else if (householdIncome < 150000) {
-      const scale = (150000 - householdIncome) / 75000;
-      grantAid = tuitionCost * (0.45 + scale * 0.45);
-    } else if (householdIncome < 250000) {
-      const scale = (250000 - householdIncome) / 100000;
-      grantAid = tuitionCost * (0.15 + scale * 0.3);
-    } else {
-      grantAid = tuitionCost * 0.1;
-    }
-
-    // Adjust for dependents
-    if (numDependents > 2) grantAid *= 1.12;
-
-    const finalGrant = Math.min(tuitionCost, Math.round(grantAid));
-    const netFamilyCost = Math.max(0, tuitionCost - finalGrant);
-    const discountPct = Math.round((finalGrant / tuitionCost) * 100);
-
-    return { finalGrant, netFamilyCost, discountPct };
-  };
-
-  const aidEst = calcEstimatedAid();
-
-  useEffect(() => {
-    if (preferences?.grade_level && !familyInfo) {
-      const ctx = [`Student in ${preferences.grade_level} grade`];
-      if (preferences.application_year) ctx.push(`applying for ${preferences.application_year}`);
-      if (preferences.boarding_preference === 'boarding') ctx.push('interested in boarding schools');
-      if (preferences.priorities?.length) ctx.push(`priorities: ${preferences.priorities.join(', ')}`);
-      setFamilyInfo(ctx.join('. ') + '.');
-    }
-  }, [preferences]);
-
-  const handleSubmit = async () => {
-    setIsLoading(true);
-
-    setTimeout(() => {
-      const advice = `# Financial Aid & Scholarship Strategy Report
-**Target Schools:** ${schoolNames || "Top Secondary Boarding Schools"}
-**Estimated Net Aid Grant:** $${aidEst.finalGrant.toLocaleString()}/yr (${aidEst.discountPct}% Tuition Offset)
-
----
-
-### 1. Financial Aid Assessment
-Based on your estimated household income of **$${householdIncome.toLocaleString()}**, your family qualifies for substantial **need-based financial grant aid** at top boarding schools like Peddie, Andover, and Exeter.
-
-- **Published Boarding Tuition:** $${tuitionCost.toLocaleString()} / year
-- **Estimated Need Grant Aid:** $${aidEst.finalGrant.toLocaleString()} / year
-- **Estimated Net Out-of-Pocket:** $${aidEst.netFamilyCost.toLocaleString()} / year
-
----
-
-### 2. Strategic Recommendations
-1. **Complete PFS / SSS Application by Jan 15:** Submit the Parents' Financial Statement (PFS) via Clarity or SFA promptly.
-2. **Merit & Need-Based Appeal Strategy:** Boarding schools hold discretionary financial aid funds. If competing offers are received, request an aid review based on sibling tuition.
-3. **No-Loan Financial Policy:** Schools like Andover and Exeter offer 100% grant aid (no student loans) for families earning under $150,000.
-`;
-      setResult(advice);
-      setIsLoading(false);
-      toast.success("Financial aid strategy generated!");
-    }, 700);
-  };
-
-  const handleCopy = () => {
-    navigator.clipboard.writeText(result);
-    setCopied(true);
-    toast.success("Advice copied to clipboard!");
-    setTimeout(() => setCopied(false), 2000);
-  };
+  const cost = familyCost({ tuition: dollars(tuition), extras: dollars(extras), grant: dollars(grant), years: Number(years) });
+  const fields = [
+    { id: "aid-tuition", label: "Tuition for one year", hint: "From the school's website", value: tuition, set: setTuition },
+    { id: "aid-extras", label: "Other costs for one year", hint: "Books, travel, fees", value: extras, set: setExtras },
+    { id: "aid-grant", label: "Grant the school offered", hint: "Leave empty if you don't have an offer", value: grant, set: setGrant },
+  ];
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen flex flex-col bg-background">
       <Navbar />
-      <div className="container mx-auto px-4 py-8 max-w-5xl">
-        {/* Title */}
-        <div className="flex items-center gap-3 mb-8">
-          <div className="h-12 w-12 shrink-0 rounded-md bg-secondary flex items-center justify-center text-white">
-            <DollarSign className="h-6 w-6" />
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h1 className="font-display text-2xl font-bold text-foreground">Financial Aid & Scholarship Advisor</h1>
-              <Badge variant="outline" className="border-border text-emerald-700 dark:text-emerald-700">
-                <Sparkles className="w-3 h-3 mr-1" /> Net Price Estimator
-              </Badge>
-            </div>
-            <p className="text-sm text-muted-foreground">Calculate net tuition, estimated grant aid, and personalized SSS/PFS financial aid strategies.</p>
-          </div>
+      <main className="flex-grow container mx-auto px-4 py-8 max-w-5xl">
+        <Button variant="ghost" onClick={() => navigate("/ai-tools")} className="mb-6">
+          <ArrowLeft className="mr-2 h-4 w-4" /> Back to AI Tools
+        </Button>
+
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold text-foreground tracking-tight">Financial Aid Planner</h1>
+          <p className="text-muted-foreground mt-1 max-w-2xl">
+            Work out what a school would cost you, see what schools say about aid, and know what to do next. Only a school can tell you how much aid you'll get.
+          </p>
         </div>
 
-        {/* Financial Calculator Widget */}
-        <Card className="mb-8 border-emerald-500/30 bg-emerald-500/5">
+        <Card className="mb-8">
           <CardHeader className="pb-3">
-            <CardTitle className="text-base flex items-center gap-2">
-              <Calculator className="h-4 w-4 text-emerald-700 dark:text-emerald-700" /> Interactive Boarding School Net Price Calculator
+            <CardTitle className="text-lg flex items-center gap-2">
+              <Calculator className="h-5 w-5 text-primary" /> What you'd pay
             </CardTitle>
-            <CardDescription className="text-xs">Estimate your family's out-of-pocket tuition cost after need-based grants</CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {fields.map((f) => (
+                <div key={f.id}>
+                  <Label htmlFor={f.id}>{f.label}</Label>
+                  <Input id={f.id} inputMode="numeric" value={f.value} maxLength={12} onChange={(e) => f.set(e.target.value)} placeholder="$" aria-describedby={`${f.id}-hint`} className="mt-1.5 tabular-nums" />
+                  <p id={`${f.id}-hint`} className="mt-1 text-sm text-muted-foreground">{f.hint}</p>
+                </div>
+              ))}
               <div>
-                <Label className="text-xs font-semibold">Household Income: ${householdIncome.toLocaleString()}</Label>
-                <input
-                  type="range"
-                  min={40000}
-                  max={350000}
-                  step={5000}
-                  value={householdIncome}
-                  onChange={(e) => setHouseholdIncome(Number(e.target.value))}
-                  className="w-full mt-2 cursor-pointer accent-emerald-600"
-                />
-              </div>
-
-              <div>
-                <Label className="text-xs font-semibold">Full Boarding Tuition: ${tuitionCost.toLocaleString()}</Label>
-                <input
-                  type="range"
-                  min={45000}
-                  max={78000}
-                  step={1000}
-                  value={tuitionCost}
-                  onChange={(e) => setTuitionCost(Number(e.target.value))}
-                  className="w-full mt-2 cursor-pointer accent-emerald-600"
-                />
-              </div>
-
-              <div>
-                <Label className="text-xs font-semibold">Number of Dependents</Label>
-                <Select value={String(numDependents)} onValueChange={(v) => setNumDependents(Number(v))}>
-                  <SelectTrigger className="mt-1.5 text-xs">
-                    <SelectValue />
-                  </SelectTrigger>
+                <Label htmlFor="aid-years">Years at the school</Label>
+                <Select value={years} onValueChange={setYears}>
+                  <SelectTrigger id="aid-years" className="mt-1.5"><SelectValue /></SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="1">1 Dependent</SelectItem>
-                    <SelectItem value="2">2 Dependents</SelectItem>
-                    <SelectItem value="3">3 Dependents</SelectItem>
-                    <SelectItem value="4">4+ Dependents</SelectItem>
+                    {["1", "2", "3", "4"].map((y) => <SelectItem key={y} value={y}>{y === "1" ? "1 year" : `${y} years`}</SelectItem>)}
                   </SelectContent>
                 </Select>
               </div>
             </div>
 
-            {/* Estimator Results Bar */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 border-t border-emerald-500/20">
-              <div className="bg-background p-4 rounded-md border text-center">
-                <span className="text-xs text-muted-foreground font-semibold">Estimated Need Grant Aid</span>
-                <div className="text-2xl font-bold tabular-nums text-emerald-700 dark:text-emerald-700 mt-1">
-                  ${aidEst.finalGrant.toLocaleString()} <span className="text-xs font-normal">/yr</span>
-                </div>
-              </div>
-
-              <div className="bg-background p-4 rounded-md border text-center">
-                <span className="text-xs text-muted-foreground font-semibold">Net Out-of-Pocket Cost</span>
-                <div className="text-2xl font-bold tabular-nums text-primary mt-1">
-                  ${aidEst.netFamilyCost.toLocaleString()} <span className="text-xs font-normal">/yr</span>
-                </div>
-              </div>
-
-              <div className="bg-background p-4 rounded-md border text-center">
-                <span className="text-xs text-muted-foreground font-semibold">Tuition Offset</span>
-                <div className="text-2xl font-bold tabular-nums text-amber-700 mt-1">
-                  {aidEst.discountPct}% <span className="text-xs font-normal">Discount</span>
-                </div>
-              </div>
+            <div className="border-t pt-4" aria-live="polite">
+              {dollars(tuition) > 0 ? (
+                <>
+                  <dl className="flex flex-wrap gap-x-12 gap-y-4">
+                    <div>
+                      <dt className="text-sm text-muted-foreground">Each year</dt>
+                      <dd className="text-3xl font-bold tabular-nums text-primary"><PopNumber value={money(cost.yearly)} /></dd>
+                    </div>
+                    <div>
+                      <dt className="text-sm text-muted-foreground">{years === "1" ? "For 1 year" : `Over ${years} years`}</dt>
+                      <dd className="text-3xl font-bold tabular-nums text-primary"><PopNumber value={money(cost.total)} /></dd>
+                    </div>
+                  </dl>
+                  <p className="mt-3 text-sm text-muted-foreground">This uses only the numbers you typed. Tuition and grants can change from year to year.</p>
+                </>
+              ) : (
+                <p className="text-sm text-muted-foreground">Type in a school's tuition to see the cost.</p>
+              )}
             </div>
           </CardContent>
         </Card>
 
-        {/* AI Strategy Generation */}
-        <div className="grid gap-6 md:grid-cols-2">
-          <Card>
-            <CardHeader><CardTitle className="text-lg">Financial Aid Context</CardTitle></CardHeader>
-            <CardContent className="space-y-4 text-xs">
-              <div>
-                <Label className="text-xs">Family Situation & Financial Notes</Label>
-                <Textarea
-                  value={familyInfo}
-                  onChange={e => setFamilyInfo(e.target.value)}
-                  placeholder="Describe your financial situation, sibling tuition, or special circumstances..."
-                  className="mt-1.5 min-h-[100px] text-xs"
-                />
-              </div>
-              <div>
-                <Label className="text-xs">Target Schools</Label>
-                <Input value={schoolNames} onChange={e => setSchoolNames(e.target.value)} placeholder="e.g. The Peddie School, Phillips Andover" className="mt-1.5 text-xs" />
-              </div>
-              <Button onClick={handleSubmit} disabled={isLoading} className="w-full shadow-md">
-                {isLoading ? <><Loader2 className="h-4 w-4 mr-2 animate-spin" />Analyzing Aid Strategy...</> : "Generate Financial Aid Report"}
-              </Button>
-            </CardContent>
-          </Card>
+        <section aria-labelledby="aid-facts" className="mb-8">
+          <h2 id="aid-facts" className="text-xl font-bold text-foreground">What three schools say about aid</h2>
+          <p className="text-sm text-muted-foreground mt-1 mb-4">Read on each school's site on {AID_FACTS_READ}. Check the page before you rely on it.</p>
+          <div className="grid gap-4 md:grid-cols-3">
+            {AID_FACTS.map((s) => (
+              <Card key={s.school} className="flex flex-col">
+                <CardHeader className="pb-2"><CardTitle className="text-base">{s.school}</CardTitle></CardHeader>
+                <CardContent className="flex flex-1 flex-col gap-3">
+                  <ul className="list-disc space-y-1.5 pl-4 text-sm text-foreground">{s.facts.map((f) => <li key={f}>{f}</li>)}</ul>
+                  <a href={s.link} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex items-center gap-1 py-2 text-sm font-medium text-primary underline underline-offset-4">
+                    See the school's page <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span className="sr-only">for {s.school}</span>
+                  </a>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </section>
 
-          <Card className="relative">
-            <CardHeader className="flex flex-row items-center justify-between">
-              <CardTitle className="text-lg">AI Financial Strategy</CardTitle>
-              {result && (
-                <Button variant="ghost" size="sm" onClick={handleCopy}>
-                  {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-                </Button>
-              )}
-            </CardHeader>
-            <CardContent>
-              {result ? (
-                <div className="prose prose-sm max-w-none dark:prose-invert">
-                  <ReactMarkdown>{result}</ReactMarkdown>
-                </div>
-              ) : (
-                <p className="text-muted-foreground text-xs text-center py-12">Adjust the Net Price Estimator above or click "Generate Financial Aid Report".</p>
-              )}
-            </CardContent>
-          </Card>
+        <div className="grid gap-8 md:grid-cols-2">
+          <section aria-labelledby="aid-steps">
+            <h2 id="aid-steps" className="text-xl font-bold text-foreground mb-4">What to do</h2>
+            <ol className="list-decimal space-y-3 pl-5 text-sm">
+              {STEPS.map(([what, why]) => <li key={what}><span className="font-semibold text-foreground">{what}</span> <span className="text-muted-foreground">{why}</span></li>)}
+            </ol>
+          </section>
+          <section aria-labelledby="aid-questions">
+            <h2 id="aid-questions" className="text-xl font-bold text-foreground mb-4">Questions for the aid office</h2>
+            <ul className="list-disc space-y-3 pl-5 text-sm text-foreground">{QUESTIONS.map((q) => <li key={q}>{q}</li>)}</ul>
+          </section>
         </div>
-      </div>
+      </main>
       <Footer />
     </div>
   );

@@ -68,8 +68,8 @@ const tools: ToolDef[] = [
   },
   {
     id: "essay-coach",
-    title: "AI Essay Coach",
-    description: "Checks essays against Peddie, Andover, Exeter & Choate prompts with rubric scoring and line edits.",
+    title: "Essay Coach",
+    description: "AI feedback on your own draft: what works, what to work on, and which lines to look at again.",
     icon: PenLine,
     category: "Application",
     isNew: true,
@@ -104,8 +104,8 @@ const tools: ToolDef[] = [
   },
   {
     id: "financial-aid",
-    title: "Financial Aid Advisor",
-    description: "Get personalized scholarship recommendations, aid strategies, and estimated costs.",
+    title: "Financial Aid Planner",
+    description: "Work out what a school would cost you, see what schools say about aid, and know what to do next.",
     icon: DollarSign,
     category: "Planning",
     isNew: true,
