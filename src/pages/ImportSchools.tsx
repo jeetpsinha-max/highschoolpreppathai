@@ -180,7 +180,7 @@ export default function ImportSchools() {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <CheckCircle2 className="h-5 w-5 text-emerald-500" />
+                  <CheckCircle2 className="h-5 w-5 text-emerald-700" />
                   Import Results
                 </CardTitle>
                 <CardDescription>
@@ -194,11 +194,11 @@ export default function ImportSchools() {
                     <div className="text-xs text-muted-foreground">Found</div>
                   </div>
                   <div className="p-3 rounded-lg bg-emerald-500/10">
-                    <div className="text-2xl font-bold text-emerald-600">{result.inserted}</div>
+                    <div className="text-2xl font-bold text-emerald-700">{result.inserted}</div>
                     <div className="text-xs text-muted-foreground">Added</div>
                   </div>
                   <div className="p-3 rounded-lg bg-amber-500/10">
-                    <div className="text-2xl font-bold text-amber-600">{result.duplicatesSkipped}</div>
+                    <div className="text-2xl font-bold text-amber-700">{result.duplicatesSkipped}</div>
                     <div className="text-xs text-muted-foreground">Duplicates</div>
                   </div>
                 </div>
@@ -209,7 +209,7 @@ export default function ImportSchools() {
                     <div className="max-h-48 overflow-y-auto space-y-1">
                       {result.newSchools.map((name, idx) => (
                         <div key={idx} className="flex items-center gap-2 text-sm">
-                          <CheckCircle2 className="h-3 w-3 text-emerald-500" />
+                          <CheckCircle2 className="h-3 w-3 text-emerald-700" />
                           {name}
                         </div>
                       ))}
@@ -220,7 +220,7 @@ export default function ImportSchools() {
                 {result.duplicateNames.length > 0 && (
                   <div>
                     <h4 className="text-sm font-medium mb-2 flex items-center gap-2">
-                      <AlertTriangle className="h-4 w-4 text-amber-500" />
+                      <AlertTriangle className="h-4 w-4 text-amber-700" />
                       Duplicates Skipped:
                     </h4>
                     <div className="flex flex-wrap gap-1">

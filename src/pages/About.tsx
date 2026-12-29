@@ -9,10 +9,6 @@ export default function About() {
       <div className="container mx-auto px-4 py-12">
         {/* Hero Section */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/10 text-secondary mb-6">
-            <GraduationCap className="h-5 w-5" />
-            <span className="font-medium">About PrepPath</span>
-          </div>
           <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground mb-6">
             Empowering Students to Reach Their{" "}
             <span className="text-secondary">Dream Schools</span>
@@ -22,7 +18,7 @@ export default function About() {
 
         {/* Mission Section */}
         <div className="grid md:grid-cols-2 gap-8 mb-16">
-          <Card className="border-l-4 border-l-secondary">
+          <Card className="">
             <CardContent className="p-8">
               <Target className="h-10 w-10 text-secondary mb-4" />
               <h2 className="font-display text-2xl font-bold mb-4">Our Mission</h2>
@@ -34,7 +30,7 @@ export default function About() {
             </CardContent>
           </Card>
           
-          <Card className="border-l-4 border-l-primary">
+          <Card className="">
             <CardContent className="p-8">
               <Heart className="h-10 w-10 text-primary mb-4" />
               <h2 className="font-display text-2xl font-bold mb-4">Our Values</h2>
@@ -57,9 +53,9 @@ export default function About() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
-            <Card className="text-center p-6 hover:shadow-lg transition-shadow">
+            <Card className="text-center p-6 transition-shadow">
               <CardContent className="pt-4">
-                <div className="h-14 w-14 rounded-2xl bg-secondary/10 flex items-center justify-center mx-auto mb-4">
+                <div className="h-14 w-14 rounded-md bg-secondary/10 flex items-center justify-center mx-auto mb-4">
                   <Sparkles className="h-7 w-7 text-secondary" />
                 </div>
                 <h3 className="font-display font-semibold text-lg mb-2">AI-Powered Tools</h3>
@@ -70,9 +66,9 @@ export default function About() {
               </CardContent>
             </Card>
 
-            <Card className="text-center p-6 hover:shadow-lg transition-shadow">
+            <Card className="text-center p-6 transition-shadow">
               <CardContent className="pt-4">
-                <div className="h-14 w-14 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                <div className="h-14 w-14 rounded-md bg-primary/10 flex items-center justify-center mx-auto mb-4">
                   <GraduationCap className="h-7 w-7 text-primary" />
                 </div>
                 <h3 className="font-display font-semibold text-lg mb-2">School Database</h3>
@@ -83,9 +79,9 @@ export default function About() {
               </CardContent>
             </Card>
 
-            <Card className="text-center p-6 hover:shadow-lg transition-shadow">
+            <Card className="text-center p-6 transition-shadow">
               <CardContent className="pt-4">
-                <div className="h-14 w-14 rounded-2xl bg-teal/10 flex items-center justify-center mx-auto mb-4">
+                <div className="h-14 w-14 rounded-md bg-teal/10 flex items-center justify-center mx-auto mb-4">
                   <Users className="h-7 w-7 text-teal" />
                 </div>
                 <h3 className="font-display font-semibold text-lg mb-2">Family Dashboard</h3>
@@ -99,7 +95,7 @@ export default function About() {
         </div>
 
         {/* Why Choose Us */}
-        <div className="bg-gradient-to-br from-secondary/5 to-primary/5 rounded-3xl p-8 md:p-12">
+        <div className="bg-card rounded-md p-8 md:p-12">
           <div className="max-w-3xl mx-auto">
             <h2 className="font-display text-3xl font-bold text-center mb-8">
               Why Choose PrepPath?

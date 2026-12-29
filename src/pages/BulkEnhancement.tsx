@@ -88,7 +88,7 @@ export default function BulkEnhancement() {
               <CardContent className="pt-6">
                 <div className="flex items-center gap-3">
                   <div className="p-2 bg-emerald-500/10 rounded-lg">
-                    <CheckCircle2 className="h-5 w-5 text-emerald-500" />
+                    <CheckCircle2 className="h-5 w-5 text-emerald-700" />
                   </div>
                   <div>
                     <div className="text-2xl font-bold">{stats?.enhancedCount || 0}</div>
@@ -102,7 +102,7 @@ export default function BulkEnhancement() {
               <CardContent className="pt-6">
                 <div className="flex items-center gap-3">
                   <div className="p-2 bg-yellow-500/10 rounded-lg">
-                    <Clock className="h-5 w-5 text-yellow-500" />
+                    <Clock className="h-5 w-5 text-amber-700" />
                   </div>
                   <div>
                     <div className="text-2xl font-bold">{stats?.pendingCount || 0}</div>
@@ -116,7 +116,7 @@ export default function BulkEnhancement() {
               <CardContent className="pt-6">
                 <div className="flex items-center gap-3">
                   <div className="p-2 bg-orange-500/10 rounded-lg">
-                    <RefreshCw className="h-5 w-5 text-orange-500" />
+                    <RefreshCw className="h-5 w-5 text-orange-700" />
                   </div>
                   <div>
                     <div className="text-2xl font-bold">{stats?.staleCount || 0}</div>
@@ -205,15 +205,15 @@ export default function BulkEnhancement() {
                   <h4 className="font-semibold">Latest Run Results</h4>
                   <div className="grid grid-cols-3 gap-4 text-center">
                     <div className="p-3 bg-emerald-500/10 rounded-lg">
-                      <div className="text-xl font-bold text-emerald-600">{progress.processed}</div>
+                      <div className="text-xl font-bold text-emerald-700">{progress.processed}</div>
                       <div className="text-xs text-muted-foreground">Processed</div>
                     </div>
                     <div className="p-3 bg-blue-500/10 rounded-lg">
-                      <div className="text-xl font-bold text-blue-600">{progress.skipped}</div>
+                      <div className="text-xl font-bold text-blue-700">{progress.skipped}</div>
                       <div className="text-xs text-muted-foreground">Skipped (Cached)</div>
                     </div>
                     <div className="p-3 bg-red-500/10 rounded-lg">
-                      <div className="text-xl font-bold text-red-600">{progress.errors}</div>
+                      <div className="text-xl font-bold text-red-700">{progress.errors}</div>
                       <div className="text-xs text-muted-foreground">Errors</div>
                     </div>
                   </div>

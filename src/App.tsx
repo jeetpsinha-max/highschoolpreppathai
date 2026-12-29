@@ -12,6 +12,7 @@ import { MobileBottomNav } from "./components/layout/MobileBottomNav";
 import { PWAInstallPrompt } from "./components/PWAInstallPrompt";
 import { GlobalOnboarding } from "./components/GlobalOnboarding";
 import { PageLoader } from "./components/PageLoader";
+import { PageMeta } from "./components/PageMeta";
 
 // Eagerly loaded — first paint
 import Index from "./pages/Index";
@@ -125,6 +126,7 @@ function App() {
             </Routes>
             <MobileBottomNav />
             <PWAInstallPrompt />
+            <PageMeta />
           </BrowserRouter>
         </TooltipProvider>
       </AuthProvider>

@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import {
-  GraduationCap, Menu, X, Search, Sparkles,
+  GraduationCap, Menu, X, Search, Wand2,
   User, LogOut, Users, Shield, Trophy
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -12,7 +12,7 @@ import { supabase } from "@/integrations/supabase/client";
 const navLinks = [
   { href: "/schools",        label: "Find Schools",    icon: Search  },
   { href: "/sports-rankings",label: "Sports Rankings", icon: Trophy  },
-  { href: "/ai-tools",       label: "AI Tools",        icon: Sparkles },
+  { href: "/ai-tools",       label: "AI Tools",        icon: Wand2 },
   { href: "/about",          label: "About"                          },
   { href: "/contact",        label: "Contact"                        },
 ];
@@ -45,7 +45,7 @@ export function Navbar() {
   const dashboardLink = isParent ? "/parent-dashboard" : "/dashboard";
 
   /* ── Derived styles ─────────────────────────────────────── */
-  const navBase = "sticky top-0 z-50 w-full border-b bg-card/95 backdrop-blur-md shadow-sm";
+  const navBase = "sticky top-0 z-50 w-full border-b bg-card";
 
   const linkColor = "text-sm font-medium transition-colors duration-200 text-muted-foreground hover:text-foreground";
 
@@ -60,7 +60,7 @@ export function Navbar() {
           {/* ── Logo ── */}
           <Link
             to="/"
-            className="flex items-center gap-2 font-display font-bold text-xl shrink-0 text-primary"
+            className="flex min-h-11 items-center gap-2 font-display font-bold text-2xl shrink-0 text-primary"
           >
             <GraduationCap className="h-6 w-6" />
             <span>PrepPath</span>
@@ -74,14 +74,15 @@ export function Navbar() {
                 to={href}
                 className={cn(
                   linkColor,
-                  "relative px-3 py-1.5 rounded-lg",
+                  "relative flex min-h-11 items-center rounded-md px-3",
                   isActive(href) && "text-foreground font-semibold"
                 )}
+                aria-current={isActive(href) ? "page" : undefined}
               >
                 {label}
                 {/* Active underline */}
                 {isActive(href) && (
-                  <span className="absolute bottom-0 left-3 right-3 h-0.5 rounded-full bg-secondary animate-scale-in" />
+                  <span className="absolute bottom-1 left-3 right-3 h-0.5 bg-secondary" />
                 )}
               </Link>
             ))}
@@ -124,7 +125,7 @@ export function Navbar() {
                 <Button
                   asChild
                   size="sm"
-                  className="bg-secondary hover:bg-secondary/90 text-white shadow-md shadow-secondary/25"
+                  variant="secondary"
                 >
                   <Link to="/auth">Get Started Free</Link>
                 </Button>
@@ -134,9 +135,10 @@ export function Navbar() {
 
           {/* ── Mobile hamburger ── */}
           <button
-            className="md:hidden p-2 rounded-lg transition-colors text-foreground hover:bg-muted"
+            className="md:hidden flex h-11 w-11 items-center justify-center rounded-md text-foreground hover:bg-muted"
             onClick={() => setMobileMenuOpen((o) => !o)}
-            aria-label="Toggle menu"
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -144,7 +146,7 @@ export function Navbar() {
 
         {/* ── Mobile menu ── */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-border bg-card/98 backdrop-blur-md pb-4 animate-fade-in-down">
+          <div className="md:hidden border-t border-border bg-card pb-4">
             <div className="flex flex-col gap-1 pt-3">
               {navLinks.map(({ href, label, icon: Icon }) => (
                 <Link
@@ -152,7 +154,7 @@ export function Navbar() {
                   to={href}
                   onClick={() => setMobileMenuOpen(false)}
                   className={cn(
-                    "flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors",
+                    "flex items-center gap-3 px-4 min-h-11 rounded-md text-base font-medium transition-colors",
                     isActive(href)
                       ? "bg-accent text-accent-foreground"
                       : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -180,7 +182,7 @@ export function Navbar() {
                     <Button asChild variant="outline" className="w-full">
                       <Link to="/auth" onClick={() => setMobileMenuOpen(false)}>Sign In</Link>
                     </Button>
-                    <Button asChild className="w-full bg-secondary hover:bg-secondary/90 text-white">
+                    <Button asChild variant="secondary" className="w-full">
                       <Link to="/auth" onClick={() => setMobileMenuOpen(false)}>Get Started Free</Link>
                     </Button>
                   </>

@@ -76,7 +76,7 @@ const STATS: StatDef[] = [
 function SourceTooltip({ source }: { source?: FieldSource }) {
   if (!source) {
     return (
-      <span className="inline-flex items-center text-[10px] text-muted-foreground gap-0.5">
+      <span className="inline-flex items-center text-xs text-muted-foreground gap-0.5">
         <Sparkles className="h-3 w-3" /> AI estimate
       </span>
     );
@@ -86,7 +86,7 @@ function SourceTooltip({ source }: { source?: FieldSource }) {
     <TooltipProvider>
       <Tooltip>
         <TooltipTrigger asChild>
-          <span className="inline-flex items-center text-[10px] text-primary gap-0.5 cursor-help">
+          <span className="inline-flex items-center text-xs text-primary gap-0.5 cursor-help">
             <ShieldCheck className="h-3 w-3" /> Verified
           </span>
         </TooltipTrigger>

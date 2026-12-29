@@ -13,6 +13,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Trophy, Search, Medal, ArrowUpDown, ExternalLink, Users, ChevronLeft, ChevronRight, Star, TrendingUp, Activity } from 'lucide-react';
 import { getGradeColor, gradeToRank } from '@/lib/grading';
+import { fetchAll } from '@/lib/fetchAll';
 import { SportProgram } from '@/hooks/useEnhancedGrades';
 import { CONFERENCES, SCHOOL_SPORTS_DATA, Conference, SchoolSports } from '@/data/sportsData';
 
@@ -72,16 +73,12 @@ export default function SportsRankings() {
     queryKey: ['sports-rankings-v2'],
     queryFn: async () => {
       // Fetch all schools
-      const { data: schools, error: schoolsErr } = await supabase
-        .from('schools')
-        .select('id, name, city, state, sports_grade');
-      if (schoolsErr) throw schoolsErr;
+      const schools = await fetchAll((from, to) =>
+        supabase.from('schools').select('id, name, city, state, sports_grade').order('id').range(from, to));
 
       // Fetch enhanced data (sports programs)
-      const { data: enhanced, error: enhErr } = await supabase
-        .from('enhanced_school_grades')
-        .select('school_id, sports_programs');
-      if (enhErr) throw enhErr;
+      const enhanced = await fetchAll((from, to) =>
+        supabase.from('enhanced_school_grades').select('school_id, sports_programs').order('id').range(from, to));
 
       const enhancedMap = new Map<string, SportProgram[]>();
       for (const e of enhanced || []) {
@@ -351,48 +348,27 @@ export default function SportsRankings() {
       <Navbar />
       <main className="flex-grow container mx-auto px-3 sm:px-4 py-4 md:py-8">
         {/* Improved Hero Section */}
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-primary/10 via-primary/5 to-background border mb-8 p-6 md:p-10">
-          <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none">
-            <Trophy className="w-64 h-64 text-primary" />
-          </div>
-          <div className="relative z-10 max-w-3xl">
-            <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4 text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/60 animate-in fade-in slide-in-from-bottom-4 duration-700">
-              Prep School Sports Hub
-            </h1>
-            <p className="text-lg text-muted-foreground mb-8 max-w-2xl">
-              Discover the best athletic programs, explore conference rivalries, and find where top athletes started their journey.
+        <div className="mb-6">
+          <div className="max-w-3xl">
+            <h1 className="text-3xl font-bold md:text-5xl">Prep school sports rankings</h1>
+            <p className="mt-3 max-w-2xl text-lg text-muted-foreground">
+              Compare athletic programs, look through conferences, and see where top athletes went to school.
             </p>
-            
-            <div className="flex flex-wrap gap-4 mb-8">
-              <div className="flex items-center gap-2 bg-background/80 backdrop-blur-sm border px-4 py-2 rounded-full">
-                <Users className="h-4 w-4 text-primary" />
-                <span className="font-semibold">{data ? data.overallRows.length.toLocaleString() : '1,750+'} Schools</span>
-              </div>
-              <div className="flex items-center gap-2 bg-background/80 backdrop-blur-sm border px-4 py-2 rounded-full">
-                <Trophy className="h-4 w-4 text-primary" />
-                <span className="font-semibold">{data ? data.availableSports.length : '20+'} Sports Tracked</span>
-              </div>
-              <div className="flex items-center gap-2 bg-background/80 backdrop-blur-sm border px-4 py-2 rounded-full">
-                <Medal className="h-4 w-4 text-primary" />
-                <span className="font-semibold">{CONFERENCES.length}+ Conferences</span>
-              </div>
-            </div>
-
-            <div className="relative max-w-xl">
+            <div className="relative mt-6 max-w-xl">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
               <Input
-                placeholder="Search schools, sports, or alumni..."
+                aria-label="Search schools, sports or alumni"
+                placeholder="Search schools, sports or alumni"
                 value={search}
                 onChange={(e) => { setSearch(e.target.value); setPage(0); setSportPage(0); }}
-                className="pl-12 h-12 text-lg rounded-full shadow-sm bg-background/90 backdrop-blur-sm border-primary/20 focus-visible:ring-primary"
+                className="h-12 pl-12"
               />
             </div>
           </div>
         </div>
 
         {/* Filters */}
-        <Card className="mb-6">
-          <CardContent className="pt-6">
+        <div className="mb-6">
             <div className="flex flex-col md:flex-row gap-4">
               <Select value={stateFilter} onValueChange={(v) => { setStateFilter(v); setPage(0); setSportPage(0); }}>
                 <SelectTrigger className="w-full md:w-[180px]">
@@ -431,8 +407,7 @@ export default function SportsRankings() {
                 </>
               )}
             </div>
-          </CardContent>
-        </Card>
+        </div>
 
         <Tabs value={tab} onValueChange={(v) => { setTab(v); setPage(0); setSportPage(0); }}>
           <TabsList className="mb-4 flex-wrap h-auto">
@@ -496,7 +471,7 @@ export default function SportsRankings() {
                     <TableBody>
                       {overallPaged.map((school, idx) => (
                         <TableRow key={school.id}>
-                          <TableCell className="font-mono text-muted-foreground">
+                          <TableCell className="tabular-nums text-muted-foreground">
                             {page * PAGE_SIZE + idx + 1}
                           </TableCell>
                           <TableCell>
@@ -536,9 +511,11 @@ export default function SportsRankings() {
                             </div>
                           </TableCell>
                           <TableCell>
-                            <Link to={`/schools/${school.id}`}>
-                              <Button variant="ghost" size="icon"><ExternalLink className="h-4 w-4" /></Button>
-                            </Link>
+                            <Button asChild variant="ghost" size="icon">
+                              <Link to={`/schools/${school.id}`} aria-label={`Open ${school.name}`}>
+                                <ExternalLink />
+                              </Link>
+                            </Button>
                           </TableCell>
                         </TableRow>
                       ))}
@@ -614,7 +591,7 @@ export default function SportsRankings() {
                     <TableBody>
                       {sportsPaged.map((entry, idx) => (
                         <TableRow key={`${entry.school_id}-${entry.sport}-${entry.gender}-${idx}`}>
-                          <TableCell className="font-mono text-muted-foreground">
+                          <TableCell className="tabular-nums text-muted-foreground">
                             {sportPage * PAGE_SIZE + idx + 1}
                           </TableCell>
                           <TableCell>
@@ -633,8 +610,8 @@ export default function SportsRankings() {
                           <TableCell className="text-center">
                             <Badge variant="outline" className={`text-xs gap-1 ${
                               entry.gender === 'Boys' ? 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300 border-blue-200 dark:border-blue-800' :
-                              entry.gender === 'Girls' ? 'bg-pink-100 text-pink-800 dark:bg-pink-900/30 dark:text-pink-300 border-pink-200 dark:border-pink-800' :
-                              'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300 border-purple-200 dark:border-purple-800'
+                              entry.gender === 'Girls' ? 'bg-muted text-foreground' :
+                              'bg-muted text-foreground'
                             }`}>
                               {entry.gender === 'Boys' ? '♂' : entry.gender === 'Girls' ? '♀' : '⚥'} {entry.gender}
                             </Badge>
@@ -647,32 +624,34 @@ export default function SportsRankings() {
                           <TableCell className="text-center">
                             <div className="flex flex-col items-center gap-0.5">
                               {entry.stateRanking && (
-                                <span className="text-xs font-medium text-amber-600 dark:text-amber-400">
+                                <span className="text-xs font-medium text-amber-700 dark:text-amber-700">
                                   #{entry.stateRanking} State
                                 </span>
                               )}
                               {entry.nationalRanking && (
-                                <span className="text-xs font-medium text-blue-600 dark:text-blue-400">
+                                <span className="text-xs font-medium text-blue-700 dark:text-blue-700">
                                   #{entry.nationalRanking} Natl
                                 </span>
                               )}
                               {!entry.stateRanking && !entry.nationalRanking && '-'}
                             </div>
                           </TableCell>
-                          <TableCell className="hidden md:table-cell font-mono text-sm">
+                          <TableCell className="hidden md:table-cell tabular-nums text-sm">
                             {entry.record || '-'}
                           </TableCell>
                           <TableCell className="hidden lg:table-cell">
                             {entry.championships && entry.championships.length > 0 ? (
-                              <span className="text-xs text-emerald-600 dark:text-emerald-400">
-                                🏆 {entry.championships[0]}
+                              <span className="text-xs text-emerald-700 dark:text-emerald-700">
+                                {entry.championships[0]}
                               </span>
                             ) : '-'}
                           </TableCell>
                           <TableCell>
-                            <Link to={`/schools/${entry.school_id}`}>
-                              <Button variant="ghost" size="icon"><ExternalLink className="h-4 w-4" /></Button>
-                            </Link>
+                            <Button asChild variant="ghost" size="icon">
+                              <Link to={`/schools/${entry.school_id}`} aria-label={`Open ${entry.school_name}`}>
+                                <ExternalLink />
+                              </Link>
+                            </Button>
                           </TableCell>
                         </TableRow>
                       ))}
@@ -762,7 +741,7 @@ export default function SportsRankings() {
                               <div className="flex flex-col gap-1">
                                 {school.recentChampionships?.slice(0, 2).map((c, i) => (
                                   <span key={i} className="text-xs truncate max-w-[200px]" title={`${c.year} ${c.title} (${c.sport})`}>
-                                    🏆 {c.year} {c.title} ({c.sport})
+                                    {c.year} {c.title} ({c.sport})
                                   </span>
                                 ))}
                               </div>
@@ -850,11 +829,11 @@ function Pagination({ page, total, onChange }: { page: number; total: number; on
   if (total <= 1) return null;
   return (
     <div className="flex items-center gap-2 text-sm">
-      <Button variant="outline" size="icon" className="h-7 w-7" disabled={page === 0} onClick={() => onChange(page - 1)}>
+      <Button variant="outline" size="icon" aria-label="Previous page" className="h-9 w-9 pointer-coarse:h-11 pointer-coarse:w-11" disabled={page === 0} onClick={() => onChange(page - 1)}>
         <ChevronLeft className="h-4 w-4" />
       </Button>
       <span className="text-muted-foreground">{page + 1} / {total}</span>
-      <Button variant="outline" size="icon" className="h-7 w-7" disabled={page >= total - 1} onClick={() => onChange(page + 1)}>
+      <Button variant="outline" size="icon" aria-label="Next page" className="h-9 w-9 pointer-coarse:h-11 pointer-coarse:w-11" disabled={page >= total - 1} onClick={() => onChange(page + 1)}>
         <ChevronRight className="h-4 w-4" />
       </Button>
     </div>
@@ -929,23 +908,18 @@ function SummaryStats({ data, filtered }: { data: { overallRows: SchoolRow[]; sp
 
       {/* Spotlight: Top Programs */}
       {spotlight.length > 0 && (
-        <Card className="border-primary/20 bg-gradient-to-br from-primary/5 to-transparent">
+        <Card className="border-primary/20 bg-card">
           <CardHeader className="pb-2">
             <CardTitle className="text-lg flex items-center gap-2">
               <Trophy className="h-5 w-5 text-primary" />
-              🏆 Top Athletic Programs
+              Top Athletic Programs
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
               {spotlight.map((school, i) => (
                 <Link key={school.id} to={`/schools/${school.id}`} className="group">
-                  <div className={`relative p-3 rounded-lg border transition-all hover:shadow-md hover:-translate-y-0.5 ${
-                    i === 0 ? 'bg-yellow-50 dark:bg-yellow-900/10 border-yellow-200 dark:border-yellow-800' :
-                    i === 1 ? 'bg-slate-50 dark:bg-slate-900/10 border-slate-200 dark:border-slate-800' :
-                    i === 2 ? 'bg-amber-50 dark:bg-amber-900/10 border-amber-200 dark:border-amber-800' :
-                    'bg-card'
-                  }`}>
+                  <div className="h-full rounded-md border bg-card p-3 transition-colors group-hover:border-muted-foreground">
                     <div className="flex items-center gap-2 mb-1">
                       <span className="text-lg font-bold text-muted-foreground">#{i + 1}</span>
                       <Badge className={`${getGradeColor(school.sports_grade)} font-bold text-xs`}>
@@ -958,12 +932,12 @@ function SummaryStats({ data, filtered }: { data: { overallRows: SchoolRow[]; sp
                     <div className="text-xs text-muted-foreground">{school.state}</div>
                     <div className="flex items-center gap-1 mt-1.5 flex-wrap">
                       {school.top_sports.slice(0, 2).map((s, j) => (
-                        <Badge key={j} variant="outline" className="text-[9px] px-1 py-0">
+                        <Badge key={j} variant="outline" className="text-xs px-1 py-0">
                           {s.sport}
                         </Badge>
                       ))}
                       {school.total_sports > 0 && (
-                        <span className="text-[10px] text-muted-foreground">{school.total_sports} sports</span>
+                        <span className="text-xs text-muted-foreground">{school.total_sports} sports</span>
                       )}
                     </div>
                   </div>
@@ -979,12 +953,12 @@ function SummaryStats({ data, filtered }: { data: { overallRows: SchoolRow[]; sp
         {topSports.length > 0 && (
           <Card>
             <CardContent className="pt-4 pb-3">
-              <div className="text-xs font-medium text-muted-foreground mb-3">Browse by Sport</div>
+              <div className="text-sm font-medium text-muted-foreground mb-3">Browse by sport</div>
               <div className="flex flex-wrap gap-2">
                 {topSports.map(([sport, count]) => (
                   <Link key={sport} to={`/sports-rankings/${encodeURIComponent(sport)}`}>
                     <Badge variant="secondary" className="cursor-pointer hover:bg-primary/10 transition-colors">
-                      {sport} <span className="ml-1 text-muted-foreground">({count})</span>
+                      {sport} <span className="ml-1">({count})</span>
                     </Badge>
                   </Link>
                 ))}

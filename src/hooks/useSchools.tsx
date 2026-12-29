@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { School, SchoolFilters } from "@/types/school";
+import { fetchAll, searchParts } from "@/lib/fetchAll";
 import { 
   gradeToRank, 
   calculateOverallGrade, 
@@ -12,34 +13,34 @@ export function useSchools(filters?: SchoolFilters) {
   return useQuery({
     queryKey: ["schools", filters],
     queryFn: async () => {
-      let query = supabase
-        .from("schools")
-        .select("*");
+      const data = await fetchAll((from, to) => {
+        let query = supabase
+          .from("schools")
+          .select("*");
 
-      if (filters?.search) {
-        query = query.or(`name.ilike.%${filters.search}%,city.ilike.%${filters.search}%,state.ilike.%${filters.search}%`);
-      }
+        for (const part of searchParts(filters?.search ?? "")) {
+          query = query.or(`name.ilike.%${part}%,city.ilike.%${part}%,state.ilike.%${part}%`);
+        }
 
-      if (filters?.states && filters.states.length > 0) {
-        query = query.in("state", filters.states);
-      }
+        if (filters?.states && filters.states.length > 0) {
+          query = query.in("state", filters.states);
+        }
 
-      if (filters?.competitiveness && filters.competitiveness.length > 0) {
-        query = query.in("competitiveness", filters.competitiveness);
-      }
+        if (filters?.competitiveness && filters.competitiveness.length > 0) {
+          query = query.in("competitiveness", filters.competitiveness);
+        }
 
-      if (filters?.boarding && filters.boarding !== "all") {
-        query = query.eq("boarding", filters.boarding === "yes");
-      }
+        if (filters?.boarding && filters.boarding !== "all") {
+          query = query.eq("boarding", filters.boarding === "yes");
+        }
 
-      if (filters?.sizes && filters.sizes.length > 0) {
-        query = query.in("size", filters.sizes);
-      }
+        if (filters?.sizes && filters.sizes.length > 0) {
+          query = query.in("size", filters.sizes);
+        }
 
-      const { data, error } = await query;
+        return query.order("id").range(from, to);
+      });
 
-      if (error) throw error;
-      
       // Client-side filtering for grades using grading utilities
       let schools = data as unknown as School[];
       

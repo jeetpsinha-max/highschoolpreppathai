@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const badgeVariants = cva(
-  "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
+  "inline-flex items-center rounded border px-2 py-0.5 text-xs font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
   {
     variants: {
       variant: {
@@ -12,15 +12,15 @@ const badgeVariants = cva(
         secondary: "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80",
         destructive: "border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/80",
         outline: "text-foreground",
-        teal: "border-transparent bg-teal/15 text-teal-dark",
+        teal: "border-transparent bg-accent text-accent-foreground",
         boarding: "border-transparent bg-accent text-accent-foreground",
         competitive: "border-transparent bg-primary/10 text-primary",
-        "girls-only": "border-transparent bg-pink-100 text-pink-700",
-        "boys-only": "border-transparent bg-blue-100 text-blue-700",
-        stem: "border-transparent bg-emerald-100 text-emerald-700",
-        arts: "border-transparent bg-purple-100 text-purple-700",
-        religious: "border-transparent bg-amber-100 text-amber-700",
-        ld: "border-transparent bg-cyan-100 text-cyan-700",
+        "girls-only": "bg-card text-foreground",
+        "boys-only": "bg-card text-foreground",
+        stem: "bg-card text-foreground",
+        arts: "bg-card text-foreground",
+        religious: "bg-card text-foreground",
+        ld: "bg-card text-foreground",
       },
     },
     defaultVariants: {

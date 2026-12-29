@@ -95,9 +95,9 @@ export default function SchoolMatcher() {
     };
     
     const colors = {
-      reach: "bg-amber-500/10 text-amber-600 border-amber-500/20",
-      target: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20",
-      safety: "bg-blue-500/10 text-blue-600 border-blue-500/20"
+      reach: "bg-amber-500/10 text-amber-700 border-amber-500/20",
+      target: "bg-emerald-500/10 text-emerald-700 border-emerald-500/20",
+      safety: "bg-blue-500/10 text-blue-700 border-blue-500/20"
     };
 
     // Key grades to display
@@ -158,7 +158,7 @@ export default function SchoolMatcher() {
             </div>
             <h1 className="text-3xl md:text-4xl font-bold mb-3">School Matcher</h1>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Tell us about your interests, preferences, and goals. Our AI will analyze 500+ schools 
+              Tell us about your interests, preferences, and goals. Our AI will go through our school list 
               to find your best-fit reach, target, and safety schools.
             </p>
           </div>
@@ -318,12 +318,12 @@ export default function SchoolMatcher() {
                 {results.reach?.length > 0 && (
                   <div>
                     <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
-                      <TrendingUp className="h-5 w-5 text-amber-500" />
+                      <TrendingUp className="h-5 w-5 text-amber-700" />
                       Reach Schools ({results.reach.length})
                     </h3>
                     <div className="grid gap-4 md:grid-cols-2">
                       {results.reach.map((school, i) => (
-                        <SchoolCard key={i} school={school} category="reach" />
+                        <div key={i} className="build-in" style={{ animationDelay: `${i * 60}ms` }}><SchoolCard school={school} category="reach" /></div>
                       ))}
                     </div>
                   </div>
@@ -332,12 +332,12 @@ export default function SchoolMatcher() {
                 {results.target?.length > 0 && (
                   <div>
                     <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
-                      <Target className="h-5 w-5 text-emerald-500" />
+                      <Target className="h-5 w-5 text-emerald-700" />
                       Target Schools ({results.target.length})
                     </h3>
                     <div className="grid gap-4 md:grid-cols-2">
                       {results.target.map((school, i) => (
-                        <SchoolCard key={i} school={school} category="target" />
+                        <div key={i} className="build-in" style={{ animationDelay: `${i * 60}ms` }}><SchoolCard school={school} category="target" /></div>
                       ))}
                     </div>
                   </div>
@@ -346,12 +346,12 @@ export default function SchoolMatcher() {
                 {results.safety?.length > 0 && (
                   <div>
                     <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
-                      <Shield className="h-5 w-5 text-blue-500" />
+                      <Shield className="h-5 w-5 text-blue-700" />
                       Safety Schools ({results.safety.length})
                     </h3>
                     <div className="grid gap-4 md:grid-cols-2">
                       {results.safety.map((school, i) => (
-                        <SchoolCard key={i} school={school} category="safety" />
+                        <div key={i} className="build-in" style={{ animationDelay: `${i * 60}ms` }}><SchoolCard school={school} category="safety" /></div>
                       ))}
                     </div>
                   </div>

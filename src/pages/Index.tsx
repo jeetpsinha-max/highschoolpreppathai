@@ -1,162 +1,186 @@
-import { Link } from "react-router-dom";
+import { useDeferredValue, useMemo, useState, type FormEvent } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { ArrowRight, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { SchoolTicker } from "@/components/SchoolTicker";
-import { useAuth } from "@/hooks/useAuth";
-import { useUserPreferences } from "@/hooks/useUserPreferences";
+import { ReportCard } from "@/components/ReportCard";
 import { RecommendedSchools } from "@/components/RecommendedSchools";
 import { OnboardingNextStepCTA } from "@/components/OnboardingNextStepCTA";
-import { useState, useEffect, useRef } from "react";
-import {
-  GraduationCap, Search, Sparkles, MessageSquare,
-  FileText, Target, Brain, ArrowRight,
-  Trophy, Users, Building2, TrendingUp,
-  Shield, Clock, ChevronRight
-} from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
+import { useSchools } from "@/hooks/useSchools";
+import { useUserPreferences } from "@/hooks/useUserPreferences";
+import { calculateOverallGrade } from "@/lib/grading";
+import { PopNumber, RevealText, Tilt } from "@/components/Motion";
+import { bestMatch, schoolOfTheDay } from "@/lib/schoolText";
 
-/* ─── Static Data ───────────────────────────────────────────── */
-const features = [
-  {
-    icon: Search,
-    title: "School Finder",
-    description: "Search and filter 1,750+ schools nationwide by location, size, tuition, athletics, and more.",
-    link: "/schools",
-    gradient: "from-blue-600 to-blue-400",
-    glow: "group-hover:shadow-blue-500/25",
-  },
-  {
-    icon: Trophy,
-    title: "Sports Rankings",
-    description: "Compare athletic programs by sport & state. Find where your sport is strongest.",
-    link: "/sports-rankings",
-    gradient: "from-amber-500 to-orange-400",
-    glow: "group-hover:shadow-amber-500/25",
-  },
-  {
-    icon: Target,
-    title: "AI Matcher",
-    description: "Get personalized school recommendations based on your profile, goals, and preferences.",
-    link: "/ai-tools/school-matcher",
-    gradient: "from-teal-500 to-emerald-400",
-    glow: "group-hover:shadow-teal-500/25",
-  },
-  {
-    icon: MessageSquare,
-    title: "Interview Coach",
-    description: "Practice admission interviews with AI-powered feedback. Walk in confident.",
-    link: "/ai-tools/interview",
-    gradient: "from-purple-500 to-violet-400",
-    glow: "group-hover:shadow-purple-500/25",
-  },
-  {
-    icon: FileText,
-    title: "Application Assistant",
-    description: "AI-crafted essays, activity lists, and resumes tuned to each school's culture.",
-    link: "/ai-tools/assistant",
-    gradient: "from-rose-500 to-pink-400",
-    glow: "group-hover:shadow-rose-500/25",
-  },
-  {
-    icon: Brain,
-    title: "SSAT Practice",
-    description: "AI-generated practice tests with adaptive difficulty and instant explanations.",
-    link: "/ai-tools/ssat",
-    gradient: "from-cyan-500 to-sky-400",
-    glow: "group-hover:shadow-cyan-500/25",
-  },
-];
-
-const stats = [
-  { value: "1,750+", label: "Schools Indexed", icon: Building2 },
-  { value: "50", label: "States Covered", icon: Shield },
-  { value: "< 30s", label: "To Get Matched", icon: Clock },
+const tools = [
+  { title: "School finder", link: "/schools", description: "Filter by state, size, tuition, boarding and any grade." },
+  { title: "Sports rankings", link: "/sports-rankings", description: "Compare athletic programs by sport, state and conference." },
+  { title: "AI matcher", link: "/ai-tools/school-matcher", description: "Answer a few questions and get reach, target and safety schools." },
+  { title: "Interview coach", link: "/ai-tools/interview", description: "Practice admission questions and get feedback on each answer." },
+  { title: "Application assistant", link: "/ai-tools/assistant", description: "Brainstorm essays, activity lists, resumes and emails." },
+  { title: "SSAT practice", link: "/ai-tools/ssat", description: "Work through practice questions with an explanation for each one." },
 ];
 
 const steps = [
-  {
-    step: "01",
-    title: "Build Your Profile",
-    description: "Enter your grade, GPA, test scores, sports, and dream school traits. Takes 3 minutes.",
-  },
-  {
-    step: "02",
-    title: "Get AI-Matched",
-    description: "Our model ranks 1,750+ schools against your profile and surfaces your best-fit schools.",
-  },
-  {
-    step: "03",
-    title: "Apply with AI",
-    description: "Use our suite — essay writer, interview coach, SSAT prep — to make every application elite.",
-  },
+  { title: "Build your profile", description: "Add your grade, GPA, test scores, sports and what you want in a school." },
+  { title: "See your matches", description: "The matcher compares schools with your profile and lists the closest fits." },
+  { title: "Prepare and apply", description: "Work on essays, interviews and the SSAT, and keep track of each application." },
 ];
 
-/* ─── Animated Counter ──────────────────────────────────────── */
-function AnimatedStat({ value, label, icon: Icon }: { value: string; label: string; icon: React.ElementType }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+/** Search box with a live report card: the card follows what is typed, and starts on a school of the day. */
+function LookUp() {
+  const navigate = useNavigate();
+  const { data: schools, isLoading } = useSchools();
+  const [typed, setTyped] = useState("");
+  const query = useDeferredValue(typed);
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
-      { threshold: 0.4 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
+  const today = useMemo(() => schoolOfTheDay(schools ?? [], new Date()), [schools]);
+  const found = useMemo(() => bestMatch(schools ?? [], query), [schools, query]);
+  const looking = query.trim().length >= 2;
+  const shown = found ?? today;
+
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    const q = typed.trim();
+    navigate(q ? `/schools?search=${encodeURIComponent(q)}` : "/schools");
+  };
 
   return (
-    <div
-      ref={ref}
-      className={`flex flex-col items-center text-center transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
-    >
-      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15">
-        <Icon className="h-5 w-5 text-teal-300" />
+    <section className="on-navy bg-primary text-primary-foreground">
+      <div className="container mx-auto grid gap-8 px-4 py-10 md:py-16 lg:grid-cols-[1fr_minmax(0,32rem)] lg:items-start lg:gap-14">
+        <div className="lg:pt-6">
+          <h1 className="max-w-[14ch] text-4xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl"><RevealText text={"Find your best\u2011fit high school"} /></h1>
+          <p className="mt-4 max-w-[46ch] text-lg text-primary-foreground/85">
+            Look up the grades for 1,750+ private, boarding, magnet and selective public schools, then get help applying.
+          </p>
+
+          <form onSubmit={submit} role="search" className="mt-7 max-w-xl">
+            <label htmlFor="look-up" className="mb-2 block font-semibold">School, city or state</label>
+            <div className="flex gap-2">
+              <Input
+                id="look-up"
+                type="search"
+                autoComplete="off"
+                enterKeyHint="search"
+                value={typed}
+                onChange={(e) => setTyped(e.target.value)}
+                className="h-12 border-transparent text-foreground"
+              />
+              <Button type="submit" size="lg" variant="outline" className="border-transparent px-5 text-foreground">
+                <Search aria-hidden="true" />
+                Search
+              </Button>
+            </div>
+          </form>
+
+          <p className="mt-6 text-primary-foreground/85">
+            Not sure where to start?{" "}
+            <Link to="/auth" className="inline-flex min-h-11 items-center font-semibold text-white underline underline-offset-4">
+              Get matched free
+            </Link>
+          </p>
+        </div>
+
+        <div aria-live="polite" aria-atomic="true">
+          {isLoading ? (
+            <Skeleton className="h-[26rem] w-full bg-white/15" />
+          ) : shown ? (
+            <Tilt>
+              {/* Another school turns the card over */}
+              <div key={shown.id} className="card-turn">
+                <ReportCard
+                  school={shown}
+                  caption={found ? "Closest match to your search" : looking ? "No school by that name yet, so here is today's" : "School of the day"}
+                />
+              </div>
+            </Tilt>
+          ) : null}
+        </div>
       </div>
-      <span className="stat-number text-3xl md:text-4xl text-white">{value}</span>
-      <span className="mt-1 text-sm text-white/60 font-medium">{label}</span>
-    </div>
+    </section>
   );
 }
 
-/* ─── Main Component ────────────────────────────────────────── */
+/** What the grades look like across every school, counted from the live list. Each bar opens that list. */
+function GradeSpread() {
+  const { data: schools } = useSchools();
+  const rows = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const s of schools ?? []) {
+      const letter = calculateOverallGrade(s)[0];
+      if (/[A-F]/.test(letter)) counts.set(letter, (counts.get(letter) ?? 0) + 1);
+    }
+    return ["A", "B", "C", "D", "F"].filter((l) => counts.has(l)).map((letter) => ({ letter, count: counts.get(letter)! }));
+  }, [schools]);
+
+  const total = rows.reduce((n, r) => n + r.count, 0);
+  if (!total) return null;
+  const most = Math.max(...rows.map((r) => r.count));
+  const states = new Set((schools ?? []).map((s) => s.state).filter(Boolean)).size;
+  const boarding = (schools ?? []).filter((s) => s.boarding).length;
+  const fill: Record<string, string> = { A: "bg-emerald-700", B: "bg-blue-700", C: "bg-amber-700", D: "bg-orange-700", F: "bg-red-700" };
+
+  return (
+    <section className="border-b bg-card">
+      <div className="container mx-auto grid gap-8 px-4 py-12 md:grid-cols-[1fr_1.4fr] md:gap-14 md:py-16">
+        <div>
+          <h2 className="text-3xl font-bold">How schools grade out</h2>
+          <p className="mt-3 max-w-[42ch] text-muted-foreground">
+            Each overall grade is the average of a school's category grades, such as academics, sports and campus.
+          </p>
+          <p className="mt-3 text-muted-foreground">
+            <span className="font-semibold tabular-nums text-foreground">{boarding.toLocaleString()}</span> of these schools offer boarding, across{" "}
+            <span className="font-semibold tabular-nums text-foreground">{states}</span> states and territories.
+          </p>
+        </div>
+        <dl className="space-y-3 self-center">
+          {rows.map(({ letter, count }) => (
+            <div key={letter} className="grid grid-cols-[2rem_1fr_7rem] items-center gap-3">
+              <dt className="font-display text-2xl font-bold leading-none">{letter}</dt>
+              <dd className="contents">
+                <span className="block h-6 rounded-sm bg-muted" aria-hidden="true">
+                  <span className={`bar-in block h-full rounded-sm ${fill[letter]}`} style={{ width: `${Math.max(1, (count / most) * 100)}%` }} />
+                </span>
+                <span className="text-sm tabular-nums text-muted-foreground"><PopNumber value={count.toLocaleString()} /> {count === 1 ? "school" : "schools"}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
 export default function Index() {
   const { user } = useAuth();
   const { preferences } = useUserPreferences();
-  const isOnboarded = !!preferences?.onboarding_completed;
-  /* Authenticated returning user — show personalised dashboard prompt */
-  if (user && isOnboarded) {
+
+  /* Signed in and set up: straight to their own work */
+  if (user && preferences?.onboarding_completed) {
     return (
       <div className="min-h-screen bg-background pb-16 md:pb-0">
         <Navbar />
-        <section className="relative overflow-hidden mesh-hero py-16 md:py-24">
-          <div className="absolute inset-0 noise-overlay" />
-          <div className="container mx-auto px-4 relative z-10">
-            <div className="max-w-3xl mx-auto text-center">
-              <Badge className="mb-6 bg-teal-500/20 text-teal-200 border-teal-400/30 animate-fade-in">
-                <Sparkles className="h-3.5 w-3.5 mr-1.5" />
-                Personalized for you
-              </Badge>
-              <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 animate-fade-in-up">
-                Welcome back,{" "}
-                <span className="gradient-text">{preferences?.grade_level || "Future Scholar"}</span>
-              </h1>
-              <p className="text-lg text-white/70 mb-8 animate-fade-in-up animation-delay-200">
-                Pick up where you left off. Your school list, essays, and interviews are waiting.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up animation-delay-300">
-                <Button asChild size="lg" className="bg-teal-500 hover:bg-teal-400 text-white shadow-lg shadow-teal-500/30">
-                  <Link to="/dashboard">Go to Dashboard <ArrowRight className="ml-2 h-4 w-4" /></Link>
-                </Button>
-                <Button asChild size="lg" variant="outline" className="border-white/20 text-white bg-white/10 hover:bg-white/15">
-                  <Link to="/schools">Browse Schools</Link>
-                </Button>
-              </div>
+        <section className="on-navy bg-primary py-10 text-primary-foreground md:py-14">
+          <div className="container mx-auto px-4">
+            <h1 className="text-4xl font-bold md:text-5xl">Welcome back</h1>
+            <p className="mt-3 max-w-[50ch] text-lg text-primary-foreground/85">
+              Your school list, essays and interview practice are where you left them.
+            </p>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <Button asChild size="lg" variant="outline" className="border-transparent text-foreground">
+                <Link to="/dashboard">Go to dashboard <ArrowRight aria-hidden="true" /></Link>
+              </Button>
+              <Button asChild size="lg" className="border border-white/50 hover:bg-white/10">
+                <Link to="/schools">Browse schools</Link>
+              </Button>
             </div>
           </div>
         </section>
-        <div className="container mx-auto px-4 py-12">
+        <div className="container mx-auto px-4 py-10">
           <OnboardingNextStepCTA />
           <RecommendedSchools />
         </div>
@@ -165,209 +189,55 @@ export default function Index() {
     );
   }
 
-  /* ─── Public Landing Page ──────────────────────────────────── */
   return (
     <div className="min-h-screen bg-background pb-16 md:pb-0">
       <Navbar />
+      <main>
+        <LookUp />
+        <GradeSpread />
 
-      {/* ── Hero ──────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden mesh-hero min-h-[92vh] flex items-center">
-        {/* Animated mesh orbs */}
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] rounded-full bg-teal-500/15 blur-[100px] animate-mesh" />
-          <div className="absolute bottom-1/3 right-1/4 w-[400px] h-[400px] rounded-full bg-blue-600/15 blur-[80px] animate-mesh animation-delay-300" />
-          <div className="absolute top-2/3 left-1/2 w-[300px] h-[300px] rounded-full bg-teal-400/10 blur-[70px] animate-mesh animation-delay-600" />
-        </div>
-        <div className="absolute inset-0 noise-overlay" />
-
-        <div className="container mx-auto px-4 relative z-10 py-20">
-          <div className="max-w-5xl mx-auto text-center">
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 glass-card px-4 py-2 rounded-full text-sm font-medium text-teal-200 mb-8 animate-fade-in">
-              <Sparkles className="h-4 w-4 text-teal-300" />
-              AI-Powered School Discovery — Free to Start
-            </div>
-
-            {/* Headline */}
-            <h1 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white mb-6 leading-[1.05] animate-fade-in-up">
-              Find Your{" "}
-              <span className="gradient-text">Best-Fit</span>
-              <br />
-              High School
-            </h1>
-
-            <p className="text-lg md:text-xl text-white/65 mb-10 max-w-2xl mx-auto animate-fade-in-up animation-delay-200 leading-relaxed">
-              Search 1,750+ private, boarding, magnet, and selective public schools.
-              Get AI-matched in seconds. Apply with confidence.
-            </p>
-
-            {/* CTAs */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-center mb-14 animate-fade-in-up animation-delay-300">
-              <Button
-                asChild
-                size="lg"
-                className="bg-teal-500 hover:bg-teal-400 text-white text-base px-8 shadow-xl shadow-teal-500/30 hover-lift"
-              >
-                <Link to="/auth">
-                  Get Matched Free <ArrowRight className="ml-2 h-5 w-5" />
+        <section className="container mx-auto px-4 py-12 md:py-16">
+          <h2 className="text-3xl font-bold">What you can do here</h2>
+          <ul className="mt-6 grid border-t sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-3">
+            {tools.map((tool) => (
+              <li key={tool.title} className="border-b">
+                <Link to={tool.link} className="group block h-full py-5">
+                  <h3 className="flex items-center justify-between gap-3 text-xl font-bold group-hover:underline group-hover:underline-offset-4">
+                    {tool.title}
+                    <ArrowRight className="h-5 w-5 shrink-0 text-secondary transition-transform duration-150 group-hover:translate-x-1 group-active:translate-x-1" aria-hidden="true" />
+                  </h3>
+                  <p className="mt-1 text-muted-foreground">{tool.description}</p>
                 </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="border-t bg-card">
+          <div className="container mx-auto grid gap-8 px-4 py-12 md:grid-cols-[1fr_1.4fr] md:gap-14 md:py-16">
+            <div>
+              <h2 className="text-3xl font-bold">How it works</h2>
+              <p className="mt-3 max-w-[42ch] text-muted-foreground">
+                Make a free account to get matched and keep track of your applications. No credit card required.
+              </p>
+              <Button asChild size="lg" variant="secondary" className="mt-6">
+                <Link to="/auth?mode=signup">Get started free</Link>
               </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="border-white/20 text-white bg-white/10 hover:bg-white/15 text-base px-8 backdrop-blur-sm"
-              >
-                <Link to="/schools">Browse 1,750+ Schools</Link>
-              </Button>
             </div>
-
-            {/* School Ticker */}
-            <div className="mt-12 animate-fade-in animation-delay-500">
-              <SchoolTicker />
-            </div>
-            <div className="mt-12 animate-fade-in animation-delay-500">
-              <SchoolTicker />
-            </div>
+            <ol className="border-t">
+              {steps.map((step, i) => (
+                <li key={step.title} className="flex gap-4 border-b py-4">
+                  <span className="w-6 shrink-0 font-display text-xl font-bold text-secondary" aria-hidden="true">{i + 1}</span>
+                  <div>
+                    <h3 className="text-xl font-bold">{step.title}</h3>
+                    <p className="mt-1 text-muted-foreground">{step.description}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
-        </div>
-      </section>
-
-      {/* ── Stats Bar ─────────────────────────────────────────── */}
-      <section className="bg-[hsl(213,56%,14%)] border-y border-white/8 py-12">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {stats.map((stat) => (
-              <AnimatedStat key={stat.label} {...stat} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Features Grid ─────────────────────────────────────── */}
-      <section className="py-20 md:py-28 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-14">
-            <Badge className="mb-4 bg-accent text-accent-foreground border-0">
-              Everything You Need
-            </Badge>
-            <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground mb-4">
-              Six tools. One platform.
-            </h2>
-            <p className="text-muted-foreground text-lg max-w-xl mx-auto">
-              Every stage of the private school application journey — handled by AI.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {features.map((feature, i) => (
-              <Link
-                key={feature.title}
-                to={feature.link}
-                className={`group relative block rounded-2xl bg-card border border-border p-6 hover-lift hover-glow transition-all duration-300 animate-fade-in-up opacity-0`}
-                style={{ animationDelay: `${i * 80}ms`, animationFillMode: "forwards" }}
-              >
-                {/* Icon */}
-                <div className={`mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br ${feature.gradient} shadow-lg ${feature.glow} transition-shadow duration-300`}>
-                  <feature.icon className="h-6 w-6 text-white" />
-                </div>
-
-                <h3 className="font-display text-lg font-semibold text-foreground mb-2 group-hover:text-secondary transition-colors">
-                  {feature.title}
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-                  {feature.description}
-                </p>
-
-                <span className="inline-flex items-center text-sm font-medium text-secondary gap-1 group-hover:gap-2 transition-all">
-                  Explore <ChevronRight className="h-4 w-4" />
-                </span>
-
-                {/* Subtle hover border glow */}
-                <div className={`absolute inset-0 rounded-2xl ring-1 ring-transparent group-hover:ring-teal-400/30 transition-all duration-300`} />
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── How It Works ──────────────────────────────────────── */}
-      <section className="py-20 md:py-28 bg-muted/40">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-14">
-            <Badge className="mb-4 bg-accent text-accent-foreground border-0">
-              Simple Process
-            </Badge>
-            <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground mb-4">
-              From zero to accepted in 3 steps
-            </h2>
-          </div>
-
-          <div className="relative max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
-            {/* Connector line (desktop) */}
-            <div className="hidden md:block absolute top-8 left-1/6 right-1/6 h-px bg-gradient-to-r from-transparent via-teal-400/40 to-transparent" />
-
-            {steps.map((step, i) => (
-              <div
-                key={step.step}
-                className={`relative flex flex-col items-center text-center animate-fade-in-up opacity-0`}
-                style={{ animationDelay: `${i * 150}ms`, animationFillMode: "forwards" }}
-              >
-                {/* Step number bubble */}
-                <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-secondary shadow-lg shadow-primary/20">
-                  <span className="font-display text-2xl font-bold text-white">{step.step}</span>
-                </div>
-                <h3 className="font-display text-xl font-semibold text-foreground mb-3">{step.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed max-w-xs mx-auto">{step.description}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="text-center mt-12">
-            <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-white px-10 shadow-lg shadow-primary/20 hover-lift">
-              <Link to="/auth">Start For Free <ArrowRight className="ml-2 h-5 w-5" /></Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* ── CTA Band ──────────────────────────────────────────── */}
-      <section className="relative overflow-hidden mesh-hero py-20 md:py-28">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 left-1/3 w-[400px] h-[400px] rounded-full bg-teal-500/15 blur-[100px]" />
-          <div className="absolute bottom-0 right-1/3 w-[300px] h-[300px] rounded-full bg-blue-600/15 blur-[80px]" />
-        </div>
-        <div className="absolute inset-0 noise-overlay" />
-
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-2xl mx-auto text-center">
-            <Badge className="mb-6 bg-teal-500/20 text-teal-200 border-teal-400/30">
-              <TrendingUp className="h-3.5 w-3.5 mr-1.5" />
-              Early Access — Free
-            </Badge>
-            <h2 className="font-display text-4xl md:text-5xl font-bold text-white mb-4">
-              Your dream school is{" "}
-              <span className="gradient-text">one match away.</span>
-            </h2>
-            <p className="text-white/60 text-lg mb-10">
-              Make a free account to get matched and keep track of your applications.
-            </p>
-
-            <Button
-              asChild
-              size="lg"
-              className="bg-teal-500 hover:bg-teal-400 text-white px-8 shadow-xl shadow-teal-500/30"
-            >
-              <Link to="/auth?mode=signup">Get Started Free</Link>
-            </Button>
-
-            <p className="mt-4 text-white/35 text-xs">
-              No credit card required. Free forever for students.
-            </p>
-          </div>
-        </div>
-      </section>
-
+        </section>
+      </main>
       <Footer />
     </div>
   );

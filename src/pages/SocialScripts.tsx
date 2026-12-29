@@ -27,7 +27,6 @@ interface PlatformConfig {
   label: string;
   icon: React.ElementType;
   color: string;
-  gradient: string;
   charLimit: number;
   tone: string;
 }
@@ -37,32 +36,28 @@ const PLATFORMS: Record<Platform, PlatformConfig> = {
   instagram: {
     label: "Instagram Caption",
     icon: Instagram,
-    color: "text-pink-500",
-    gradient: "from-pink-500 to-rose-400",
+    color: "text-secondary",
     charLimit: 2200,
     tone: "authentic, visual, emoji-friendly, aspirational",
   },
   linkedin: {
     label: "LinkedIn Post",
     icon: Linkedin,
-    color: "text-blue-600",
-    gradient: "from-blue-600 to-blue-400",
+    color: "text-blue-700",
     charLimit: 3000,
     tone: "professional, milestone-focused, network-appropriate, achievement-driven",
   },
   twitter: {
     label: "X / Twitter Thread",
     icon: Twitter,
-    color: "text-sky-500",
-    gradient: "from-sky-500 to-cyan-400",
+    color: "text-secondary",
     charLimit: 280,
     tone: "punchy, conversational, hook-first, 3-tweet thread format",
   },
   tiktok: {
     label: "TikTok Hook + Script",
     icon: Video,
-    color: "text-red-500",
-    gradient: "from-red-500 to-pink-400",
+    color: "text-red-700",
     charLimit: 300,
     tone: "ultra-viral, hook in first 2 seconds, POV-style, high energy",
   },
@@ -89,7 +84,7 @@ function generateScript(
   // Template engine per platform × stage
   const templates: Partial<Record<Platform, Partial<Record<Stage, string>>>> = {
     instagram: {
-      accepted: `✨ I GOT IN. ✨\n\n${school} — I'm coming for you.\n\nThis moment has been years in the making. Countless prep sessions, interview practices, essay rewrites, and late nights. Today it all paid off.\n\n${personalNote ? `${personalNote}\n\n` : ""}To every student still in the process: keep going. Your school is out there. 🎓\n\n#PrivateSchool #Accepted #${school.replace(/\s/g, "")} #ClassOf2029 #PrepPath`,
+      accepted: `I GOT IN. \n\n${school} — I'm coming for you.\n\nThis moment has been years in the making. Countless prep sessions, interview practices, essay rewrites, and late nights. Today it all paid off.\n\n${personalNote ? `${personalNote}\n\n` : ""}To every student still in the process: keep going. Your school is out there. 🎓\n\n#PrivateSchool #Accepted #${school.replace(/\s/g, "")} #ClassOf2029 #PrepPath`,
       applied: `📬 Application submitted to ${school}.\n\nNo more editing. No more second-guessing. It's out of my hands — and that feels incredible.\n\n${personalNote ? `${personalNote}\n\n` : ""}The wait begins. 🤞\n\n#ApplicationSeason #PrivateSchool #${school.replace(/\s/g, "")} #PrepPath`,
       researching: `On my list: ${school}.\n\nStarted deep-diving into schools and ${school} keeps coming up. The academics, campus culture, and athletics all check my boxes.\n\n${personalNote ? `${personalNote}\n\n` : ""}The research phase is actually exciting. ✍️\n\n#HighSchoolSearch #PrivateSchool #PrepPath`,
       interview: `Interview prep mode: ON. 🎙️\n\nHeading into my ${school} interview. Practiced 20+ questions, researched the school inside out, and I feel ready.\n\n${personalNote ? `${personalNote}\n\n` : ""}Big moment incoming. Fingers crossed! 🤞\n\n#Admissions #InterviewPrep #${school.replace(/\s/g, "")} #PrepPath`,
@@ -167,20 +162,11 @@ export default function SocialScripts() {
       <Navbar />
 
       {/* Header */}
-      <section className="relative overflow-hidden mesh-hero py-16">
-        <div className="absolute inset-0 noise-overlay pointer-events-none" />
-        <div className="container mx-auto px-4 relative z-10 text-center">
-          <Badge className="mb-4 bg-teal-500/20 text-teal-200 border-teal-400/30">
-            <Zap className="h-3.5 w-3.5 mr-1.5" />
-            AI Script Generator
-          </Badge>
-          <h1 className="font-display text-4xl md:text-5xl font-bold text-white mb-4">
-            Social Media Scripts
-          </h1>
-          <p className="text-white/60 text-lg max-w-xl mx-auto">
-            One-shot captions and scripts for every platform — tuned to your school and application stage.
-          </p>
-        </div>
+      <section className="container mx-auto max-w-5xl px-4 pt-10">
+        <h1 className="text-3xl font-bold md:text-5xl">Social media scripts</h1>
+        <p className="mt-3 max-w-[60ch] text-lg text-muted-foreground">
+          Captions and scripts for each platform, written around your school and application stage.
+        </p>
       </section>
 
       {/* Generator */}
@@ -190,7 +176,7 @@ export default function SocialScripts() {
 
             {/* ── Inputs ── */}
             <div className="space-y-6">
-              <div className="rounded-2xl border border-border bg-card p-6 space-y-5 shadow-sm">
+              <div className="rounded-md border border-border bg-card p-6 space-y-5 shadow-sm">
                 <h2 className="font-display text-lg font-semibold text-foreground">Configure your script</h2>
 
                 <div className="space-y-2">
@@ -200,7 +186,7 @@ export default function SocialScripts() {
                     placeholder="e.g. Phillips Andover, Exeter, Choate..."
                     value={school}
                     onChange={(e) => setSchool(e.target.value)}
-                    className="rounded-xl"
+                    className="rounded-md"
                   />
                 </div>
 
@@ -214,7 +200,7 @@ export default function SocialScripts() {
                         <button
                           key={p}
                           onClick={() => setPlatform(p)}
-                          className={`flex items-center gap-2.5 rounded-xl border px-4 py-3 text-sm font-medium transition-all duration-200 ${
+                          className={`flex items-center gap-2.5 rounded-md border px-4 py-3 text-sm font-medium transition-all duration-200 ${
                             isSelected
                               ? "border-secondary bg-accent text-accent-foreground shadow-sm"
                               : "border-border bg-background text-muted-foreground hover:border-secondary/50 hover:text-foreground"
@@ -231,7 +217,7 @@ export default function SocialScripts() {
                 <div className="space-y-2">
                   <Label>Application Stage</Label>
                   <Select value={stage} onValueChange={(v) => setStage(v as Stage)}>
-                    <SelectTrigger className="rounded-xl">
+                    <SelectTrigger className="rounded-md">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -251,14 +237,14 @@ export default function SocialScripts() {
                     placeholder="Add a personal detail, quote, or specific story to weave in..."
                     value={personalNote}
                     onChange={(e) => setPersonalNote(e.target.value)}
-                    className="rounded-xl resize-none h-24"
+                    className="rounded-md resize-none h-24"
                   />
                 </div>
 
                 <Button
                   onClick={handleGenerate}
                   disabled={generating}
-                  className="w-full bg-secondary hover:bg-secondary/90 text-white rounded-xl py-5 text-base shadow-lg shadow-secondary/20"
+                  className="w-full bg-secondary hover:bg-secondary/90 text-white rounded-md py-5 text-base shadow-lg shadow-secondary/20"
                 >
                   {generating ? (
                     <><RefreshCw className="mr-2 h-4 w-4 animate-spin" />Generating...</>
@@ -269,7 +255,7 @@ export default function SocialScripts() {
               </div>
 
               {/* Platform info card */}
-              <div className={`rounded-xl border border-border bg-gradient-to-br ${platformCfg.gradient} p-px shadow-sm`}>
+              <div className={`rounded-md border border-border`}>
                 <div className="rounded-[11px] bg-card p-4">
                   <div className="flex items-center gap-2 mb-2">
                     <platformCfg.icon className={`h-4 w-4 ${platformCfg.color}`} />
@@ -287,7 +273,7 @@ export default function SocialScripts() {
 
             {/* ── Output ── */}
             <div className="flex flex-col">
-              <div className="rounded-2xl border border-border bg-card shadow-sm flex-1 flex flex-col">
+              <div className="rounded-md border border-border bg-card shadow-sm flex-1 flex flex-col">
                 <div className="flex items-center justify-between px-5 py-4 border-b border-border">
                   <div className="flex items-center gap-2">
                     <platformCfg.icon className={`h-4 w-4 ${platformCfg.color}`} />
@@ -295,7 +281,7 @@ export default function SocialScripts() {
                   </div>
                   {script && (
                     <div className="flex items-center gap-3">
-                      <span className={`text-xs font-mono ${charOver ? "text-destructive" : "text-muted-foreground"}`}>
+                      <span className={`text-xs tabular-nums ${charOver ? "text-destructive" : "text-muted-foreground"}`}>
                         {charCount.toLocaleString()} / {charLimit.toLocaleString()}
                       </span>
                       <Button
@@ -304,7 +290,7 @@ export default function SocialScripts() {
                         onClick={handleCopy}
                         className="gap-1.5 h-8 rounded-lg"
                       >
-                        {copied ? <Check className="h-3.5 w-3.5 text-green-500" /> : <Copy className="h-3.5 w-3.5" />}
+                        {copied ? <Check className="h-3.5 w-3.5 text-green-700" /> : <Copy className="h-3.5 w-3.5" />}
                         {copied ? "Copied!" : "Copy"}
                       </Button>
                     </div>
@@ -314,7 +300,7 @@ export default function SocialScripts() {
                 <div className="flex-1 p-5">
                   {!script ? (
                     <div className="h-full flex flex-col items-center justify-center text-center gap-4 py-12">
-                      <div className="h-16 w-16 rounded-2xl bg-accent flex items-center justify-center">
+                      <div className="h-16 w-16 rounded-md bg-accent flex items-center justify-center">
                         <Sparkles className="h-7 w-7 text-accent-foreground" />
                       </div>
                       <div>
@@ -340,14 +326,14 @@ export default function SocialScripts() {
                     variant="outline"
                     onClick={handleGenerate}
                     disabled={generating}
-                    className="flex-1 gap-2 rounded-xl"
+                    className="flex-1 gap-2 rounded-md"
                   >
                     <RefreshCw className="h-4 w-4" />
                     Regenerate
                   </Button>
                   <Button
                     onClick={handleCopy}
-                    className="flex-1 bg-secondary hover:bg-secondary/90 text-white rounded-xl gap-2"
+                    className="flex-1 bg-secondary hover:bg-secondary/90 text-white rounded-md gap-2"
                   >
                     {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                     {copied ? "Copied!" : "Copy Script"}

@@ -118,14 +118,9 @@ export default function BetaForSchools() {
       <Navbar />
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-primary/5 to-background py-16 lg:py-24">
+      <section className="relative overflow-hidden bg-card border-b py-16 lg:py-24">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 bg-secondary/10 px-4 py-2 rounded-full text-sm font-medium text-secondary mb-6">
-              <School className="h-4 w-4" />
-              Free Pilot Program
-            </div>
-            
             <h1 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6">
               Partner with PrepPath
               <span className="block text-secondary">For Your Students</span>
@@ -138,9 +133,6 @@ export default function BetaForSchools() {
           </div>
         </div>
         
-        {/* Decorative elements */}
-        <div className="absolute top-20 left-10 w-72 h-72 bg-secondary/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
       </section>
 
       {/* Benefits Section */}
@@ -159,7 +151,7 @@ export default function BetaForSchools() {
             {benefits.map((benefit) => (
               <Card key={benefit.title} className="text-center border-none shadow-sm">
                 <CardContent className="pt-6">
-                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-secondary/10 text-secondary mb-4">
+                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-md bg-secondary/10 text-secondary mb-4">
                     <benefit.icon className="h-6 w-6" />
                   </div>
                   <h3 className="font-display font-semibold text-foreground mb-2">
@@ -210,7 +202,7 @@ export default function BetaForSchools() {
           <div className="max-w-2xl mx-auto">
             <Card>
               <CardHeader className="text-center">
-                <div className="inline-flex mx-auto h-14 w-14 items-center justify-center rounded-2xl bg-secondary/10 text-secondary mb-4">
+                <div className="inline-flex mx-auto h-14 w-14 items-center justify-center rounded-md bg-secondary/10 text-secondary mb-4">
                   <GraduationCap className="h-7 w-7" />
                 </div>
                 <CardTitle className="font-display text-2xl">Join the Pilot Program</CardTitle>

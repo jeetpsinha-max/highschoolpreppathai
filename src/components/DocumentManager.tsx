@@ -114,10 +114,10 @@ export function DocumentManager() {
   const getFileIcon = (doc: Document) => {
     const ext = doc.file_path.split('.').pop()?.toLowerCase();
     if (['jpg', 'jpeg', 'png', 'gif', 'webp'].includes(ext || '')) {
-      return <Image className="h-5 w-5 text-blue-500" />;
+      return <Image className="h-5 w-5 text-blue-700" />;
     }
     if (ext === 'pdf') {
-      return <FileText className="h-5 w-5 text-red-500" />;
+      return <FileText className="h-5 w-5 text-red-700" />;
     }
     return <FileIcon className="h-5 w-5 text-secondary" />;
   };
@@ -197,7 +197,7 @@ export function DocumentManager() {
           ) : (
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {filteredDocuments?.map((doc) => (
-                <Card key={doc.id} className="overflow-hidden hover:shadow-md transition-shadow">
+                <Card key={doc.id} className="overflow-hidden transition-shadow">
                   <div className="p-4 space-y-3">
                     <div className="flex items-start gap-3">
                       <div className="h-12 w-12 rounded-lg bg-muted flex items-center justify-center shrink-0">

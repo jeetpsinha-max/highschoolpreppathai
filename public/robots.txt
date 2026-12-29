@@ -4,5 +4,7 @@ Allow: /
 Disallow: /dashboard
 Disallow: /admin
 Disallow: /auth
+Disallow: /parent-dashboard
+Disallow: /documents
 
-Sitemap: https://preppath.ai/sitemap.xml
+Sitemap: https://highschoolpreppathai.lovable.app/sitemap.xml

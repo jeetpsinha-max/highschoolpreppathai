@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect, useRef } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
@@ -15,25 +16,42 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { useUserPreferences } from "@/hooks/useUserPreferences";
 import { scoreSchoolForUser } from "@/lib/personalization";
+import { dissolve } from "@/lib/motion";
+import { PopNumber } from "@/components/Motion";
 import {
   Search, GraduationCap, Loader2, Filter, X, BookOpen, Trophy,
   Building2, BedDouble, ArrowUpDown, ArrowUp, ArrowDown,
-  DollarSign, Users, ChevronDown, MapPin, Sparkles
+  DollarSign, Users, ChevronDown, MapPin
 } from "lucide-react";
 
 const PAGE_SIZE = 24;
 
 export default function Schools() {
-  const [filters, setFilters] = useState<SchoolFilters>(defaultFilters);
+  const [params] = useSearchParams();
+  const linked = params.get("search") ?? "";
+  const [filters, setFilters] = useState<SchoolFilters>({ ...defaultFilters, search: linked });
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [personalizedFirst, setPersonalizedFirst] = useState(true);
   const { data: schools, isLoading } = useSchools(filters);
   const { preferences } = useUserPreferences();
   const sentinelRef = useRef<HTMLDivElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
+
+  // A link like /schools?search=boston opens on that search, also when this page is already open
+  useEffect(() => {
+    setFilters((f) => (f.search === linked ? f : { ...f, search: linked }));
+  }, [linked]);
 
   const handleSearch = (search: string) => {
     setFilters({ ...filters, search });
+  };
+
+  /** The letters come apart, and the search is empty at once. */
+  const clearSearch = () => {
+    if (searchRef.current) dissolve(searchRef.current);
+    handleSearch("");
+    searchRef.current?.focus();
   };
 
   const activeFilterCount = useMemo(() => {
@@ -97,11 +115,9 @@ export default function Schools() {
       <div className="container mx-auto px-3 sm:px-4 py-4 md:py-8">
         {/* Header */}
         <div className="mb-4 md:mb-8">
-          <h1 className="font-display text-2xl md:text-3xl lg:text-4xl font-bold text-foreground mb-1 md:mb-2">
-            Find Your Perfect School
-          </h1>
-          <p className="text-sm md:text-base text-muted-foreground">
-            Browse and filter {schools?.length ? `${schools.length.toLocaleString()} schools` : 'our database of top high schools'}
+          <h1 className="text-3xl font-bold md:text-5xl">Find a high school</h1>
+          <p className="mt-2 text-lg text-muted-foreground" aria-live="polite">
+            {isLoading ? "Loading schools" : <><PopNumber value={(schools?.length ?? 0).toLocaleString()} /> {schools?.length === 1 ? "school" : "schools"} to compare</>}
           </p>
         </div>
 
@@ -111,11 +127,19 @@ export default function Schools() {
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
               <Input
-                placeholder="Search schools by name, city, or state..."
-                className="pl-10 h-12 text-base"
+                ref={searchRef}
+                type="search"
+                aria-label="Search by school, city or state"
+                placeholder="School, city or state"
+                className="h-12 pl-10 pr-12 [&::-webkit-search-cancel-button]:hidden"
                 value={filters.search}
                 onChange={(e) => handleSearch(e.target.value)}
               />
+              {filters.search && (
+                <Button variant="ghost" size="icon" aria-label="Clear the search" className="absolute right-0.5 top-0.5 h-11 w-11" onClick={clearSearch}>
+                  <X aria-hidden="true" />
+                </Button>
+              )}
             </div>
 
             {/* Sort */}
@@ -124,7 +148,7 @@ export default function Schools() {
                 value={filters.sortBy}
                 onValueChange={(value) => setFilters({ ...filters, sortBy: value as SortOption })}
               >
-                <SelectTrigger className="w-[150px] h-12">
+                <SelectTrigger className="h-12 flex-1 md:w-[170px] md:flex-none" aria-label="Sort by">
                   <ArrowUpDown className="h-3.5 w-3.5 mr-1.5 text-muted-foreground" />
                   <SelectValue placeholder="Sort by" />
                 </SelectTrigger>
@@ -136,8 +160,9 @@ export default function Schools() {
               </Select>
               <Button
                 variant="outline"
-                size="sm"
-                className="h-12 px-3"
+                size="icon"
+                className="h-12 w-12 shrink-0"
+                aria-label={filters.sortDesc ? "Sorted high to low. Switch to low to high" : "Sorted low to high. Switch to high to low"}
                 onClick={() => setFilters({ ...filters, sortDesc: !filters.sortDesc })}
               >
                 {filters.sortDesc ? <ArrowDown className="h-4 w-4" /> : <ArrowUp className="h-4 w-4" />}
@@ -148,105 +173,105 @@ export default function Schools() {
           {/* Quick State Tags from user preferences */}
           {suggestedStates.length > 0 && !filters.states.length && (
             <div className="flex items-center gap-2 flex-wrap">
-              <Sparkles className="h-4 w-4 text-primary" />
-              <span className="text-xs text-muted-foreground">Your states:</span>
+              <span className="text-sm text-muted-foreground">Your states:</span>
               {suggestedStates.map((st: string) => (
-                <Badge
+                <Button
                   key={st}
                   variant="outline"
-                  className="cursor-pointer hover:bg-primary/10 text-xs"
+                  size="sm"
                   onClick={() => setFilters({ ...filters, states: [st] })}
                 >
                   {st}
-                </Badge>
+                </Button>
               ))}
             </div>
           )}
 
           {/* Filter Bar - scrollable on mobile */}
-          <div className="flex items-center gap-3 overflow-x-auto pb-2 -mx-3 px-3 sm:mx-0 sm:px-0 sm:flex-wrap scrollbar-hide">
+          <div className="grid grid-cols-2 items-end gap-3 sm:grid-cols-4 lg:flex lg:flex-wrap">
             {/* Grade Filters */}
-            <div className="flex items-center gap-2 text-sm text-muted-foreground shrink-0">
-              <Filter className="h-4 w-4" />
-              <span className="hidden sm:inline">Min:</span>
+
+            <div className="lg:w-40">
+              <label htmlFor="min-academics" className="mb-1 block text-sm font-medium">Academics</label>
+              <Select
+                value={filters.minAcademicsGrade || "any"}
+                onValueChange={(value) => setFilters({ ...filters, minAcademicsGrade: value === "any" ? "" : value })}
+              >
+                <SelectTrigger id="min-academics">
+                  <SelectValue placeholder="Academics" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="any">Any grade</SelectItem>
+                  {GRADE_OPTIONS.map((grade) => (
+                    <SelectItem key={grade} value={grade}>{grade} or better</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
 
-            <Select
-              value={filters.minAcademicsGrade || "any"}
-              onValueChange={(value) => setFilters({ ...filters, minAcademicsGrade: value === "any" ? "" : value })}
-            >
-              <SelectTrigger className="w-[120px] h-9">
-                <BookOpen className="h-3.5 w-3.5 mr-1.5 text-muted-foreground" />
-                <SelectValue placeholder="Academics" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="any">Any</SelectItem>
-                {GRADE_OPTIONS.map((grade) => (
-                  <SelectItem key={grade} value={grade}>{grade}+</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <div className="lg:w-40">
+              <label htmlFor="min-sports" className="mb-1 block text-sm font-medium">Sports</label>
+              <Select
+                value={filters.minSportsGrade || "any"}
+                onValueChange={(value) => setFilters({ ...filters, minSportsGrade: value === "any" ? "" : value })}
+              >
+                <SelectTrigger id="min-sports">
+                  <SelectValue placeholder="Sports" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="any">Any grade</SelectItem>
+                  {GRADE_OPTIONS.map((grade) => (
+                    <SelectItem key={grade} value={grade}>{grade} or better</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
 
-            <Select
-              value={filters.minSportsGrade || "any"}
-              onValueChange={(value) => setFilters({ ...filters, minSportsGrade: value === "any" ? "" : value })}
-            >
-              <SelectTrigger className="w-[100px] h-9">
-                <Trophy className="h-3.5 w-3.5 mr-1.5 text-muted-foreground" />
-                <SelectValue placeholder="Sports" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="any">Any</SelectItem>
-                {GRADE_OPTIONS.map((grade) => (
-                  <SelectItem key={grade} value={grade}>{grade}+</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <div className="lg:w-40">
+              <label htmlFor="min-campus" className="mb-1 block text-sm font-medium">Campus</label>
+              <Select
+                value={filters.minCampusGrade || "any"}
+                onValueChange={(value) => setFilters({ ...filters, minCampusGrade: value === "any" ? "" : value })}
+              >
+                <SelectTrigger id="min-campus">
+                  <SelectValue placeholder="Campus" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="any">Any grade</SelectItem>
+                  {GRADE_OPTIONS.map((grade) => (
+                    <SelectItem key={grade} value={grade}>{grade} or better</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
 
-            <Select
-              value={filters.minCampusGrade || "any"}
-              onValueChange={(value) => setFilters({ ...filters, minCampusGrade: value === "any" ? "" : value })}
-            >
-              <SelectTrigger className="w-[110px] h-9">
-                <Building2 className="h-3.5 w-3.5 mr-1.5 text-muted-foreground" />
-                <SelectValue placeholder="Campus" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="any">Any</SelectItem>
-                {GRADE_OPTIONS.map((grade) => (
-                  <SelectItem key={grade} value={grade}>{grade}+</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-
-            <Select
-              value={filters.minDormsGrade || "any"}
-              onValueChange={(value) => setFilters({ ...filters, minDormsGrade: value === "any" ? "" : value })}
-            >
-              <SelectTrigger className="w-[100px] h-9">
-                <BedDouble className="h-3.5 w-3.5 mr-1.5 text-muted-foreground" />
-                <SelectValue placeholder="Dorms" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="any">Any</SelectItem>
-                {GRADE_OPTIONS.map((grade) => (
-                  <SelectItem key={grade} value={grade}>{grade}+</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-
-            <div className="h-6 w-px bg-border" />
+            <div className="lg:w-40">
+              <label htmlFor="min-dorms" className="mb-1 block text-sm font-medium">Dorms</label>
+              <Select
+                value={filters.minDormsGrade || "any"}
+                onValueChange={(value) => setFilters({ ...filters, minDormsGrade: value === "any" ? "" : value })}
+              >
+                <SelectTrigger id="min-dorms">
+                  <SelectValue placeholder="Dorms" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="any">Any grade</SelectItem>
+                  {GRADE_OPTIONS.map((grade) => (
+                    <SelectItem key={grade} value={grade}>{grade} or better</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
 
             <Button
               variant={showAdvanced ? "secondary" : "outline"}
-              size="sm"
-              className="h-9 gap-1.5"
+              aria-expanded={showAdvanced}
               onClick={() => setShowAdvanced(!showAdvanced)}
             >
-              <Filter className="h-3.5 w-3.5" />
-              More Filters
+              <Filter />
+              More filters
               {activeFilterCount > 0 && (
-                <Badge variant="default" className="h-5 w-5 p-0 flex items-center justify-center text-[10px]">
+                <Badge variant="default" className="flex h-5 min-w-5 items-center justify-center px-1">
                   {activeFilterCount}
                 </Badge>
               )}
@@ -254,8 +279,8 @@ export default function Schools() {
             </Button>
 
             {activeFilterCount > 0 && (
-              <Button variant="ghost" size="sm" onClick={clearAllFilters} className="h-9 px-2 text-muted-foreground hover:text-foreground">
-                <X className="h-4 w-4 mr-1" />
+              <Button variant="ghost" onClick={clearAllFilters}>
+                <X />
                 Clear all
               </Button>
             )}
@@ -403,10 +428,16 @@ export default function Schools() {
         {filters.states.length > 0 && (
           <div className="flex flex-wrap gap-2 mb-4">
             {filters.states.map((st) => (
-              <Badge key={st} variant="secondary" className="gap-1">
+              <Button
+                key={st}
+                variant="outline"
+                size="sm"
+                aria-label={`Remove the ${st} filter`}
+                onClick={() => setFilters({ ...filters, states: filters.states.filter(s => s !== st) })}
+              >
                 {st}
-                <X className="h-3 w-3 cursor-pointer" onClick={() => setFilters({ ...filters, states: filters.states.filter(s => s !== st) })} />
-              </Badge>
+                <X aria-hidden="true" />
+              </Button>
             ))}
           </div>
         )}
@@ -421,11 +452,10 @@ export default function Schools() {
             <Button
               variant={personalizedFirst ? "secondary" : "outline"}
               size="sm"
-              className="gap-1.5"
+              aria-pressed={personalizedFirst}
               onClick={() => setPersonalizedFirst((v) => !v)}
             >
-              <Sparkles className="h-3.5 w-3.5" />
-              {personalizedFirst ? "Personalized" : "Default order"}
+              {personalizedFirst ? "Best fit first" : "Default order"}
             </Button>
           </div>
         )}
@@ -440,8 +470,8 @@ export default function Schools() {
         ) : orderedSchools.length === 0 ? (
           <div className="text-center py-20">
             <GraduationCap className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
-            <h3 className="font-display text-xl font-semibold mb-2">No schools found</h3>
-            <p className="text-muted-foreground mb-4">Try adjusting your search or filters</p>
+            <h2 className="mb-2 text-2xl font-bold">No schools found</h2>
+            <p className="text-muted-foreground mb-4">Check the spelling, or take off a filter.</p>
             {activeFilterCount > 0 && (
               <Button variant="outline" onClick={clearAllFilters}>
                 <X className="h-4 w-4 mr-1" /> Clear all filters

@@ -1,5 +1,4 @@
 import { useState, useRef, useCallback } from "react";
-import { Helmet } from "react-helmet";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
@@ -190,17 +189,12 @@ export default function InterviewCoach() {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <Helmet>
-        <title>Interview Coach - PrepPath AI</title>
-        <meta name="description" content="Practice interview questions with AI feedback on clarity, confidence, and structure." />
-      </Helmet>
-      
       <Navbar />
       
       <main className="flex-1 container mx-auto px-4 py-8">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-8">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-blue-500 text-sm font-medium mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-blue-700 text-sm font-medium mb-4">
               <MessageSquare className="h-4 w-4" />
               AI Interview Coach
             </div>
@@ -261,7 +255,7 @@ export default function InterviewCoach() {
                   </div>
                   <CardTitle className="text-xl mt-4">{currentQuestion.question}</CardTitle>
                   <CardDescription className="flex items-start gap-2 mt-2">
-                    <Lightbulb className="h-4 w-4 mt-0.5 text-amber-500 flex-shrink-0" />
+                    <Lightbulb className="h-4 w-4 mt-0.5 text-amber-700 flex-shrink-0" />
                     <span>{currentQuestion.tips}</span>
                   </CardDescription>
                 </CardHeader>
@@ -320,10 +314,10 @@ export default function InterviewCoach() {
 
               {/* Feedback Card */}
               {feedback && (
-                <Card className="border-primary/20 bg-gradient-to-br from-primary/5 to-transparent">
+                <Card className="bg-card">
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
-                      <CheckCircle2 className="h-5 w-5 text-emerald-500" />
+                      <CheckCircle2 className="h-5 w-5 text-emerald-700" />
                       Feedback
                     </CardTitle>
                     <CardDescription>{feedback.summary}</CardDescription>
@@ -347,22 +341,22 @@ export default function InterviewCoach() {
                     {/* Strengths & Improvements */}
                     <div className="grid sm:grid-cols-2 gap-6">
                       <div>
-                        <h4 className="font-semibold text-emerald-600 mb-2">Strengths</h4>
+                        <h4 className="font-semibold text-emerald-700 mb-2">Strengths</h4>
                         <ul className="space-y-1">
                           {feedback.feedback.strengths.map((s, i) => (
                             <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
-                              <CheckCircle2 className="h-4 w-4 text-emerald-500 mt-0.5 flex-shrink-0" />
+                              <CheckCircle2 className="h-4 w-4 text-emerald-700 mt-0.5 flex-shrink-0" />
                               {s}
                             </li>
                           ))}
                         </ul>
                       </div>
                       <div>
-                        <h4 className="font-semibold text-amber-600 mb-2">Areas to Improve</h4>
+                        <h4 className="font-semibold text-amber-700 mb-2">Areas to Improve</h4>
                         <ul className="space-y-1">
                           {feedback.feedback.improvements.map((s, i) => (
                             <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
-                              <Lightbulb className="h-4 w-4 text-amber-500 mt-0.5 flex-shrink-0" />
+                              <Lightbulb className="h-4 w-4 text-amber-700 mt-0.5 flex-shrink-0" />
                               {s}
                             </li>
                           ))}

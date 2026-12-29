@@ -106,13 +106,13 @@ ${preset.keyChecklist.map((c) => `- [ ] ${c}`).join("\n")}
       <div className="container mx-auto px-4 py-8 max-w-5xl">
         {/* Header */}
         <div className="flex items-center gap-3 mb-8">
-          <div className="h-12 w-12 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center text-white shadow-lg">
+          <div className="h-12 w-12 shrink-0 rounded-md bg-secondary flex items-center justify-center text-white">
             <MapPin className="h-6 w-6" />
           </div>
           <div>
             <div className="flex items-center gap-2">
               <h1 className="font-display text-2xl font-bold text-foreground">Campus Visit Prep & Checklist</h1>
-              <Badge variant="outline" className="border-sky-500/40 text-sky-500">
+              <Badge variant="outline" className="border-border text-secondary">
                 <Sparkles className="w-3 h-3 mr-1" /> AI Tour Guide
               </Badge>
             </div>
@@ -126,7 +126,7 @@ ${preset.keyChecklist.map((c) => `- [ ] ${c}`).join("\n")}
             <Card>
               <CardHeader>
                 <CardTitle className="text-base flex items-center gap-2">
-                  <Building2 className="h-4 w-4 text-sky-500" /> Target School Details
+                  <Building2 className="h-4 w-4 text-secondary" /> Target School Details
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4 text-xs">
@@ -185,7 +185,7 @@ ${preset.keyChecklist.map((c) => `- [ ] ${c}`).join("\n")}
             <Card className="h-full relative">
               <CardHeader className="flex flex-row items-center justify-between pb-3 border-b">
                 <CardTitle className="text-base flex items-center gap-2">
-                  <CheckSquare className="h-4 w-4 text-sky-500" /> Customized Visit Guide
+                  <CheckSquare className="h-4 w-4 text-secondary" /> Customized Visit Guide
                 </CardTitle>
                 {result && (
                   <Button variant="outline" size="sm" onClick={handleCopy} className="text-xs">

@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Sparkles, ArrowRight, Star } from "lucide-react";
 import { useUserPreferences } from "@/hooks/useUserPreferences";
 import { useSchools } from "@/hooks/useSchools";
-import { getOverallGradeColor, calculateOverallGrade, gradeToRank } from "@/lib/grading";
+import { getOverallGradeColor, calculateOverallGrade, gradeToRank, meetsMinimumGrade } from "@/lib/grading";
 import type { School } from "@/types/school";
 
 export function RecommendedSchools() {
@@ -30,19 +30,19 @@ export function RecommendedSchools() {
         if (preferences.boarding_preference === "day_only" && !school.boarding) score += 20;
 
         // Match by interests
-        if (preferences.interests?.includes("Athletics") && gradeToRank(school.sports_grade) <= 4) score += 15;
-        if (preferences.interests?.includes("Arts") && gradeToRank(school.arts_grade) <= 4) score += 15;
+        if (preferences.interests?.includes("Athletics") && meetsMinimumGrade(school.sports_grade, "B+")) score += 15;
+        if (preferences.interests?.includes("Arts") && meetsMinimumGrade(school.arts_grade, "B+")) score += 15;
         if (preferences.interests?.includes("STEM") && school.notes?.includes("STEM")) score += 15;
-        if (preferences.interests?.includes("Academics") && gradeToRank(school.academics_grade) <= 3) score += 15;
+        if (preferences.interests?.includes("Academics") && meetsMinimumGrade(school.academics_grade, "A-")) score += 15;
 
         // Match by priorities
-        if (preferences.priorities?.includes("Strong academics") && gradeToRank(school.academics_grade) <= 3) score += 10;
-        if (preferences.priorities?.includes("Campus life") && gradeToRank(school.campus_grade) <= 4) score += 10;
-        if (preferences.priorities?.includes("College placement") && gradeToRank(school.college_prep_grade) <= 3) score += 10;
+        if (preferences.priorities?.includes("Strong academics") && meetsMinimumGrade(school.academics_grade, "A-")) score += 10;
+        if (preferences.priorities?.includes("Campus life") && meetsMinimumGrade(school.campus_grade, "B+")) score += 10;
+        if (preferences.priorities?.includes("College placement") && meetsMinimumGrade(school.college_prep_grade, "A-")) score += 10;
 
         // Base quality score
         const overall = calculateOverallGrade(school);
-        const qualityScore = Math.max(0, 14 - gradeToRank(overall));
+        const qualityScore = Math.max(0, gradeToRank(overall));
         score += qualityScore;
 
         return { school, score };
@@ -55,11 +55,10 @@ export function RecommendedSchools() {
   if (!preferences?.onboarding_completed || recommended.length === 0) return null;
 
   return (
-    <Card className="border-primary/20 bg-gradient-to-br from-primary/5 to-transparent">
+    <Card className="bg-card">
       <CardHeader className="pb-3">
         <CardTitle className="flex items-center gap-2 text-lg">
-          <Sparkles className="h-5 w-5 text-primary" />
-          Recommended For You
+          Recommended for you
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -68,7 +67,7 @@ export function RecommendedSchools() {
             const overall = calculateOverallGrade(school);
             return (
               <Link key={school.id} to={`/schools/${school.id}`} className="group">
-                <div className="p-3 rounded-lg border bg-card hover:shadow-md transition-all hover:-translate-y-0.5">
+                <div className="p-3 rounded-lg border bg-card transition-all">
                   <div className="flex items-start justify-between mb-1">
                     <span className="text-sm font-medium line-clamp-1 group-hover:text-primary transition-colors">
                       {school.name}
@@ -90,7 +89,7 @@ export function RecommendedSchools() {
             );
           })}
         </div>
-        <Link to="/schools" className="inline-flex items-center gap-1 text-sm text-primary mt-3 hover:gap-2 transition-all">
+        <Link to="/schools" className="mt-1 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-secondary hover:underline">
           See all schools <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </CardContent>
