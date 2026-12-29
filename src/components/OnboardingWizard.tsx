@@ -109,7 +109,7 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
 
   return (
     <div className="fixed inset-0 z-[100] bg-background/80 backdrop-blur-sm flex items-center justify-center p-4">
-      <Card className="w-full max-w-lg shadow-2xl border-primary/20 max-h-[90vh] overflow-hidden flex flex-col">
+      <Card className="w-full max-w-lg shadow-2xl border-primary/20 max-h-[calc(100dvh-2rem)] overflow-hidden flex flex-col">
         <CardHeader className="text-center pb-2 shrink-0">
           <div className="mx-auto w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-2">
             <StepIcon className="h-6 w-6 text-primary" />

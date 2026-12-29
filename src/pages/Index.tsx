@@ -53,7 +53,7 @@ function LookUp() {
     <section className="on-navy bg-primary text-primary-foreground">
       <div className="container mx-auto grid gap-8 px-4 py-10 md:py-16 lg:grid-cols-[1fr_minmax(0,32rem)] lg:items-start lg:gap-14">
         <div className="lg:pt-6">
-          <h1 className="max-w-[14ch] text-4xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl"><RevealText text={"Find your best\u2011fit high school"} /></h1>
+          <h1 className="text-4xl sm:max-w-[14ch] font-bold leading-[1.05] sm:text-5xl lg:text-6xl"><RevealText text={"Find your best\u2011fit high school"} /></h1>
           <p className="mt-4 max-w-[46ch] text-lg text-primary-foreground/85">
             Look up the grades for 1,750+ private, boarding, magnet and selective public schools, then get help applying.
           </p>

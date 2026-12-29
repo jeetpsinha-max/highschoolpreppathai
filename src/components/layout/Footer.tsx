@@ -8,7 +8,7 @@ export function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           {/* Brand */}
           <div className="col-span-2 md:col-span-1 space-y-4">
-            <Link to="/" className="flex items-center gap-2">
+            <Link to="/" className="flex min-h-11 items-center gap-2 md:min-h-0">
               <GraduationCap className="h-6 w-6" aria-hidden="true" />
               <span className="font-display text-2xl font-bold">PrepPath</span>
             </Link>
@@ -20,41 +20,41 @@ export function Footer() {
           {/* Explore */}
           <div>
             <h2 className="mb-3 text-lg font-bold">Explore</h2>
-            <ul className="space-y-1 text-sm text-primary-foreground/80">
-              <li><Link to="/schools" className="inline-block py-1 underline-offset-4 hover:text-white hover:underline">Find Schools</Link></li>
-              <li><Link to="/sports-rankings" className="inline-block py-1 underline-offset-4 hover:text-white hover:underline">Sports Rankings</Link></li>
-              <li><Link to="/ai-tools" className="inline-block py-1 underline-offset-4 hover:text-white hover:underline">AI Tools</Link></li>
-              <li><Link to="/about" className="inline-block py-1 underline-offset-4 hover:text-white hover:underline">About Us</Link></li>
+            <ul className="text-sm md:space-y-1 text-primary-foreground/80">
+              <li><Link to="/schools" className="inline-flex min-h-11 items-center underline-offset-4 md:min-h-0 md:py-1 hover:text-white hover:underline">Find Schools</Link></li>
+              <li><Link to="/sports-rankings" className="inline-flex min-h-11 items-center underline-offset-4 md:min-h-0 md:py-1 hover:text-white hover:underline">Sports Rankings</Link></li>
+              <li><Link to="/ai-tools" className="inline-flex min-h-11 items-center underline-offset-4 md:min-h-0 md:py-1 hover:text-white hover:underline">AI Tools</Link></li>
+              <li><Link to="/about" className="inline-flex min-h-11 items-center underline-offset-4 md:min-h-0 md:py-1 hover:text-white hover:underline">About Us</Link></li>
             </ul>
           </div>
 
           {/* AI Tools */}
           <div>
             <h2 className="mb-3 text-lg font-bold">AI Tools</h2>
-            <ul className="space-y-1 text-sm text-primary-foreground/80">
-              <li><Link to="/ai-tools/school-matcher" className="inline-block py-1 underline-offset-4 hover:text-white hover:underline">School Matcher</Link></li>
-              <li><Link to="/ai-tools/interview" className="inline-block py-1 underline-offset-4 hover:text-white hover:underline">Interview Coach</Link></li>
-              <li><Link to="/ai-tools/ssat" className="inline-block py-1 underline-offset-4 hover:text-white hover:underline">SSAT Practice</Link></li>
-              <li><Link to="/ai-tools/assistant" className="inline-block py-1 underline-offset-4 hover:text-white hover:underline">Application Assistant</Link></li>
+            <ul className="text-sm md:space-y-1 text-primary-foreground/80">
+              <li><Link to="/ai-tools/school-matcher" className="inline-flex min-h-11 items-center underline-offset-4 md:min-h-0 md:py-1 hover:text-white hover:underline">School Matcher</Link></li>
+              <li><Link to="/ai-tools/interview" className="inline-flex min-h-11 items-center underline-offset-4 md:min-h-0 md:py-1 hover:text-white hover:underline">Interview Coach</Link></li>
+              <li><Link to="/ai-tools/ssat" className="inline-flex min-h-11 items-center underline-offset-4 md:min-h-0 md:py-1 hover:text-white hover:underline">SSAT Practice</Link></li>
+              <li><Link to="/ai-tools/assistant" className="inline-flex min-h-11 items-center underline-offset-4 md:min-h-0 md:py-1 hover:text-white hover:underline">Application Assistant</Link></li>
             </ul>
           </div>
 
           {/* Contact */}
-          <div>
+          <div className="col-span-2 md:col-span-1">
             <h2 className="mb-3 text-lg font-bold">Get in touch</h2>
-            <ul className="space-y-1 text-sm text-primary-foreground/80">
+            <ul className="text-sm md:space-y-1 text-primary-foreground/80">
               <li>
-                <Link to="/contact" className="inline-block py-1 underline-offset-4 hover:text-white hover:underline">Contact us</Link>
+                <Link to="/contact" className="inline-flex min-h-11 items-center underline-offset-4 md:min-h-0 md:py-1 hover:text-white hover:underline">Contact us</Link>
               </li>
               <li>
-                <Link to="/pilot-program" className="inline-block py-1 underline-offset-4 hover:text-white hover:underline">Join the pilot</Link>
+                <Link to="/pilot-program" className="inline-flex min-h-11 items-center underline-offset-4 md:min-h-0 md:py-1 hover:text-white hover:underline">Join the pilot</Link>
               </li>
               <li>
-                <Link to="/beta-for-schools" className="inline-block py-1 underline-offset-4 hover:text-white hover:underline">Beta for schools</Link>
+                <Link to="/beta-for-schools" className="inline-flex min-h-11 items-center underline-offset-4 md:min-h-0 md:py-1 hover:text-white hover:underline">Beta for schools</Link>
               </li>
-              <li className="flex items-center gap-2 pt-1">
+              <li className="flex items-center gap-2 md:pt-1">
                 <Mail className="h-4 w-4 shrink-0" />
-                <a href="mailto:jeetpsinha@gmail.com" className="inline-block py-1 underline-offset-4 hover:text-white hover:underline break-all">
+                <a href="mailto:jeetpsinha@gmail.com" className="inline-flex min-h-11 items-center underline-offset-4 md:min-h-0 md:py-1 hover:text-white hover:underline">
                   jeetpsinha@gmail.com
                 </a>
               </li>

@@ -105,11 +105,11 @@ export default function Contact() {
                 <div className="grid md:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="name">Your Name</Label>
-                    <Input id="name" name="name" placeholder="John Smith" value={formData.name} onChange={handleChange} required />
+                    <Input id="name" name="name" autoComplete="name" placeholder="John Smith" value={formData.name} onChange={handleChange} required />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="email">Email Address</Label>
-                    <Input id="email" name="email" type="email" placeholder="john@example.com" value={formData.email} onChange={handleChange} required />
+                    <Input id="email" name="email" type="email" autoComplete="email" placeholder="john@example.com" value={formData.email} onChange={handleChange} required />
                   </div>
                 </div>
 

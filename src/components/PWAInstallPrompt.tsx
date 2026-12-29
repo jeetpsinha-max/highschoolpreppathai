@@ -86,7 +86,7 @@ export function PWAInstallPrompt() {
 
   return (
     <div
-      className="fixed left-3 right-3 bottom-20 md:bottom-6 md:left-auto md:right-6 md:max-w-sm z-50"
+      className="fixed left-3 right-3 bottom-[calc(var(--bottom-nav)+0.75rem)] md:bottom-6 md:left-auto md:right-6 md:max-w-sm z-50"
       role="dialog"
       aria-label="Install app"
     >
@@ -108,7 +108,7 @@ export function PWAInstallPrompt() {
             </p>
           )}
           {!showIOSHint && (
-            <Button size="sm" onClick={install} className="mt-3 h-8">
+            <Button size="sm" onClick={install} className="mt-3">
               Install
             </Button>
           )}
@@ -116,7 +116,7 @@ export function PWAInstallPrompt() {
         <button
           onClick={dismiss}
           aria-label="Dismiss"
-          className="text-muted-foreground hover:text-foreground p-1 -mt-1 -mr-1"
+          className="text-muted-foreground hover:text-foreground -mr-3 -mt-3 flex h-11 w-11 items-center justify-center"
         >
           <X className="h-4 w-4" />
         </button>

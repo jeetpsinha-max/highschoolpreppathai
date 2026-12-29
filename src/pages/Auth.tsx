@@ -153,6 +153,8 @@ export default function Auth() {
                     <Input
                       id="email"
                       type="email"
+                      autoComplete="email"
+                      autoCapitalize="none"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="Enter your email"
@@ -169,6 +171,7 @@ export default function Auth() {
                     <Input
                       id="password"
                       type="password"
+                      autoComplete={isSignUp ? "new-password" : "current-password"}
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Enter your password"
