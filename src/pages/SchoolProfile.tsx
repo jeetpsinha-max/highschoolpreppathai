@@ -127,7 +127,7 @@ export default function SchoolProfile() {
               Back to schools
             </Link>
 
-            <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
+            <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
               <div>
                 <div className="mb-4 flex items-start gap-4">
                   <OverallGrade grade={calculateOverallGrade(school)} className="h-16 w-16 text-3xl" />
@@ -170,7 +170,7 @@ export default function SchoolProfile() {
                 </div>
               </div>
               
-              <div className="flex flex-col sm:flex-row gap-3">
+              <div className="flex shrink-0 flex-col sm:flex-row gap-3">
                 <SaveSchoolButton schoolId={school.id} variant="full" />
                 {school.website && (
                   <Button asChild variant="outline">

@@ -269,7 +269,7 @@ const Dashboard = () => {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-background pb-20 md:pb-0">
+    <div className="min-h-screen flex flex-col bg-background">
       {showOnboarding && <OnboardingWizard onComplete={() => setShowOnboarding(false)} />}
       <Navbar />
       

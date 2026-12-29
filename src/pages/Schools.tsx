@@ -109,7 +109,7 @@ export default function Schools() {
   }, [orderedSchools?.length]);
 
   return (
-    <div className="min-h-screen bg-background pb-20 md:pb-0">
+    <div className="min-h-screen bg-background">
       <Navbar />
 
       <div className="container mx-auto px-3 sm:px-4 py-4 md:py-8">

@@ -344,7 +344,7 @@ export default function SportsRankings() {
   };
 
   return (
-    <div className="min-h-screen bg-background flex flex-col pb-20 md:pb-0">
+    <div className="min-h-screen bg-background flex flex-col">
       <Navbar />
       <main className="flex-grow container mx-auto px-3 sm:px-4 py-4 md:py-8">
         {/* Improved Hero Section */}
@@ -536,7 +536,7 @@ export default function SportsRankings() {
             {!isLoading && data?.availableSports && data.availableSports.length > 0 && (
               <div className="flex flex-wrap gap-2 mb-4">
                 {data.availableSports.slice(0, 20).map(sport => (
-                  <Link key={sport} to={`/sports-rankings/${encodeURIComponent(sport)}`}>
+                  <Link key={sport} to={`/sports-rankings/${encodeURIComponent(sport)}`} className="inline-flex items-center pointer-coarse:min-h-11">
                     <Badge variant={sportFilter === sport ? 'default' : 'outline'} className="cursor-pointer hover:bg-primary/10 transition-colors">
                       {sport}
                     </Badge>
@@ -956,7 +956,7 @@ function SummaryStats({ data, filtered }: { data: { overallRows: SchoolRow[]; sp
               <div className="text-sm font-medium text-muted-foreground mb-3">Browse by sport</div>
               <div className="flex flex-wrap gap-2">
                 {topSports.map(([sport, count]) => (
-                  <Link key={sport} to={`/sports-rankings/${encodeURIComponent(sport)}`}>
+                  <Link key={sport} to={`/sports-rankings/${encodeURIComponent(sport)}`} className="inline-flex items-center pointer-coarse:min-h-11">
                     <Badge variant="secondary" className="cursor-pointer hover:bg-primary/10 transition-colors">
                       {sport} <span className="ml-1">({count})</span>
                     </Badge>

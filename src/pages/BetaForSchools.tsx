@@ -251,6 +251,7 @@ export default function BetaForSchools() {
                         id="email"
                         name="email"
                         type="email"
+                        autoComplete="email"
                         placeholder="jsmith@school.edu"
                         value={formData.email}
                         onChange={handleInputChange}
@@ -267,6 +268,7 @@ export default function BetaForSchools() {
                         id="phone"
                         name="phone"
                         type="tel"
+                        autoComplete="tel"
                         placeholder="(555) 123-4567"
                         value={formData.phone}
                         onChange={handleInputChange}

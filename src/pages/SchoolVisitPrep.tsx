@@ -163,7 +163,7 @@ ${preset.keyChecklist.map((c) => `- [ ] ${c}`).join("\n")}
                     value={studentInterests}
                     onChange={(e) => setStudentInterests(e.target.value)}
                     placeholder="e.g. Robotics, Varsity Soccer, Debate, Theater..."
-                    className="mt-1 text-xs"
+                    className="mt-1"
                     rows={3}
                   />
                 </div>

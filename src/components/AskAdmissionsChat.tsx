@@ -137,7 +137,7 @@ export function AskAdmissionsChat({ school }: AskAdmissionsChatProps) {
     return (
       <Button
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-20 right-4 z-50 h-14 w-14 rounded-full border-2 border-card md:bottom-6 md:right-6"
+        className="fixed bottom-[calc(var(--bottom-nav)+1rem)] right-4 z-50 h-14 w-14 rounded-full border-2 border-card md:bottom-6 md:right-6"
         size="icon"
         aria-label="Ask about admissions"
       >
@@ -151,15 +151,15 @@ export function AskAdmissionsChat({ school }: AskAdmissionsChatProps) {
       className={cn(
         "fixed z-50 shadow-2xl border-primary/20 transition-all duration-300",
         isExpanded
-          ? "bottom-4 right-4 left-4 top-20 md:left-auto md:w-[500px] md:top-4"
-          : "bottom-6 right-6 w-[380px] h-[520px]"
+          ? "inset-x-2 bottom-[calc(var(--bottom-nav)+0.5rem)] top-[calc(env(safe-area-inset-top)+0.5rem)] md:bottom-4 md:left-auto md:right-4 md:top-4 md:w-[500px]"
+          : "inset-x-2 bottom-[calc(var(--bottom-nav)+0.5rem)] h-[min(520px,calc(100dvh-var(--bottom-nav)-1rem))] md:inset-x-auto md:bottom-6 md:right-6 md:h-[min(520px,calc(100dvh-3rem))] md:w-[380px]"
       )}
     >
       {/* Header */}
       <CardHeader className="p-3 border-b bg-card">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="h-8 w-8 rounded-full bg-primary/20 flex items-center justify-center">
+            <div className="h-8 w-8 shrink-0 rounded-full bg-primary/20 flex items-center justify-center">
               <Sparkles className="h-4 w-4 text-primary" />
             </div>
             <div>
@@ -171,16 +171,18 @@ export function AskAdmissionsChat({ school }: AskAdmissionsChatProps) {
             <Button
               variant="ghost"
               size="icon"
-              className="h-8 w-8"
+              className="h-11 w-11 md:h-8 md:w-8"
               onClick={() => setIsExpanded(!isExpanded)}
+              aria-label={isExpanded ? "Make the chat smaller" : "Make the chat bigger"}
             >
               {isExpanded ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
             </Button>
             <Button
               variant="ghost"
               size="icon"
-              className="h-8 w-8"
+              className="h-11 w-11 md:h-8 md:w-8"
               onClick={() => setIsOpen(false)}
+              aria-label="Close the chat"
             >
               <X className="h-4 w-4" />
             </Button>
@@ -192,7 +194,7 @@ export function AskAdmissionsChat({ school }: AskAdmissionsChatProps) {
           <Button
             variant={userMode === "student" ? "default" : "outline"}
             size="sm"
-            className="flex-1 h-8 text-xs"
+            className="h-11 flex-1 text-xs md:h-8"
             onClick={() => setUserMode("student")}
           >
             <GraduationCap className="h-3 w-3 mr-1" />
@@ -201,7 +203,7 @@ export function AskAdmissionsChat({ school }: AskAdmissionsChatProps) {
           <Button
             variant={userMode === "parent" ? "default" : "outline"}
             size="sm"
-            className="flex-1 h-8 text-xs"
+            className="h-11 flex-1 text-xs md:h-8"
             onClick={() => setUserMode("parent")}
           >
             <Users className="h-3 w-3 mr-1" />
@@ -292,12 +294,12 @@ export function AskAdmissionsChat({ school }: AskAdmissionsChatProps) {
               onChange={(e) => setInput(e.target.value)}
               placeholder={`Ask about ${school.name}...`}
               disabled={isLoading}
-              className="flex-1 h-9 text-sm"
+              className="h-11 flex-1 text-sm md:h-9"
             />
             <Button
               type="submit"
               size="icon"
-              className="h-9 w-9"
+              className="h-11 w-11 shrink-0 md:h-9 md:w-9"
               disabled={!input.trim() || isLoading}
             >
               <Send className="h-4 w-4" />

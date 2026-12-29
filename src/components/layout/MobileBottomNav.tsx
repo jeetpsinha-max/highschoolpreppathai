@@ -16,7 +16,7 @@ const items: NavItem[] = [
 
 /**
  * Mobile-only bottom navigation. Hidden on md+ screens.
- * Adds bottom padding to body via spacer in pages, or rely on pb-20 on main containers.
+ * index.css leaves room for it under every page (--bottom-nav).
  */
 export function MobileBottomNav() {
   const { user } = useAuth();
@@ -50,7 +50,7 @@ export function MobileBottomNav() {
   return (
     <nav
       className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-card border-t border-border"
-      style={{ paddingBottom: "env(safe-area-inset-bottom, 0)" }}
+      style={{ padding: "0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px)" }}
       aria-label="Bottom navigation"
     >
       <div className={cn("grid", user ? "grid-cols-5" : "grid-cols-4")}>

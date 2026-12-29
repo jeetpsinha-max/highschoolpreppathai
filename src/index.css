@@ -43,6 +43,9 @@
     --ring: 173 62% 25%;
 
     --radius: 0.375rem;
+
+    /* Room the phone menu takes at the bottom, home bar included */
+    --bottom-nav: calc(57px + env(safe-area-inset-bottom, 0px));
   }
 
   * {
@@ -53,6 +56,15 @@
     @apply bg-background font-sans text-foreground;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* The phone menu sits over the page, so every page ends above it */
+  body {
+    padding: 0 env(safe-area-inset-right, 0px) var(--bottom-nav) env(safe-area-inset-left, 0px);
+  }
+
+  @media (min-width: 768px) {
+    :root { --bottom-nav: 0px; }
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -126,8 +138,15 @@
 }
 
 @layer utilities {
+  /* A phone's address bar slides away, so a screen is as tall as what shows, less the bottom menu */
+  .min-h-screen { min-height: 100vh; min-height: calc(100dvh - var(--bottom-nav)); }
   .scrollbar-hide { scrollbar-width: none; }
   .scrollbar-hide::-webkit-scrollbar { display: none; }
+}
+
+/* iPhones zoom the whole page in when a text box smaller than 16px is tapped */
+@media (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), textarea, select { font-size: 1rem !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {

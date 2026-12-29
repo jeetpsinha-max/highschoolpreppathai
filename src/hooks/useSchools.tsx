@@ -9,6 +9,13 @@ import {
   type GradeCategory 
 } from "@/lib/grading";
 
+/**
+ * What the lists show. The per-field sources and checking notes are long and only the profile needs
+ * them, so a phone doesn't download them for every school.
+ */
+const LIST_FIELDS =
+  "id, name, type, city, state, website, admission_type, boarding, competitiveness, size, notes, academics_grade, sports_grade, arts_grade, clubs_grade, diversity_grade, college_prep_grade, campus_grade, facilities_grade, faculty_grade, dorms_grade, image_url, tuition, acceptance_rate, enrollment, founded_year, verification_status, created_at, updated_at";
+
 export function useSchools(filters?: SchoolFilters) {
   return useQuery({
     queryKey: ["schools", filters],
@@ -16,7 +23,7 @@ export function useSchools(filters?: SchoolFilters) {
       const data = await fetchAll((from, to) => {
         let query = supabase
           .from("schools")
-          .select("*");
+          .select(LIST_FIELDS);
 
         for (const part of searchParts(filters?.search ?? "")) {
           query = query.or(`name.ilike.%${part}%,city.ilike.%${part}%,state.ilike.%${part}%`);

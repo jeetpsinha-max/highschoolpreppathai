@@ -11,6 +11,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
     <Sonner
       theme={theme as ToasterProps["theme"]}
       className="toaster group"
+      style={{ marginBottom: "var(--bottom-nav)" }}
       icons={{ success: <DrawnCheck className="text-secondary" /> }}
       toastOptions={{
         classNames: {
