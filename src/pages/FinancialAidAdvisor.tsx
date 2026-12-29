@@ -114,7 +114,7 @@ export default function FinancialAidAdvisor() {
                 <CardHeader className="pb-2"><CardTitle className="text-base">{s.school}</CardTitle></CardHeader>
                 <CardContent className="flex flex-1 flex-col gap-3">
                   <ul className="list-disc space-y-1.5 pl-4 text-sm text-foreground">{s.facts.map((f) => <li key={f}>{f}</li>)}</ul>
-                  <a href={s.link} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex items-center gap-1 py-2 text-sm font-medium text-primary underline underline-offset-4">
+                  <a href={s.link} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex min-h-11 items-center gap-1 text-sm font-medium text-primary underline underline-offset-4">
                     See the school's page <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                     <span className="sr-only">for {s.school}</span>
                   </a>
